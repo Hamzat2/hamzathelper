@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HamzatHELPER — заметки, таймер, чат</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e74c3c'/%3E%3Cpath d='M30 25 V75 M70 25 V75 M30 50 H70' stroke='white' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #15171b;
+    --card: #1c1f25;
+    --card-2: #20242b;
+    --line: rgba(255,255,255,0.06);
+    --line-strong: rgba(255,255,255,0.11);
+    --text: #dde1e6;
+    --muted: #8a929e;
+    --dim: #666e7b;
+    --accent: #f78fa7;
+    --accent-hover: #ffa6bb;
+    --pos: #a9c2a9;
+    --neg: #c89b9b;
+    --danger: #c89b9b;
+    --sidebar-bg: #1c1f25;
+    --pip-bg: #1c1f25;
+  }
+
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    overflow: hidden;
+    transition: background-color 0.3s, color 0.3s;
+    font-size: 16px;
+  }
+
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-thumb{ background:var(--line-strong); border-radius:8px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+
+  .sidebar {
+    width: 280px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 20px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background 0.3s;
+    z-index: 100;
+    height: 100vh;
+  }
+
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; padding: 0 8px; }
+  .brand .logo-h {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: #e74c3c; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 900; color: #fff;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.4);
+    flex-shrink: 0; letter-spacing: -1px;
+  }
+  .brand h1 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: 0.5px; }
+  .brand p { font-size: 12px; text-transform: uppercase; color: var(--dim); margin: 2px 0 0; letter-spacing: 0.8px; }
+
+  .nav-list { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; align-items: stretch; }
+  .nav-item {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 12px; width: 100%; padding: 14px 18px; border-radius: 10px;
+    border: none; background: transparent; color: var(--muted);
+    font-size: 15px; font-family: inherit; cursor: pointer;
+    text-align: left; transition: background 0.15s, color 0.15s;
+    box-sizing: border-box; white-space: nowrap;
+  }
+  .nav-item:hover { background: var(--card-2); color: var(--text); }
+  .nav-item.active { background: var(--card-2); color: var(--accent); font-weight: 500; }
+  .nav-item.active .dot { background: var(--accent); opacity: 1; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.4; }
+  .nav-item .icon {
+    font-size: 18px; width: 24px; min-width: 24px; height: 24px;
+    display: inline-flex; align-items: center; justify-content: center;
+    filter: grayscale(100%) contrast(1.2) opacity(0.8);
+    transition: filter 0.2s; flex-shrink: 0;
+  }
+  .nav-item.active .icon { filter: grayscale(100%) contrast(1.5) opacity(1) drop-shadow(0 0 4px var(--accent)); }
+
+  .main-wrapper { flex-grow: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; position: relative; min-width: 0; }
+
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line);
+    background: var(--bg); z-index: 50; transition: background 0.3s; min-width: 0;
+  }
+  .top-left { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .top-title { font-size: 16px; font-weight: 600; color: var(--text); white-space: nowrap; }
+
+  .top-clocks { flex: 1; display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; min-width: 0; scrollbar-width: none; -ms-overflow-style: none; }
+  .top-clocks::-webkit-scrollbar { display: none; }
+  .clock-chip {
+    display: flex; align-items: center; gap: 6px; padding: 6px 9px;
+    border-radius: 9px; background: var(--card-2); border: 1px solid var(--line);
+    font-size: 12px; white-space: nowrap; flex-shrink: 0; transition: border-color 0.15s;
+  }
+  .clock-chip:hover { border-color: var(--line-strong); }
+  .clock-chip .flag { font-size: 16px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+  .clock-chip .city { color: var(--muted); font-size: 11.5px; }
+  .clock-chip .time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); font-size: 12.5px; letter-spacing: 0.2px; }
+  .clock-chip .pip-mini {
+    width: 22px; height: 22px; border-radius: 5px; border: none; background: transparent;
+    color: var(--dim); cursor: pointer; display: grid; place-items: center; padding: 0; margin-left: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .clock-chip .pip-mini:hover { background: var(--line-strong); color: var(--accent); }
+
+  .settings-btn {
+    width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--line-strong);
+    background: var(--card-2); color: var(--text); font-size: 20px; cursor: pointer;
+    display: grid; place-items: center; transition: background 0.15s; flex-shrink: 0;
+  }
+  .settings-btn:hover { background: var(--card); }
+
+  .content-area { flex-grow: 1; overflow-y: auto; padding: 32px; display: flex; flex-direction: column; gap: 28px; }
+
+  .panel { display: none; animation: fadeIn 0.3s ease; flex-direction: column; gap: 28px; }
+  .panel.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; padding: 32px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .card h2 { margin: 0 0 20px; font-size: 18px; font-weight: 600; color: var(--text); }
+
+  input[type="text"], input[type="datetime-local"], input[type="number"], select, input[type="password"] {
+    font-family: inherit; font-size: 16px; color: var(--text);
+    background: var(--card-2); border: 1px solid var(--line-strong);
+    border-radius: 12px; padding: 14px 18px; outline: none;
+    width: 100%; transition: border-color 0.15s, background 0.15s;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  input::placeholder { color: var(--dim); }
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.5); cursor: pointer; }
+  [data-theme="light"] input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: none; }
+
+  .btn {
+    font-family: inherit; font-size: 15px; padding: 14px 24px; border-radius: 12px;
+    border: 1px solid var(--line-strong); background: var(--card-2); color: var(--text);
+    cursor: pointer; transition: background 0.15s; white-space: nowrap;
+  }
+  .btn:hover { background: var(--line); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .btn.primary:hover { background: var(--accent-hover); }
+
+  .note-form { display: grid; grid-template-columns: 1fr 260px auto; gap: 16px; }
+  .notes-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  .note-card {
+    display: flex; align-items: center; gap: 20px; background: var(--card-2);
+    border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; padding: 20px 24px;
+  }
+  .note-card.fired { border-left-color: var(--neg); opacity: 0.6; }
+  .note-main { flex: 1; min-width: 0; }
+  .note-text { margin: 0 0 8px; font-size: 16px; word-break: break-word; }
+  .note-meta { margin: 0; font-size: 13px; color: var(--muted); }
+  .icon-btn {
+    flex: none; width: 40px; height: 40px; border-radius: 10px; border: none;
+    background: transparent; color: var(--dim); font-size: 16px; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .icon-btn:hover { background: var(--line); color: var(--danger); }
+
+  #timersList { display: flex; flex-direction: column; gap: 24px; }
+  .timer-card { text-align: center; position: relative; }
+  .timer-card .timer-name-input {
+    text-align: center; border: none; background: transparent;
+    font-size: 20px; color: var(--text); margin-bottom: 20px;
+    font-weight: 600; outline: none; width: 100%;
+  }
+  .ring-wrap { position: relative; width: 260px; height: 260px; margin: 0 auto 20px; }
+  .ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--line); stroke-width: 8; }
+  .ring-fg { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.2s linear; }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .big-time { font-size: 48px; font-weight: 300; font-variant-numeric: tabular-nums; }
+  .time-inputs { display: flex; gap: 16px; justify-content: center; margin: 20px 0; }
+  .time-inputs label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; text-transform: uppercase; color: var(--dim); }
+  .time-inputs input { width: 80px; text-align: center; font-size: 18px; }
+  .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; }
+
+  .quick-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  .chip {
+    padding: 8px 16px; border-radius: 20px; border: 1px solid var(--line-strong);
+    background: var(--card-2); color: var(--text); cursor: pointer;
+    font-size: 13px; font-family: inherit; font-weight: 500; transition: all 0.2s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(247, 143, 167, 0.05); transform: translateY(-1px); }
+  .chip:active { transform: translateY(0); }
+
+  .sw-time { font-size: 56px; font-weight: 300; font-variant-numeric: tabular-nums; text-align: center; margin: 20px 0; }
+  .laps { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; max-height: 240px; overflow-y: auto; }
+  .lap-row { display: grid; grid-template-columns: 1fr auto auto; gap: 20px; font-size: 14px; padding: 12px 18px; background: var(--card-2); border-radius: 10px; font-variant-numeric: tabular-nums; }
+
+  .money-form { display: grid; grid-template-columns: 1fr 200px auto; gap: 16px; }
+  .money-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .money-row { display: flex; align-items: center; gap: 20px; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 24px; }
+  .money-info { flex: 1; }
+  .money-name { font-size: 16px; margin: 0 0 6px; }
+  .money-date { font-size: 13px; color: var(--dim); margin: 0; }
+  .money-sum { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 17px; }
+  .money-sum.pos { color: var(--pos); }
+  .money-sum.neg { color: var(--neg); }
+  .money-total { display: flex; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; margin-top: 20px; font-size: 18px; }
+  .money-total-value { font-weight: 600; font-size: 24px; }
+
+  /* ================= ЧАТ ================= */
+  .chat-card { display: flex; flex-direction: column; height: calc(100vh - 200px); min-height: 400px; padding: 0; overflow: hidden; }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap; }
+  .chat-header h2 { margin: 0; font-size: 18px; }
+  .chat-mode-badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: var(--card-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+  .chat-mode-badge.live { color: #7ec97e; border-color: rgba(126,201,126,0.3); background: rgba(126,201,126,0.08); }
+
+  .chat-api-setup { padding: 16px 24px; background: var(--card-2); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .chat-api-setup p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .api-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .api-input-row input { flex: 1; min-width: 180px; }
+  .api-input-row select { width: auto; padding: 14px 18px; }
+  .api-input-row .btn { padding: 14px 20px; font-size: 14px; }
+
+  .chat-messages { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .chat-msg { display: flex; gap: 12px; max-width: 85%; animation: msgIn 0.25s ease; }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+  .chat-msg .avatar { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #fff; }
+  .chat-msg.ai .avatar { background: var(--accent); }
+  .chat-msg.user .avatar { background: #4a7bd1; }
+  .chat-bubble { padding: 12px 16px; border-radius: 14px; font-size: 15px; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
+  .chat-msg.ai .chat-bubble { background: var(--card-2); border: 1px solid var(--line); border-top-left-radius: 4px; }
+  .chat-msg.user .chat-bubble { background: var(--accent); color: #fff; border-top-right-radius: 4px; }
+
+  .chat-typing { display: inline-flex; gap: 4px; padding: 14px 18px; background: var(--card-2); border-radius: 14px; border: 1px solid var(--line); align-self: flex-start; }
+  .chat-typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: typingBounce 1.2s infinite ease-in-out; }
+  .chat-typing span:nth-child(2) { animation-delay: 0.15s; }
+  .chat-typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-6px); opacity: 1; } }
+
+  .chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--dim); gap: 12px; padding: 40px; }
+  .chat-empty .big-icon { font-size: 48px; filter: grayscale(100%) opacity(0.5); }
+  .chat-empty p { margin: 0; max-width: 400px; font-size: 14px; line-height: 1.6; }
+
+  .chat-input-row { display: flex; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line); background: var(--card); }
+  .chat-input-row textarea {
+    flex: 1; font-family: inherit; font-size: 15px; color: var(--text);
+    background: var(--card-2); border: 1px solid var(--line-strong);
+    border-radius: 12px; padding: 12px 16px; outline: none;
+    resize: none; max-height: 140px; min-height: 48px; line-height: 1.4;
+    transition: border-color 0.15s;
+  }
+  .chat-input-row textarea:focus { border-color: var(--accent); }
+  .chat-send-btn {
+    width: 48px; height: 48px; border-radius: 12px; border: none;
+    background: var(--accent); color: #fff; cursor: pointer;
+    display: grid; place-items: center; transition: background 0.15s, opacity 0.15s; flex-shrink: 0;
+  }
+  .chat-send-btn:hover { background: var(--accent-hover); }
+  .chat-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ================= ИГРА HamzJump ================= */
+  .game-card { padding: 24px; text-align: center; }
+  .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+  .game-canvas-wrap { position: relative; width: 100%; max-width: 900px; margin: 0 auto; border-radius: 14px; overflow: hidden; background: var(--card-2); border: 1px solid var(--line); }
+  .game-canvas-wrap canvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
+  .game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(0,0,0,0.55); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px; text-align: center; z-index: 5; }
+  .game-overlay.show { opacity: 1; pointer-events: auto; }
+  .game-overlay h3 { margin: 0; font-size: 24px; color: #fff; font-weight: 700; }
+  .game-overlay p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.8); }
+  .game-overlay .btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .game-hint { margin-top: 12px; font-size: 13px; color: var(--dim); }
+  .game-hud { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 16px; z-index: 10; background: rgba(0,0,0,0.4); padding: 8px 14px; border-radius: 12px; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+  .hud-score { color: #fff; font-weight: 700; font-size: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.6); display: flex; align-items: center; gap: 4px; }
+  .hud-best { color: #ccc; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,0.6); margin-right: 8px; }
+  .icon-toggle-btn { background: none; border: none; color: #fff; cursor: pointer; padding: 4px; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .icon-toggle-btn:hover { background: rgba(255,255,255,0.2); }
+
+  /* ================= ИГРА HamzCook ================= */
+  .cook-wrap {
+    display: grid;
+    grid-template-columns: 280px 1fr 260px;
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    min-height: 460px;
+  }
+
+  /* Левая колонка — ингредиенты */
+  .cook-ingredients {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    align-content: start;
+  }
+  .ing-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    user-select: none;
+  }
+  .ing-btn:hover { border-color: var(--accent); background: #262c35; transform: translateY(-2px); }
+  .ing-btn:active { transform: scale(0.95); }
+  .ing-btn.shake { animation: shake 0.4s; border-color: var(--neg); }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+  }
+  .ing-btn.used { opacity: 0.35; pointer-events: none; }
+  .ing-emoji { font-size: 26px; line-height: 1; }
+  .ing-name { font-size: 9.5px; color: var(--muted); text-align: center; }
+
+  /* Центральная колонка — тарелка */
+  .cook-assembly {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 400px;
+  }
+  .cook-plate {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, #fbfcfe 0%, #eef1f6 55%, #d9dfe8 100%);
+    border: 10px solid #e8ecf2;
+    box-shadow:
+      inset 0 6px 24px rgba(0,0,0,0.10),
+      inset 0 -4px 12px rgba(255,255,255,0.9),
+      0 12px 30px rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: box-shadow 0.4s, border-color 0.4s;
+  }
+  .cook-plate::before {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.05);
+    pointer-events: none;
+  }
+  .cook-plate.done {
+    box-shadow:
+      inset 0 6px 24px rgba(0,0,0,0.10),
+      0 0 0 4px rgba(126,201,126,0.5),
+      0 0 40px rgba(126,201,126,0.4),
+      0 12px 30px rgba(0,0,0,0.18);
+  }
+  .plate-inner {
+    position: relative;
+    width: 80%;
+    height: 80%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px;
+  }
+  .assembly-item {
+    font-size: 44px;
+    line-height: 1;
+    animation: popIn 0.4s cubic-bezier(.2,1.4,.4,1);
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.15));
+    display: inline-block;
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0) rotate(-90deg); opacity: 0; }
+    60%  { transform: scale(1.25) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .assembly-done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    animation: dishPop 0.5s cubic-bezier(.2,1.4,.4,1);
+  }
+  .assembly-done .big-dish {
+    font-size: 96px;
+    line-height: 1;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+  }
+  .assembly-done .dish-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3038;
+    background: #fff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  }
+  @keyframes dishPop {
+    0%   { transform: scale(0.3); opacity: 0; }
+    60%  { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .assembly-hint {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    min-height: 20px;
+  }
+
+  /* Правая колонка — рецепт */
+  .cook-recipe-panel {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .recipe-title {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .recipe-dish {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .recipe-dish-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 18px;
+    text-transform: capitalize;
+  }
+  .recipe-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .recipe-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--card-2);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    transition: opacity 0.2s, background 0.2s;
+  }
+  .recipe-item.done {
+    opacity: 0.45;
+    text-decoration: line-through;
+    background: rgba(126,201,126,0.1);
+  }
+  .recipe-item.done .check { color: #7ec97e; }
+  .recipe-item .check { color: var(--dim); font-weight: bold; width: 14px; text-align: center; }
+
+  /* Плашка с сообщением */
+  .cook-msg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--accent);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 16px;
+    font-size: 24px;
+    font-weight: bold;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 20;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    white-space: nowrap;
+  }
+  .cook-msg.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  @media (max-width: 860px) {
+    .cook-wrap {
+      grid-template-columns: 1fr;
+      min-height: unset;
+    }
+    .cook-ingredients { grid-template-columns: repeat(8, 1fr); }
+    .cook-assembly { min-height: 320px; order: -1; }
+    .cook-plate { max-width: 280px; }
+    .ing-emoji { font-size: 22px; }
+    .ing-name { display: none; }
+    .assembly-item { font-size: 36px; }
+    .assembly-done .big-dish { font-size: 76px; }
+  }
+
+  /* ================= НАСТРОЙКИ ================= */
+  .settings-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 360px;
+    background: var(--card); border-left: 1px solid var(--line);
+    transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+    z-index: 200; display: flex; flex-direction: column;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+  }
+  .settings-drawer.open { transform: translateX(0); }
+  .settings-header { display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; border-bottom: 1px solid var(--line); }
+  .settings-header h3 { margin: 0; font-size: 18px; }
+  .settings-close { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
+  .settings-body { padding: 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 28px; }
+  .setting-group { display: flex; flex-direction: column; gap: 10px; }
+  .setting-group label { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-row span { font-size: 15px; }
+
+  .color-picker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .color-picker-row input[type="color"] { width: 44px; height: 44px; padding: 0; border: 2px solid var(--line-strong); border-radius: 10px; cursor: pointer; background: transparent; }
+  .color-picker-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  .color-picker-row input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+
+  .edit-mode-active .panel {
+    display: flex !important; cursor: grab;
+    border: 2px dashed var(--accent); border-radius: 20px; padding: 14px;
+  }
+  .edit-mode-active .panel:active { cursor: grabbing; }
+  .edit-mode-active .panel * { pointer-events: none; }
+  .edit-mode-active .panel .drag-handle {
+    display: flex; align-items: center; justify-content: center;
+    padding: 10px; margin-bottom: 14px; background: var(--card-2);
+    border-radius: 10px; font-size: 13px; color: var(--muted); cursor: grab;
+  }
+  .drag-handle { display: none; }
+  .panel.dragging { opacity: 0.4; }
+
+  .mobile-menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; flex-shrink: 0; }
+
+  @media (max-width: 1100px) { .clock-chip .city { display: none; } }
+
+  @media (max-width: 900px) {
+    .sidebar { position: fixed; transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.2); }
+    .mobile-menu-btn { display: block; }
+    .note-form, .money-form { grid-template-columns: 1fr; }
+    .time-inputs input { width: 70px; }
+    .ring-wrap { width: 220px; height: 220px; }
+    .big-time { font-size: 36px; }
+    .content-area { padding: 20px; }
+    .top-bar { padding: 12px 16px; }
+    .top-title { font-size: 14px; }
+    .game-hud { top: 8px; right: 8px; padding: 6px 10px; gap: 10px; }
+    .hud-score { font-size: 14px; }
+    .hud-best { font-size: 12px; }
+    .chat-card { height: calc(100vh - 170px); }
+    .chat-msg { max-width: 95%; }
+    .api-input-row { flex-direction: column; }
+    .api-input-row .btn { width: 100%; }
+  }
+
+  .toast-wrap { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 1000; }
+  .toast { background: var(--card); border: 1px solid var(--accent); border-radius: 14px; padding: 16px 22px; transform: translateY(20px); opacity: 0; transition: 0.3s; font-size: 15px; }
+  .toast.show { transform: none; opacity: 1; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo-h">H</div>
+    <div>
+      <h1>HamzatHELPER</h1>
+      <p>Сервис</p>
+    </div>
+  </div>
+
+  <div class="nav-list">
+    <button class="nav-item active" data-tab="notes"><span class="icon">✎</span> Заметки</button>
+    <button class="nav-item" data-tab="timer"><span class="icon">⏳</span> Таймеры</button>
+    <button class="nav-item" data-tab="stopwatch"><span class="icon">⏱</span> Секундомер</button>
+    <button class="nav-item" data-tab="money"><span class="icon">₽</span> Учёт</button>
+    <button class="nav-item" data-tab="game"><span class="icon">🏃</span> HamzJump</button>
+    <button class="nav-item" data-tab="cook"><span class="icon">🍳</span> HamzCook</button>
+    <button class="nav-item" data-tab="chat"><span class="icon">💬</span> Чат с ИИ</button>
+  </div>
+</aside>
+
+<div class="main-wrapper">
+  <header class="top-bar">
+    <div class="top-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <span class="top-title" id="currentTabTitle">Заметки</span>
+    </div>
+    <div class="top-clocks" id="topClocks"></div>
+    <button class="settings-btn" id="settingsBtn" title="Настройки">☰</button>
+  </header>
+
+  <div class="content-area" id="contentArea">
+
+    <section class="panel active" id="panel-notes" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card">
+        <h2>Новая заметка</h2>
+        <div class="note-form">
+          <input id="noteText" type="text" placeholder="О чём напомнить?">
+          <input id="noteWhen" type="datetime-local">
+          <button id="addNote" class="btn primary">Добавить</button>
+        </div>
+      </div>
+      <div class="notes-list" id="notesList"></div>
+    </section>
+
+    <section class="panel" id="panel-timer" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card" style="padding: 20px 28px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <h2 style="margin:0;">Таймеры</h2>
+          <button id="addTimerBtn" class="btn primary">+ Добавить таймер</button>
+        </div>
+        <div class="quick-row" style="justify-content: flex-start; margin-top: 16px;">
+          <button class="chip quick-add" data-min="1">1 мин</button>
+          <button class="chip quick-add" data-min="5">5 мин</button>
+          <button class="chip quick-add" data-min="10">10 мин</button>
+          <button class="chip quick-add" data-min="25">25 мин</button>
+          <button class="chip quick-add" data-min="30">30 мин</button>
+          <button class="chip quick-add" data-min="60">1 час</button>
+        </div>
+      </div>
+      <div id="timersList"></div>
+    </section>
+
+    <section class="panel" id="panel-stopwatch" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card">
+        <div class="sw-time" id="swDisplay">00:00.00</div>
+        <div class="row">
+          <button id="swStart" class="btn primary">Старт</button>
+          <button id="swLap" class="btn">Круг</button>
+          <button id="swReset" class="btn">Сброс</button>
+        </div>
+        <div class="laps" id="laps"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-money" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card">
+        <h2>Новая запись</h2>
+        <div class="money-form">
+          <input id="moneyName" type="text" placeholder="Название / для чего">
+          <input id="moneyAmount" type="number" step="0.01" placeholder="Сумма">
+          <button id="addMoney" class="btn primary">Добавить</button>
+        </div>
+      </div>
+      <div class="money-list" id="moneyList"></div>
+      <div class="money-total">
+        <div>Итого:</div>
+        <div class="money-total-value" id="moneyTotalValue">0,00 ₽</div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-game" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card game-card">
+        <div class="game-header">
+          <h2 style="margin:0;">HamzJump</h2>
+        </div>
+        <div class="game-canvas-wrap">
+          <div class="game-hud" id="gameHud" style="display: none;">
+            <div class="hud-score">Счёт: <span id="gameScoreHUD">0</span></div>
+            <div class="hud-best">Рекорд: <span id="gameBestHUD">0</span></div>
+            <button id="gamePauseToggle" class="icon-toggle-btn" title="Пауза">
+              <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+          </div>
+
+          <canvas id="gameCanvas" width="900" height="240"></canvas>
+          <div class="game-overlay" id="gameOverlay">
+            <h3 id="gameOverlayTitle">Готовы?</h3>
+            <p id="gameOverlayText">Пробел, клик или тап — прыжок</p>
+            <button class="btn primary" id="gameStartBtn">Играть</button>
+          </div>
+        </div>
+        <p class="game-hint">Пробел / клик / тап — прыжок. Пауза — клик по кнопке в углу или Escape.</p>
+      </div>
+    </section>
+
+    <!-- ============ HamzCook ============ -->
+    <section class="panel" id="panel-cook" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card game-card" style="padding: 24px;">
+        <div class="game-header">
+          <h2 style="margin:0;">HamzCook</h2>
+          <div class="game-scores" style="display: flex; gap: 20px; font-size: 14px; color: var(--muted);">
+            <span>Приготовлено: <strong id="cookScoreHUD" style="color: var(--text); font-size: 16px;">0</strong></span>
+            <span>Рекорд: <strong id="cookBestHUD" style="color: var(--text); font-size: 16px;">0</strong></span>
+          </div>
+        </div>
+
+        <div class="cook-wrap">
+
+          <!-- ЛЕВО: продукты -->
+          <div class="cook-ingredients" id="cookIngredients"></div>
+
+          <!-- ЦЕНТР: тарелка -->
+          <div class="cook-assembly">
+            <div class="cook-plate" id="cookPlate">
+              <div class="plate-inner" id="assemblyArea"></div>
+            </div>
+            <div class="assembly-hint" id="assemblyHint">Кликай по продуктам слева — они появятся на тарелке</div>
+          </div>
+
+          <!-- ПРАВО: рецепт -->
+          <div class="cook-recipe-panel">
+            <div class="recipe-title">Заказ</div>
+            <div class="recipe-dish" id="recipeDish">🍽️</div>
+            <div class="recipe-dish-name" id="recipeName">Ожидание...</div>
+            <div class="recipe-list" id="recipeList"></div>
+          </div>
+
+          <div class="cook-msg" id="cookMsg">Отлично! 🎉</div>
+
+          <div class="game-overlay show" id="cookOverlay" style="border-radius: 14px;">
+            <h3>HamzCook</h3>
+            <p>Кликай по продуктам слева, чтобы собрать блюдо по рецепту</p>
+            <button class="btn primary" id="cookStartBtn">Начать готовку</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-chat" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card chat-card">
+        <div class="chat-header">
+          <h2 style="margin:0;">Чат с ИИ</h2>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="chat-mode-badge" id="chatModeBadge">Демо-режим</span>
+            <button class="btn" style="padding: 8px 14px; font-size: 13px;" id="chatClearBtn">Очистить</button>
+          </div>
+        </div>
+
+        <div class="chat-api-setup" id="chatApiSetup">
+          <p>Для реальных ответов нужен API-ключ OpenAI. Ключ хранится только в вашем браузере.</p>
+          <div class="api-input-row">
+            <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off">
+            <select id="modelSelect">
+              <option value="gpt-4o-mini">gpt-4o-mini</option>
+              <option value="gpt-4o">gpt-4o</option>
+              <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+            </select>
+            <button class="btn primary" id="saveApiKey">Сохранить</button>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-row">
+          <textarea id="chatInput" placeholder="Напишите сообщение..." rows="1"></textarea>
+          <button class="chat-send-btn" id="chatSendBtn" title="Отправить">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="settings-drawer" id="settingsDrawer">
+  <div class="settings-header">
+    <h3>Настройки</h3>
+    <button class="settings-close" id="closeSettings">✕</button>
+  </div>
+  <div class="settings-body">
+
+    <div class="setting-group">
+      <label>Тема оформления</label>
+      <select id="themeSelect">
+        <option value="dark">Тёмная</option>
+        <option value="light">Светлая</option>
+      </select>
+    </div>
+
+    <div class="setting-group">
+      <label>Цвета интерфейса</label>
+
+      <p style="font-size: 12px; color: var(--muted); margin: 0 0 8px;">Тёмная тема</p>
+      <div class="color-picker-row">
+        <span style="font-size: 13px;">Фон</span>
+        <input type="color" id="colorBgDark" value="#15171b">
+      </div>
+      <div class="color-picker-row">
+        <span style="font-size: 13px;">Акцент</span>
+        <input type="color" id="colorAccentDark" value="#f78fa7">
+      </div>
+
+      <p style="font-size: 12px; color: var(--muted); margin: 12px 0 8px;">Светлая тема</p>
+      <div class="color-picker-row">
+        <span style="font-size: 13px;">Фон</span>
+        <input type="color" id="colorBgLight" value="#f4f5f7">
+      </div>
+      <div class="color-picker-row">
+        <span style="font-size: 13px;">Акцент</span>
+        <input type="color" id="colorAccentLight" value="#e06c8a">
+      </div>
+
+      <button class="btn" style="margin-top: 12px; font-size: 13px; padding: 10px;" id="resetColors">Сбросить цвета</button>
+    </div>
+
+    <div class="setting-group">
+      <label>Мелодия</label>
+      <select id="melodySelect">
+        <option value="soft">Мягкая (Классика)</option>
+        <option value="chime">Колокольчики</option>
+        <option value="alarm">Тревожная</option>
+        <option value="bell">Колокол</option>
+        <option value="calm">Спокойная</option>
+        <option value="digital">Цифровая</option>
+        <option value="birds">Птицы</option>
+        <option value="piano">Пианино</option>
+        <option value="marimba">Маримба</option>
+      </select>
+      <p style="font-size: 12px; color: var(--dim); margin: 4px 0 0;">При выборе мелодия проигрывается сразу</p>
+    </div>
+
+    <div class="setting-group">
+      <label>Громкость</label>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.5" style="width: 100%;">
+    </div>
+
+    <div class="setting-group">
+      <label>Внешний вид</label>
+      <div class="toggle-row">
+        <span>Режим редактирования</span>
+        <input type="checkbox" id="editModeToggle">
+      </div>
+      <p style="font-size: 12px; color: var(--dim); margin: 4px 0 0;">Позволяет перетаскивать блоки местами</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const clockPipWindows = {};
+
+  /* ========== НАСТРОЙКИ ========== */
+  const defaultSettings = {
+    theme: 'dark',
+    melody: 'soft',
+    volume: 0.5,
+    colors: {
+      dark: { bg: '#15171b', accent: '#f78fa7' },
+      light: { bg: '#f4f5f7', accent: '#e06c8a' }
+    }
+  };
+
+  let settings = JSON.parse(localStorage.getItem('hamzat.settings')) || {};
+  settings = { ...defaultSettings, ...settings };
+  settings.colors = { ...defaultSettings.colors, ...(settings.colors || {}) };
+
+  function saveSettings() {
+    localStorage.setItem('hamzat.settings', JSON.stringify(settings));
+  }
+
+  /* ========== ЦВЕТА ========== */
+  function hexToRgb(hex) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return { r, g, b };
+  }
+  function rgbToHex(r, g, b) {
+    return "#" + [r, g, b].map(x => Math.min(255, Math.max(0, x)).toString(16).padStart(2, '0')).join('');
+  }
+  function adjustColor(hex, percent) {
+    let { r, g, b } = hexToRgb(hex);
+    r = Math.round(r + (percent / 100) * 255);
+    g = Math.round(g + (percent / 100) * 255);
+    b = Math.round(b + (percent / 100) * 255);
+    return rgbToHex(r, g, b);
+  }
+  function isHexDark(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    return (r * 0.299 + g * 0.587 + b * 0.114) < 128;
+  }
+
+  function applyColors() {
+    const theme = settings.theme;
+    const themeColors = settings.colors[theme] || defaultSettings.colors[theme];
+    const bg = themeColors.bg;
+    const accent = themeColors.accent;
+
+    const isDark = isHexDark(bg);
+    const card = adjustColor(bg, isDark ? 5 : -5);
+    const card2 = adjustColor(bg, isDark ? 8 : -8);
+    const text = isDark ? '#dde1e6' : '#2c3038';
+    const line = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+    const lineStrong = isDark ? 'rgba(255,255,255,0.11)' : 'rgba(0,0,0,0.12)';
+    const muted = isDark ? '#8a929e' : '#6c757d';
+    const dim = isDark ? '#666e7b' : '#9ba3af';
+
+    const root = document.documentElement.style;
+    root.setProperty('--bg', bg);
+    root.setProperty('--accent', accent);
+    root.setProperty('--accent-hover', adjustColor(accent, isDark ? 10 : -10));
+    root.setProperty('--card', card);
+    root.setProperty('--card-2', card2);
+    root.setProperty('--text', text);
+    root.setProperty('--muted', muted);
+    root.setProperty('--dim', dim);
+    root.setProperty('--line', line);
+    root.setProperty('--line-strong', lineStrong);
+    root.setProperty('--sidebar-bg', card);
+    root.setProperty('--pip-bg', card);
+    root.setProperty('--pos', isDark ? '#a9c2a9' : '#5a8f5a');
+    root.setProperty('--neg', isDark ? '#c89b9b' : '#b85c5c');
+    root.setProperty('--danger', isDark ? '#c89b9b' : '#b85c5c');
+
+    Object.values(clockPipWindows).forEach(win => {
+      if (win && !win.closed) {
+        try {
+          win.document.body.style.background = card;
+          win.document.body.style.color = text;
+        } catch(e){}
+      }
+    });
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', settings.theme);
+    applyColors();
+    $('#colorBgDark').value = settings.colors.dark.bg;
+    $('#colorAccentDark').value = settings.colors.dark.accent;
+    $('#colorBgLight').value = settings.colors.light.bg;
+    $('#colorAccentLight').value = settings.colors.light.accent;
+    $('#themeSelect').value = settings.theme;
+  }
+
+  applyTheme();
+
+  $('#colorBgDark').addEventListener('input', (e) => { settings.colors.dark.bg = e.target.value; if (settings.theme === 'dark') applyColors(); saveSettings(); });
+  $('#colorAccentDark').addEventListener('input', (e) => { settings.colors.dark.accent = e.target.value; if (settings.theme === 'dark') applyColors(); saveSettings(); });
+  $('#colorBgLight').addEventListener('input', (e) => { settings.colors.light.bg = e.target.value; if (settings.theme === 'light') applyColors(); saveSettings(); });
+  $('#colorAccentLight').addEventListener('input', (e) => { settings.colors.light.accent = e.target.value; if (settings.theme === 'light') applyColors(); saveSettings(); });
+  $('#resetColors').addEventListener('click', () => { settings.colors = JSON.parse(JSON.stringify(defaultSettings.colors)); applyTheme(); saveSettings(); });
+  $('#themeSelect').addEventListener('change', (e) => { settings.theme = e.target.value; applyTheme(); saveSettings(); });
+
+  /* ========== ЗВУК ========== */
+  let audioCtx = null;
+  function ensureCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function playNote(freq, at, dur, baseVol) {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    const t = Math.max(at, ctx.currentTime);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = freq;
+    osc.connect(gain).connect(ctx.destination);
+    const finalVol = baseVol * settings.volume;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(finalVol, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.start(t);
+    osc.stop(t + dur + 0.05);
+  }
+
+  const MELODIES = {
+    soft: [[659.25, 0.00, 1.05],[783.99, 0.17, 1.05],[987.77, 0.34, 1.10],[1318.51, 0.52, 1.55],[987.77, 0.94, 0.95],[1174.66, 1.14, 0.95],[1318.51, 1.38, 1.85]],
+    chime: [[1046.50, 0.0, 0.8],[1318.51, 0.2, 0.8],[1567.98, 0.4, 0.8],[2093.00, 0.6, 1.5]],
+    alarm: [[880, 0.0, 0.15],[880, 0.3, 0.15],[880, 0.6, 0.15],[880, 0.9, 0.15],[880, 1.2, 0.15],[880, 1.5, 0.15]],
+    bell: [[440.00, 0.0, 1.5],[554.37, 0.35, 1.2],[659.25, 0.7, 1.5],[880.00, 1.1, 2.0]],
+    calm: [[261.63, 0.0, 1.5],[329.63, 0.5, 1.5],[392.00, 1.0, 1.5],[523.25, 1.5, 2.0]],
+    digital: [[880, 0.0, 0.1],[880, 0.15, 0.1],[880, 0.3, 0.1],[880, 0.45, 0.2]],
+    birds: [[2093.00, 0.0, 0.08],[2349.32, 0.15, 0.08],[2637.02, 0.3, 0.08],[2093.00, 0.5, 0.12]],
+    piano: [[523.25, 0.0, 1.0],[659.25, 0.2, 1.0],[783.99, 0.4, 1.0],[1046.50, 0.6, 1.5],[783.99, 1.0, 1.0],[1046.50, 1.4, 2.0]],
+    marimba: [[523.25, 0.0, 0.5],[659.25, 0.15, 0.5],[783.99, 0.3, 0.5],[1046.50, 0.45, 0.8],[783.99, 0.7, 0.6],[659.25, 0.85, 0.6],[523.25, 1.0, 1.0]]
+  };
+
+  function playMelody() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + 0.06;
+    const seq = MELODIES[settings.melody] || MELODIES.soft;
+    const vol = settings.melody === 'alarm' ? 0.3 : 0.2;
+    seq.forEach(n => playNote(n[0], t0 + n[1], n[2], vol));
+  }
+
+  window.addEventListener('pointerdown', function once() {
+    ensureCtx();
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+    window.removeEventListener('pointerdown', once);
+  }, { once: true });
+
+  $('#melodySelect').value = settings.melody;
+  $('#melodySelect').addEventListener('change', (e) => {
+    settings.melody = e.target.value;
+    saveSettings();
+    ensureCtx();
+    playMelody();
+  });
+
+  const volSlider = $('#volumeSlider');
+  volSlider.value = settings.volume;
+  let volPreviewTimeout;
+  volSlider.addEventListener('input', (e) => {
+    settings.volume = parseFloat(e.target.value);
+    saveSettings();
+    clearTimeout(volPreviewTimeout);
+    volPreviewTimeout = setTimeout(() => {
+      ensureCtx();
+      playNote(880, audioCtx ? audioCtx.currentTime : 0, 0.25, 0.4);
+    }, 150);
+  });
+
+  /* ========== НАВИГАЦИЯ ========== */
+  const tabs = document.querySelectorAll('.nav-item');
+  const panels = document.querySelectorAll('.panel');
+  const topTitle = $('#currentTabTitle');
+  const sidebar = $('#sidebar');
+  const mobileMenuBtn = $('#mobileMenuBtn');
+
+  const tabNames = {
+    notes: 'Заметки', timer: 'Таймеры', stopwatch: 'Секундомер', money: 'Учёт',
+    game: 'HamzJump', cook: 'HamzCook', chat: 'Чат с ИИ'
+  };
+
+  let gameState = 'idle';
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.tab;
+      topTitle.textContent = tabNames[target];
+      panels.forEach(p => {
+        p.classList.remove('active');
+        if (p.id === 'panel-' + target) p.classList.add('active');
+      });
+      if (window.innerWidth <= 900) sidebar.classList.remove('open');
+
+      if (target !== 'game' && gameState === 'running') pauseGame();
+    });
+  });
+
+  mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+  /* ========== НАСТРОЙКИ (ПАНЕЛЬ) ========== */
+  const drawer = $('#settingsDrawer');
+  $('#settingsBtn').addEventListener('click', () => drawer.classList.add('open'));
+  $('#closeSettings').addEventListener('click', () => drawer.classList.remove('open'));
+
+  /* ========== РЕЖИМ РЕДАКТИРОВАНИЯ ========== */
+  const editToggle = $('#editModeToggle');
+  const contentArea = $('#contentArea');
+  let isEditMode = false;
+
+  editToggle.addEventListener('change', (e) => {
+    isEditMode = e.target.checked;
+    contentArea.classList.toggle('edit-mode-active', isEditMode);
+    panels.forEach(p => p.classList.add('active'));
+    if (!isEditMode) {
+      const activeTab = document.querySelector('.nav-item.active');
+      if (activeTab) {
+        const target = activeTab.dataset.tab;
+        panels.forEach(p => {
+          p.classList.remove('active');
+          if (p.id === 'panel-' + target) p.classList.add('active');
+        });
+      }
+    }
+  });
+
+  let draggedItem = null;
+  panels.forEach(item => {
+    item.addEventListener('dragstart', (e) => { if (!isEditMode) { e.preventDefault(); return; } draggedItem = item; item.classList.add('dragging'); });
+    item.addEventListener('dragend', () => { item.classList.remove('dragging'); draggedItem = null; });
+    item.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (!isEditMode || !draggedItem || draggedItem === item) return;
+      const bounding = item.getBoundingClientRect();
+      const offset = e.clientY - bounding.top;
+      if (offset > bounding.height / 2) item.parentNode.insertBefore(draggedItem, item.nextSibling);
+      else item.parentNode.insertBefore(draggedItem, item);
+    });
+  });
+
+  /* ========== ЗАМЕТКИ ========== */
+  let notes = JSON.parse(localStorage.getItem('hamzat.notes')) || [];
+  const notesList = $('#notesList');
+
+  function saveNotes() { localStorage.setItem('hamzat.notes', JSON.stringify(notes)); }
+
+  function renderNotes() {
+    if (!notes.length) {
+      notesList.innerHTML = '<div style="color: var(--dim); text-align: center; padding: 24px; font-size:15px;">Нет заметок</div>';
+      return;
+    }
+    notes.sort((a,b) => a.time - b.time);
+    notesList.innerHTML = notes.map(n => {
+      const fired = n.fired || n.time <= Date.now();
+      const cls = fired ? ' fired' : '';
+      return `<div class="note-card${cls}">
+        <div class="note-main">
+          <p class="note-text">${n.text}</p>
+          <p class="note-meta">${new Date(n.time).toLocaleString('ru-RU')} · ${fired ? 'время пришло' : 'ожидание'}</p>
+        </div>
+        <button class="icon-btn" data-del="${n.id}">✕</button>
+      </div>`;
+    }).join('');
+  }
+
+  $('#addNote').addEventListener('click', () => {
+    const text = $('#noteText').value.trim();
+    const time = new Date($('#noteWhen').value).getTime();
+    if (!text || isNaN(time)) return;
+    notes.push({ id: Date.now().toString(), text, time, fired: false });
+    saveNotes(); renderNotes(); $('#noteText').value = '';
+  });
+
+  notesList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-del]');
+    if (!btn) return;
+    notes = notes.filter(n => n.id !== btn.dataset.del);
+    saveNotes(); renderNotes();
+  });
+
+  function checkNotes() {
+    let changed = false;
+    notes.forEach(n => {
+      if (!n.fired && n.time <= Date.now()) {
+        n.fired = true; changed = true; playMelody(); showToast('Напоминание', n.text);
+      }
+    });
+    if (changed) { saveNotes(); renderNotes(); }
+  }
+  renderNotes();
+
+  /* ========== МИРОВОЕ ВРЕМЯ ========== */
+  const CITIES = [
+    { city: 'Москва',   tz: 'Europe/Moscow',    flag: '🇷🇺' },
+    { city: 'Лондон',   tz: 'Europe/London',    flag: '🇬🇧' },
+    { city: 'Нью-Йорк', tz: 'America/New_York', flag: '🇺🇸' },
+    { city: 'Сингапур', tz: 'Asia/Singapore',   flag: '🇸🇬' },
+    { city: 'Сидней',   tz: 'Australia/Sydney', flag: '🇦🇺' }
+  ];
+
+  function buildTopClocks() {
+    const container = $('#topClocks');
+    container.innerHTML = CITIES.map(c => `
+      <div class="clock-chip">
+        <span class="flag">${c.flag}</span>
+        <span class="city">${c.city}</span>
+        <span class="time" data-time="${c.tz}">--:--:--</span>
+        <button class="pip-mini" data-pip-tz="${c.tz}" title="Открыть в отдельном окне">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+        </button>
+      </div>
+    `).join('');
+    container.querySelectorAll('.pip-mini').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const c = CITIES.find(x => x.tz === btn.dataset.pipTz);
+        if (c) openClockPiP(c);
+      });
+    });
+  }
+
+  async function openClockPiP(c) {
+    if (!('documentPictureInPicture' in window)) { alert('Ваш браузер не поддерживает Picture-in-Picture.'); return; }
+    if (clockPipWindows[c.tz]) { clockPipWindows[c.tz].close(); clockPipWindows[c.tz] = null; return; }
+    try {
+      const win = await documentPictureInPicture.requestWindow({ width: 200, height: 170 });
+      clockPipWindows[c.tz] = win;
+      const root = getComputedStyle(document.documentElement);
+      const style = win.document.createElement('style');
+      style.textContent = `
+        body { margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:${root.getPropertyValue('--pip-bg').trim()}; color:${root.getPropertyValue('--text').trim()}; }
+        .flag { font-size:38px; margin-bottom:6px; line-height:1; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+        .city { font-size:13px; color:${root.getPropertyValue('--muted').trim()}; margin-bottom:8px; }
+        .time { font-size:32px; font-weight:300; font-variant-numeric:tabular-nums; letter-spacing:1px; }
+      `;
+      win.document.head.append(style);
+      win.document.body.innerHTML = `<div class="flag">${c.flag}</div><div class="city">${c.city}</div><div class="time" id="pipClockTime">--:--:--</div>`;
+      updateClockPiP(win, c.tz);
+      win.addEventListener('pagehide', () => { clockPipWindows[c.tz] = null; });
+    } catch(e) { console.error(e); }
+  }
+
+  function updateClockPiP(win, tz) {
+    if (!win || win.closed) return;
+    const el = win.document.getElementById('pipClockTime');
+    if (el) el.textContent = new Intl.DateTimeFormat('ru-RU', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
+  }
+
+  function updateClocks() {
+    const now = new Date();
+    document.querySelectorAll('[data-time]').forEach(el => {
+      el.textContent = new Intl.DateTimeFormat('ru-RU', { timeZone: el.dataset.time, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+    });
+    Object.keys(clockPipWindows).forEach(tz => {
+      if (clockPipWindows[tz] && !clockPipWindows[tz].closed) updateClockPiP(clockPipWindows[tz], tz);
+    });
+  }
+
+  buildTopClocks();
+  updateClocks();
+
+  /* ========== ТАЙМЕРЫ ========== */
+  const CIRC = 2 * Math.PI * 118;
+  let timers = [];
+
+  function fmtHMS(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  }
+
+  function createTimer(name, minutes) {
+    const total = minutes * 60 * 1000;
+    return { id: 't' + Date.now() + Math.random().toString(36).slice(2, 6), name: name || 'Таймер', total, remaining: total, running: false, endAt: 0, pipWindow: null };
+  }
+
+  function addTimer(minutes = 5, name = '') { timers.push(createTimer(name, minutes)); renderTimers(); }
+
+  function renderTimers() {
+    const list = $('#timersList');
+    if (!timers.length) { list.innerHTML = '<div style="color: var(--dim); text-align:center; padding:40px; font-size:15px;">Нет таймеров. Добавьте первый!</div>'; return; }
+    list.innerHTML = timers.map(t => `
+      <div class="timer-card card" data-id="${t.id}">
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px;">
+          <input class="timer-name-input" type="text" placeholder="Название таймера" value="${t.name.replace(/"/g, '&quot;')}">
+          <button class="icon-btn timer-del" title="Удалить">✕</button>
+        </div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 260 260"><circle class="ring-bg" cx="130" cy="130" r="118"></circle><circle class="ring-fg" cx="130" cy="130" r="118" style="stroke-dasharray: ${CIRC};"></circle></svg>
+          <div class="ring-center"><div class="big-time">${fmtHMS(t.remaining)}</div><div class="muted timer-label">${t.running ? 'идёт отсчёт' : (t.remaining > 0 ? 'пауза' : 'готов')}</div></div>
+        </div>
+        <div class="time-inputs">
+          <label>Ч<input class="in-h" type="number" value="${Math.floor(t.total / 3600000)}" min="0" max="99"></label>
+          <label>М<input class="in-m" type="number" value="${Math.floor((t.total % 3600000) / 60000)}" min="0" max="59"></label>
+          <label>С<input class="in-s" type="number" value="${Math.floor((t.total % 60000) / 1000)}" min="0" max="59"></label>
+        </div>
+        <div class="row">
+          <button class="btn primary timer-toggle">${t.running ? 'Пауза' : (t.remaining > 0 ? 'Продолжить' : 'Старт')}</button>
+          <button class="btn timer-reset">Сброс</button>
+          <button class="btn timer-pip">Открыть в отдельном окне</button>
+        </div>
+      </div>
+    `).join('');
+
+    timers.forEach(t => {
+      const card = list.querySelector(`.timer-card[data-id="${t.id}"]`);
+      if (!card) return;
+      card.querySelector('.timer-name-input').addEventListener('input', (e) => { t.name = e.target.value; updateTimerUI(t); });
+      card.querySelector('.timer-del').addEventListener('click', () => { if (t.pipWindow) t.pipWindow.close(); timers = timers.filter(x => x.id !== t.id); renderTimers(); });
+      card.querySelector('.timer-toggle').addEventListener('click', () => toggleTimer(t));
+      card.querySelector('.timer-reset').addEventListener('click', () => resetTimer(t));
+      card.querySelector('.timer-pip').addEventListener('click', () => openPiP(t));
+      card.querySelectorAll('.in-h, .in-m, .in-s').forEach(inp => {
+        inp.addEventListener('input', () => {
+          if (t.running) return;
+          const h = parseInt(card.querySelector('.in-h').value) || 0;
+          const m = parseInt(card.querySelector('.in-m').value) || 0;
+          const s = parseInt(card.querySelector('.in-s').value) || 0;
+          t.total = (h * 3600 + m * 60 + s) * 1000;
+          t.remaining = t.total;
+          updateTimerUI(t);
+        });
+      });
+      updateTimerUI(t);
+    });
+  }
+
+  function updateTimerUI(t) {
+    const card = document.querySelector(`.timer-card[data-id="${t.id}"]`);
+    if (card) {
+      card.querySelector('.big-time').textContent = fmtHMS(t.remaining);
+      const frac = t.total > 0 ? Math.max(0, Math.min(1, t.remaining / t.total)) : 1;
+      card.querySelector('.ring-fg').style.strokeDashoffset = CIRC * (1 - frac);
+      card.querySelector('.timer-toggle').textContent = t.running ? 'Пауза' : (t.remaining > 0 ? 'Продолжить' : 'Старт');
+      card.querySelector('.timer-label').textContent = t.running ? 'идёт отсчёт' : (t.remaining > 0 ? 'пауза' : 'готов');
+    }
+    if (t.pipWindow && !t.pipWindow.closed) {
+      const doc = t.pipWindow.document;
+      const timeEl = doc.getElementById('pipTime');
+      const ringEl = doc.getElementById('pipRing');
+      const nameEl = doc.getElementById('pipName');
+      const labelEl = doc.getElementById('pipLabel');
+      const toggleBtn = doc.getElementById('pipToggle');
+      if (timeEl) timeEl.textContent = fmtHMS(t.remaining);
+      if (ringEl) ringEl.style.strokeDashoffset = CIRC * (1 - (t.total > 0 ? Math.max(0, Math.min(1, t.remaining / t.total)) : 1));
+      if (nameEl) nameEl.textContent = t.name || 'Таймер';
+      if (labelEl) labelEl.textContent = t.running ? 'идёт' : (t.remaining > 0 ? 'пауза' : 'готов');
+      if (toggleBtn) toggleBtn.textContent = t.running ? 'Пауза' : 'Старт';
+    }
+  }
+
+  function toggleTimer(t) {
+    ensureCtx();
+    if (t.running) { t.running = false; t.remaining = Math.max(0, t.endAt - Date.now()); updateTimerUI(t); }
+    else {
+      if (t.remaining <= 0) {
+        const card = document.querySelector(`.timer-card[data-id="${t.id}"]`);
+        if (card) {
+          const h = parseInt(card.querySelector('.in-h').value) || 0;
+          const m = parseInt(card.querySelector('.in-m').value) || 0;
+          const s = parseInt(card.querySelector('.in-s').value) || 0;
+          t.total = (h * 3600 + m * 60 + s) * 1000;
+          t.remaining = t.total;
+        }
+      }
+      if (t.remaining > 0) { t.running = true; t.endAt = Date.now() + t.remaining; updateTimerUI(t); }
+    }
+  }
+
+  function resetTimer(t) {
+    t.running = false;
+    const card = document.querySelector(`.timer-card[data-id="${t.id}"]`);
+    if (card) {
+      const h = parseInt(card.querySelector('.in-h').value) || 0;
+      const m = parseInt(card.querySelector('.in-m').value) || 0;
+      const s = parseInt(card.querySelector('.in-s').value) || 0;
+      t.total = (h * 3600 + m * 60 + s) * 1000;
+      t.remaining = t.total;
+    }
+    updateTimerUI(t);
+  }
+
+  async function openPiP(t) {
+    if (!('documentPictureInPicture' in window)) { alert('Ваш браузер не поддерживает Picture-in-Picture.'); return; }
+    if (t.pipWindow) { t.pipWindow.close(); t.pipWindow = null; return; }
+    try {
+      const win = await documentPictureInPicture.requestWindow({ width: 240, height: 300 });
+      t.pipWindow = win;
+      const root = getComputedStyle(document.documentElement);
+      const style = win.document.createElement('style');
+      style.textContent = `
+        body { background:${root.getPropertyValue('--pip-bg').trim()}; color:${root.getPropertyValue('--text').trim()}; font-family:sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; margin:0; overflow:hidden; position:relative; }
+        .ring-wrap { position:relative; width:160px; height:160px; }
+        .ring { width:100%; height:100%; transform:rotate(-90deg); }
+        .ring-bg { fill:none; stroke:rgba(128,128,128,0.2); stroke-width:6; }
+        .ring-fg { fill:none; stroke:${root.getPropertyValue('--accent').trim()}; stroke-width:6; stroke-linecap:round; }
+        .ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 10px; }
+        .pip-name { font-size:12px; font-weight:600; color:${root.getPropertyValue('--muted').trim()}; margin-bottom:4px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; }
+        .big-time { font-size:28px; font-weight:300; font-variant-numeric:tabular-nums; }
+        .label { font-size:10px; color:${root.getPropertyValue('--muted').trim()}; margin-top:2px; }
+        .controls { margin-top:14px; display:flex; gap:8px; }
+        .pip-btn { background:${root.getPropertyValue('--card-2').trim()}; color:${root.getPropertyValue('--text').trim()}; border:1px solid ${root.getPropertyValue('--line-strong').trim()}; padding:6px 12px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:12px; }
+      `;
+      win.document.head.append(style);
+      win.document.body.innerHTML = `
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 260 260"><circle class="ring-bg" cx="130" cy="130" r="118"></circle><circle class="ring-fg" id="pipRing" cx="130" cy="130" r="118" style="stroke-dasharray:${CIRC};"></circle></svg>
+          <div class="ring-center"><div class="pip-name" id="pipName">${t.name || 'Таймер'}</div><div class="big-time" id="pipTime">${fmtHMS(t.remaining)}</div><div class="label" id="pipLabel">${t.running ? 'идёт' : 'пауза'}</div></div>
+        </div>
+        <div class="controls"><button class="pip-btn" id="pipToggle">${t.running ? 'Пауза' : 'Старт'}</button></div>
+      `;
+      win.document.getElementById('pipToggle').addEventListener('click', () => toggleTimer(t));
+      win.addEventListener('pagehide', () => { t.pipWindow = null; });
+      updateTimerUI(t);
+    } catch (err) { console.error(err); }
+  }
+
+  setInterval(() => {
+    timers.forEach(t => {
+      if (t.running) {
+        const left = t.endAt - Date.now();
+        if (left <= 0) { t.remaining = 0; t.running = false; updateTimerUI(t); playMelody(); showToast('Таймер', t.name || 'Время вышло!'); }
+        else { t.remaining = left; updateTimerUI(t); }
+      }
+    });
+  }, 100);
+
+  $('#addTimerBtn').addEventListener('click', () => addTimer(5));
+  document.querySelectorAll('.quick-add').forEach(btn => {
+    btn.addEventListener('click', () => addTimer(Number(btn.dataset.min)));
+  });
+
+  addTimer(5, 'Мой таймер');
+
+  /* ========== СЕКУНДОМЕР ========== */
+  const sw = { running: false, elapsed: 0, startAt: 0, raf: null };
+  const swDisplay = $('#swDisplay');
+  function fmtSW(ms) {
+    const s = Math.max(0, ms);
+    const m = Math.floor(s / 60000);
+    const sec = Math.floor((s % 60000) / 1000);
+    const cs = Math.floor((s % 1000) / 10);
+    return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
+  }
+  function swLoop() { if (!sw.running) return; swDisplay.textContent = fmtSW(sw.elapsed + (performance.now() - sw.startAt)); sw.raf = requestAnimationFrame(swLoop); }
+  $('#swStart').addEventListener('click', () => {
+    if (sw.running) { sw.elapsed += performance.now() - sw.startAt; sw.running = false; cancelAnimationFrame(sw.raf); $('#swStart').textContent = 'Продолжить'; }
+    else { sw.startAt = performance.now(); sw.running = true; $('#swStart').textContent = 'Пауза'; swLoop(); }
+  });
+  $('#swReset').addEventListener('click', () => { sw.running = false; cancelAnimationFrame(sw.raf); sw.elapsed = 0; swDisplay.textContent = '00:00.00'; $('#swStart').textContent = 'Старт'; $('#laps').innerHTML = ''; });
+
+  /* ========== УЧЁТ ========== */
+  let money = JSON.parse(localStorage.getItem('hamzat.money')) || [];
+  const moneyList = $('#moneyList');
+  const moneyTotalEl = $('#moneyTotalValue');
+  function renderMoney() {
+    if (!money.length) moneyList.innerHTML = '<div style="color: var(--dim); text-align: center; padding: 24px; font-size:15px;">Нет записей</div>';
+    else {
+      moneyList.innerHTML = money.map(m => `
+        <div class="money-row">
+          <div class="money-info"><p class="money-name">${m.name}</p><p class="money-date">${new Date(m.ts).toLocaleString('ru-RU')}</p></div>
+          <div class="money-sum ${m.amount >= 0 ? 'pos' : 'neg'}">${m.amount >= 0 ? '+' : ''}${m.amount.toLocaleString('ru-RU', {minimumFractionDigits: 2})} ₽</div>
+          <button class="icon-btn" data-del-money="${m.id}">✕</button>
+        </div>
+      `).join('');
+    }
+    const total = money.reduce((s, m) => s + m.amount, 0);
+    moneyTotalEl.textContent = total.toLocaleString('ru-RU', {minimumFractionDigits: 2}) + ' ₽';
+  }
+  $('#addMoney').addEventListener('click', () => {
+    const name = $('#moneyName').value.trim(); const amt = parseFloat($('#moneyAmount').value);
+    if (!name || isNaN(amt)) return;
+    money.unshift({ id: Date.now().toString(), name, amount: amt, ts: Date.now() });
+    localStorage.setItem('hamzat.money', JSON.stringify(money));
+    renderMoney(); $('#moneyName').value = ''; $('#moneyAmount').value = '';
+  });
+  moneyList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-del-money]'); if (!btn) return;
+    money = money.filter(m => m.id !== btn.dataset.delMoney);
+    localStorage.setItem('hamzat.money', JSON.stringify(money)); renderMoney();
+  });
+  renderMoney();
+
+  /* ========== ИГРА HamzJump ========== */
+  const canvas = $('#gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  gameState = 'idle';
+  let gameScore = 0;
+  let gameBest = Number(localStorage.getItem('hamzat.gameBest')) || 0;
+  $('#gameBestHUD').textContent = gameBest;
+
+  const player = { x: 70, y: H - 76, w: 32, h: 50, vy: 0, jumpForce: -12, gravity: 0.6, grounded: true };
+  let obstacles = [];
+  let clouds = [];
+  let speed = 5;
+  let groundOffset = 0;
+  let spawnTimer = 0;
+  let animFrame = null;
+  let lastTime = 0;
+
+  for (let i = 0; i < 4; i++) clouds.push({ x: Math.random() * W, y: 30 + Math.random() * 60, s: 0.5 + Math.random() * 0.7 });
+
+  function resetGame() {
+    gameScore = 0; speed = 5; obstacles = []; spawnTimer = 0; groundOffset = 0;
+    player.y = H - 76; player.vy = 0; player.grounded = true;
+    $('#gameScoreHUD').textContent = '0';
+  }
+
+  function spawnObstacle() {
+    const type = Math.random();
+    let w, h;
+    if (type < 0.6) { w = 18 + Math.random() * 8; h = 30 + Math.random() * 15; }
+    else if (type < 0.9) { w = 26 + Math.random() * 10; h = 40 + Math.random() * 15; }
+    else { w = 40 + Math.random() * 15; h = 35 + Math.random() * 10; }
+    obstacles.push({ x: W + 20, y: H - 26 - h, w, h });
+  }
+
+  function jump() { if (gameState === 'running' && player.grounded) { player.vy = player.jumpForce; player.grounded = false; } }
+
+  function gameLoop(timestamp) {
+    if (gameState !== 'running') { animFrame = null; return; }
+    if (!lastTime) lastTime = timestamp;
+    const dt = Math.min(50, timestamp - lastTime) / 16.67;
+    lastTime = timestamp;
+
+    player.vy += player.gravity * dt;
+    player.y += player.vy * dt;
+    if (player.y >= H - 76) { player.y = H - 76; player.vy = 0; player.grounded = true; }
+
+    groundOffset = (groundOffset + speed * dt) % 40;
+
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+      const o = obstacles[i];
+      o.x -= speed * dt;
+      if (o.x + o.w < 0) { obstacles.splice(i, 1); continue; }
+      const pb = { x: player.x + 4, y: player.y + 4, w: player.w - 8, h: player.h - 8 };
+      if (pb.x < o.x + o.w && pb.x + pb.w > o.x && pb.y < o.y + o.h && pb.y + pb.h > o.y) { gameOver(); return; }
+    }
+
+    gameScore += dt * 0.15;
+    if (Math.floor(gameScore) > Math.floor(gameScore - 0.15)) $('#gameScoreHUD').textContent = Math.floor(gameScore);
+    speed = 5 + Math.min(gameScore * 0.03, 8);
+
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) { spawnObstacle(); spawnTimer = Math.max(40, 70 + Math.random() * 50 - Math.min(gameScore * 0.5, 30)); }
+
+    clouds.forEach(c => { c.x -= c.s * dt * 0.5; if (c.x < -100) { c.x = W + 50; c.y = 30 + Math.random() * 60; c.s = 0.5 + Math.random() * 0.7; } });
+
+    drawJump();
+    animFrame = requestAnimationFrame(gameLoop);
+  }
+
+  function drawJump() {
+    const root = getComputedStyle(document.documentElement);
+    const isDark = isHexDark(root.getPropertyValue('--bg').trim());
+    const bg = isDark ? '#1a1d23' : '#f0f2f5';
+    const ground = isDark ? '#2a2f38' : '#d0d5dc';
+    const groundLine = isDark ? '#3a4050' : '#b0b8c4';
+    const obsColor = isDark ? '#8a929e' : '#6c757d';
+    const obsDark = isDark ? '#666e7b' : '#495057';
+    const cloudColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    clouds.forEach(c => {
+      ctx.fillStyle = cloudColor;
+      ctx.beginPath(); ctx.arc(c.x, c.y, 18 * c.s, 0, Math.PI * 2);
+      ctx.arc(c.x + 20 * c.s, c.y - 6 * c.s, 22 * c.s, 0, Math.PI * 2);
+      ctx.arc(c.x + 42 * c.s, c.y, 16 * c.s, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = ground; ctx.fillRect(0, H - 26, W, 26);
+    ctx.strokeStyle = groundLine; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, H - 26); ctx.lineTo(W, H - 26); ctx.stroke();
+    ctx.fillStyle = groundLine;
+    for (let i = -1; i < W / 40 + 1; i++) {
+      const x = i * 40 - groundOffset;
+      ctx.fillRect(x, H - 18, 6, 2); ctx.fillRect(x + 18, H - 10, 4, 2);
+    }
+    obstacles.forEach(o => {
+      ctx.fillStyle = 'rgba(0,0,0,0.15)';
+      ctx.beginPath(); ctx.ellipse(o.x + o.w / 2, H - 26, o.w / 2 + 4, 3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = obsColor;
+      ctx.fillRect(o.x + o.w * 0.35, o.y, o.w * 0.3, o.h);
+      ctx.fillRect(o.x + o.w * 0.1, o.y + o.h * 0.25, o.w * 0.3, o.h * 0.15);
+      ctx.fillRect(o.x + o.w * 0.6, o.y + o.h * 0.4, o.w * 0.3, o.h * 0.15);
+      ctx.fillStyle = obsDark;
+      ctx.fillRect(o.x + o.w * 0.42, o.y + 4, 2, o.h - 8);
+    });
+
+    ctx.save(); ctx.translate(player.x, player.y);
+    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(16, 54, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+    const legPhase = Math.floor(gameScore * 3) % 2;
+    let ll = 0, rl = 0;
+    if (player.grounded && gameState === 'running') { if (legPhase === 0) { ll = -4; rl = 2; } else { ll = 2; rl = -4; } }
+    ctx.fillStyle = '#e6c229'; ctx.fillRect(6, 36 + ll, 8, 14); ctx.fillStyle = '#222'; ctx.fillRect(6, 46 + ll, 9, 5);
+    ctx.fillStyle = '#e6c229'; ctx.fillRect(18, 36 + rl, 8, 14); ctx.fillStyle = '#222'; ctx.fillRect(18, 46 + rl, 9, 5);
+    ctx.fillStyle = '#e6c229'; ctx.fillRect(4, 22, 24, 18);
+    ctx.fillStyle = '#333'; ctx.fillRect(15, 22, 2, 18);
+    ctx.fillStyle = '#e6c229'; ctx.fillRect(-2, 24, 6, 14); ctx.fillRect(28, 24, 6, 14);
+    ctx.fillStyle = '#2b5797'; ctx.fillRect(-2, 38, 6, 6); ctx.fillRect(28, 38, 6, 6);
+    ctx.fillStyle = '#d94141'; ctx.beginPath(); ctx.arc(16, 12, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(16, 12, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2b5797'; ctx.fillRect(10, 20, 12, 3);
+    ctx.restore();
+  }
+
+  function startGame() {
+    resetGame(); gameState = 'running';
+    $('#gameOverlay').classList.remove('show'); $('#gameHud').style.display = 'flex';
+    $('#pauseIcon').style.display = 'block'; $('#playIcon').style.display = 'none';
+    lastTime = 0; if (animFrame) cancelAnimationFrame(animFrame);
+    animFrame = requestAnimationFrame(gameLoop);
+  }
+  function pauseGame() {
+    if (gameState !== 'running') return;
+    gameState = 'paused'; if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+    $('#gameOverlayTitle').textContent = 'Пауза';
+    $('#gameOverlayText').textContent = 'Игра приостановлена';
+    $('#gameStartBtn').textContent = 'Продолжить';
+    $('#gameOverlay').classList.add('show');
+    $('#pauseIcon').style.display = 'none'; $('#playIcon').style.display = 'block';
+  }
+  function resumeGame() {
+    if (gameState !== 'paused') return;
+    gameState = 'running';
+    $('#gameOverlay').classList.remove('show');
+    $('#pauseIcon').style.display = 'block'; $('#playIcon').style.display = 'none';
+    lastTime = performance.now();
+    if (animFrame) cancelAnimationFrame(animFrame);
+    animFrame = requestAnimationFrame(gameLoop);
+  }
+  function gameOver() {
+    gameState = 'over';
+    if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+    $('#gameHud').style.display = 'none';
+    const finalScore = Math.floor(gameScore);
+    if (finalScore > gameBest) { gameBest = finalScore; localStorage.setItem('hamzat.gameBest', gameBest); $('#gameBestHUD').textContent = gameBest; }
+    $('#gameOverlayTitle').textContent = 'Игра окончена!';
+    $('#gameOverlayText').textContent = `Счёт: ${finalScore}. Рекорд: ${gameBest}`;
+    $('#gameStartBtn').textContent = 'Играть снова';
+    $('#gameOverlay').classList.add('show'); drawJump();
+  }
+  function drawIdleJump() {
+    resetGame(); gameState = 'idle'; $('#gameHud').style.display = 'none';
+    $('#gameOverlayTitle').textContent = 'Готовы?';
+    $('#gameOverlayText').textContent = 'Пробел, клик или тап — прыжок';
+    $('#gameStartBtn').textContent = 'Играть'; drawJump();
+  }
+  function togglePause() { if (gameState === 'running') pauseGame(); else if (gameState === 'paused') resumeGame(); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'ArrowUp') {
+      if (document.querySelector('.nav-item.active[data-tab="game"]')) { e.preventDefault(); if (gameState === 'running') jump(); }
+    }
+    if (e.code === 'Escape') {
+      if (document.querySelector('.nav-item.active[data-tab="game"]') && (gameState === 'running' || gameState === 'paused')) togglePause();
+    }
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (gameState === 'running') jump();
+    else if (gameState === 'idle' || gameState === 'over') startGame();
+  });
+
+  $('#gamePauseToggle').addEventListener('click', togglePause);
+  $('#gameStartBtn').addEventListener('click', () => { if (gameState === 'paused') resumeGame(); else startGame(); });
+  drawIdleJump();
+
+  /* ========== ИГРА HamzCook ========== */
+  const INGREDIENTS = [
+    { emoji: '🍅', name: 'Помидор' }, { emoji: '🧀', name: 'Сыр' }, { emoji: '🥩', name: 'Мясо' }, { emoji: '🥬', name: 'Салат' },
+    { emoji: '🍞', name: 'Хлеб' }, { emoji: '🥚', name: 'Яйцо' }, { emoji: '🥔', name: 'Картофель' }, { emoji: '🥕', name: 'Морковь' },
+    { emoji: '🧅', name: 'Лук' }, { emoji: '🍄', name: 'Грибы' }, { emoji: '🍚', name: 'Рис' }, { emoji: '🍝', name: 'Паста' },
+    { emoji: '🍗', name: 'Курица' }, { emoji: '🐟', name: 'Рыба' }, { emoji: '🥑', name: 'Авокадо' }, { emoji: '🌶️', name: 'Перец' }
+  ];
+
+  const RECIPES = [
+    { name: 'Бургер', emoji: '🍔', ingredients: ['🍞', '🥩', '🧀', '🥬', '🍅'] },
+    { name: 'Салат', emoji: '🥗', ingredients: ['🥬', '🍅', '🥑', '🧅'] },
+    { name: 'Пицца', emoji: '🍕', ingredients: ['🍞', '🧀', '🍅', '🍄'] },
+    { name: 'Омлет', emoji: '🍳', ingredients: ['🥚', '🧀', '🍅', '🧅'] },
+    { name: 'Суши', emoji: '🍣', ingredients: ['🍚', '🐟', '🥑'] },
+    { name: 'Паста', emoji: '🍝', ingredients: ['🍝', '🍅', '🧀', '🍄'] },
+    { name: 'Суп', emoji: '🥣', ingredients: ['🥔', '🥕', '🧅', '🍗'] },
+    { name: 'Тако', emoji: '🌮', ingredients: ['🍞', '🥩', '🍅', '🥬', '🌶️'] },
+    { name: 'Картошка фри', emoji: '🍟', ingredients: ['🥔', '🌶️'] },
+    { name: 'Курица с рисом', emoji: '🍛', ingredients: ['🍗', '🍚', '🥕', '🧅'] }
+  ];
+
+  let cookScore = 0;
+  let cookBest = Number(localStorage.getItem('hamzat.cookBest')) || 0;
+  let currentRecipe = null;
+  let collectedIngredients = [];
+  let cookActive = false;
+
+  $('#cookBestHUD').textContent = cookBest;
+
+  const ingGrid = $('#cookIngredients');
+  const assemblyArea = $('#assemblyArea');
+  const cookPlate = $('#cookPlate');
+  const assemblyHint = $('#assemblyHint');
+
+  // Рендер сетки ингредиентов
+  ingGrid.innerHTML = INGREDIENTS.map(ing => `
+    <div class="ing-btn" data-emoji="${ing.emoji}">
+      <div class="ing-emoji">${ing.emoji}</div>
+      <div class="ing-name">${ing.name}</div>
+    </div>
+  `).join('');
+
+  function startCook() {
+    cookScore = 0;
+    $('#cookScoreHUD').textContent = '0';
+    cookActive = true;
+    $('#cookOverlay').classList.remove('show');
+    loadNextRecipe();
+  }
+
+  function loadNextRecipe() {
+    collectedIngredients = [];
+    // сброс визуала тарелки
+    assemblyArea.innerHTML = '';
+    cookPlate.classList.remove('done');
+    assemblyHint.textContent = 'Кликай по продуктам слева — они появятся на тарелке';
+
+    // сброс затемнения использованных ингредиентов
+    ingGrid.querySelectorAll('.ing-btn').forEach(b => b.classList.remove('used'));
+
+    const randomIndex = Math.floor(Math.random() * RECIPES.length);
+    currentRecipe = JSON.parse(JSON.stringify(RECIPES[randomIndex]));
+
+    $('#recipeDish').textContent = currentRecipe.emoji;
+    $('#recipeName').textContent = currentRecipe.name;
+
+    renderRecipeList();
+  }
+
+  function renderRecipeList() {
+    const list = $('#recipeList');
+    list.innerHTML = currentRecipe.ingredients.map((ing) => {
+      const isDone = collectedIngredients.includes(ing);
+      const ingData = INGREDIENTS.find(i => i.emoji === ing);
+      return `<div class="recipe-item ${isDone ? 'done' : ''}">
+        <span class="check">${isDone ? '✓' : '○'}</span>
+        <span>${ingData ? ingData.name : ing} ${ing}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function addIngredientToPlate(emoji) {
+    // Не даём дублировать уже положенный ингредиент на тарелку
+    const existing = assemblyArea.querySelectorAll('.assembly-item');
+    // Находим, что уже было добавлено
+    if (collectedIngredients.includes(emoji)) return;
+    // Проверяем, не в списке ли — для страховки
+    const count = collectedIngredients.filter(x => x === emoji).length;
+    if (count > 0) return;
+
+    const span = document.createElement('span');
+    span.className = 'assembly-item';
+    span.textContent = emoji;
+    assemblyArea.appendChild(span);
+  }
+
+  function showDishDone() {
+    // Очищаем тарелку и показываем готовое блюдо
+    assemblyArea.innerHTML = '';
+    const done = document.createElement('div');
+    done.className = 'assembly-done';
+    done.innerHTML = `
+      <div class="big-dish">${currentRecipe.emoji}</div>
+      <div class="dish-name">${currentRecipe.name}</div>
+    `;
+    assemblyArea.appendChild(done);
+    cookPlate.classList.add('done');
+    assemblyHint.textContent = 'Блюдо готово! 🎉';
+  }
+
+  function handleIngredientClick(emoji) {
+    if (!cookActive || !currentRecipe) return;
+
+    const isRequired = currentRecipe.ingredients.includes(emoji);
+    const alreadyCollected = collectedIngredients.includes(emoji);
+
+    if (isRequired && !alreadyCollected) {
+      collectedIngredients.push(emoji);
+      addIngredientToPlate(emoji);
+      renderRecipeList();
+
+      // помечаем нажатую кнопку как использованную (затемняем)
+      const usedBtn = ingGrid.querySelector(`[data-emoji="${emoji}"]`);
+      if (usedBtn) usedBtn.classList.add('used');
+
+      // звук добавления — короткий приятный "блип"
+      ensureCtx();
+      playNote(880, audioCtx ? audioCtx.currentTime : 0, 0.08, 0.25);
+
+      // проверка завершения
+      if (collectedIngredients.length === currentRecipe.ingredients.length) {
+        cookActive = false;
+
+        // Звук успеха
+        const t = audioCtx ? audioCtx.currentTime : 0;
+        playNote(880, t, 0.15, 0.35);
+        playNote(1108.73, t + 0.15, 0.15, 0.35);
+        playNote(1318.51, t + 0.3, 0.35, 0.35);
+
+        setTimeout(() => {
+          showDishDone();
+          cookScore++;
+          $('#cookScoreHUD').textContent = cookScore;
+          if (cookScore > cookBest) {
+            cookBest = cookScore;
+            localStorage.setItem('hamzat.cookBest', cookBest);
+            $('#cookBestHUD').textContent = cookBest;
+          }
+          // Показываем плашку "Отлично!"
+          const msg = $('#cookMsg');
+          msg.classList.add('show');
+        }, 250);
+
+        setTimeout(() => {
+          const msg = $('#cookMsg');
+          msg.classList.remove('show');
+          cookActive = true;
+          loadNextRecipe();
+        }, 1900);
+      }
+    } else {
+      // Ошибка — не тот продукт или уже собран
+      const btn = ingGrid.querySelector(`[data-emoji="${emoji}"]`);
+      if (btn) {
+        btn.classList.add('shake');
+        setTimeout(() => btn.classList.remove('shake'), 400);
+      }
+      ensureCtx();
+      playNote(220, audioCtx ? audioCtx.currentTime : 0, 0.2, 0.25);
+    }
+  }
+
+  ingGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ing-btn');
+    if (btn) handleIngredientClick(btn.dataset.emoji);
+  });
+
+  $('#cookStartBtn').addEventListener('click', startCook);
+
+  /* ========== ЧАТ С ИИ ========== */
+  const chatMessages = $('#chatMessages');
+  const chatInput = $('#chatInput');
+  const chatSendBtn = $('#chatSendBtn');
+  const chatModeBadge = $('#chatModeBadge');
+  const apiKeyInput = $('#apiKeyInput');
+  const modelSelect = $('#modelSelect');
+
+  let chatHistory = JSON.parse(localStorage.getItem('hamzat.chat')) || [];
+  let chatWaiting = false;
+
+  apiKeyInput.value = localStorage.getItem('hamzat.apiKey') || '';
+  modelSelect.value = localStorage.getItem('hamzat.model') || 'gpt-4o-mini';
+
+  function updateChatModeBadge() {
+    const key = localStorage.getItem('hamzat.apiKey');
+    if (key && key.startsWith('sk-')) { chatModeBadge.textContent = 'API подключен'; chatModeBadge.classList.add('live'); }
+    else { chatModeBadge.textContent = 'Демо-режим'; chatModeBadge.classList.remove('live'); }
+  }
+  updateChatModeBadge();
+
+  $('#saveApiKey').addEventListener('click', () => {
+    const key = apiKeyInput.value.trim();
+    if (key && !key.startsWith('sk-')) { showToast('Ошибка', 'Ключ обычно начинается с "sk-"'); return; }
+    localStorage.setItem('hamzat.apiKey', key);
+    localStorage.setItem('hamzat.model', modelSelect.value);
+    updateChatModeBadge();
+    showToast('Настройки сохранены', key ? 'Теперь чат работает через OpenAI' : 'Ключ удалён, включён демо-режим');
+  });
+
+  function saveChat() { localStorage.setItem('hamzat.chat', JSON.stringify(chatHistory)); }
+
+  function renderChat() {
+    if (!chatHistory.length) {
+      chatMessages.innerHTML = `<div class="chat-empty"><div class="big-icon">💬</div><p>Привет! Я твой ИИ-помощник. Задай любой вопрос.</p><p style="font-size:12px; color:var(--dim);">Для реальных ответов укажи ключ OpenAI выше.</p></div>`;
+      return;
+    }
+    chatMessages.innerHTML = chatHistory.map(msg => `
+      <div class="chat-msg ${msg.role}">
+        <div class="avatar">${msg.role === 'user' ? 'Я' : 'И'}</div>
+        <div class="chat-bubble">${msg.content}</div>
+      </div>
+    `).join('');
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  renderChat();
+
+  async function sendChatMessage() {
+    const text = chatInput.value.trim();
+    if (!text || chatWaiting) return;
+    chatInput.value = ''; chatInput.style.height = '48px';
+    chatWaiting = true; chatSendBtn.disabled = true;
+
+    chatHistory.push({ role: 'user', content: text });
+    saveChat(); renderChat();
+
+    const typingEl = document.createElement('div');
+    typingEl.className = 'chat-typing'; typingEl.id = 'chatTypingIndicator';
+    typingEl.innerHTML = '<span></span><span></span><span></span>';
+    chatMessages.appendChild(typingEl);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    const key = localStorage.getItem('hamzat.apiKey');
+    let reply = '';
+
+    if (key && key.startsWith('sk-')) {
+      try {
+        const model = localStorage.getItem('hamzat.model') || 'gpt-4o-mini';
+        const messagesForApi = [
+          { role: 'system', content: 'Ты полезный ассистент. Отвечай кратко и по делу.' },
+          ...chatHistory.map(m => ({ role: m.role === 'ai' ? 'assistant' : m.role, content: m.content }))
+        ];
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+          body: JSON.stringify({ model, messages: messagesForApi })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message || 'Ошибка API');
+        reply = data.choices[0].message.content;
+      } catch (err) {
+        reply = 'Ошибка запроса к OpenAI: ' + err.message + '\n\nЕсли ошибка соединения — браузер блокирует прямой запрос из-за CORS. Нужен прокси-сервер.';
+      }
+    } else {
+      await new Promise(r => setTimeout(r, 900));
+      const lower = text.toLowerCase();
+      if (lower.includes('привет') || lower.includes('здравствуй')) reply = 'Привет! Я демо-ИИ. Чтобы я отвечал по-настоящему, вставь API-ключ OpenAI в поле выше.';
+      else if (lower.includes('игра') || lower.includes('hamz')) reply = 'У нас две игры: HamzJump (прыжки) и HamzCook (готовка блюд). Попробуй обе!';
+      else reply = 'Это демо-ответ. Подключи API-ключ OpenAI, чтобы получать реальные ответы.\n\nТвой запрос: «' + text + '»';
+    }
+
+    const typing = $('#chatTypingIndicator');
+    if (typing) typing.remove();
+
+    chatHistory.push({ role: 'ai', content: reply });
+    saveChat(); renderChat();
+    chatWaiting = false; chatSendBtn.disabled = false; chatInput.focus();
+  }
+
+  chatSendBtn.addEventListener('click', sendChatMessage);
+  chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } });
+  chatInput.addEventListener('input', () => { chatInput.style.height = '48px'; chatInput.style.height = Math.min(140, chatInput.scrollHeight) + 'px'; });
+  $('#chatClearBtn').addEventListener('click', () => {
+    if (confirm('Очистить историю чата?')) { chatHistory = []; saveChat(); renderChat(); }
+  });
+
+  /* ========== ТОСТЫ ========== */
+  function showToast(title, sub) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = `<strong>${title}</strong><br><span style="font-size:13px; color:var(--muted);">${sub}</span>`;
+    $('#toastWrap').appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 6000);
+  }
+
+  setInterval(() => { checkNotes(); updateClocks(); }, 1000);
+
+  const now = new Date();
+  now.setMinutes(now.getMinutes() + 5);
+  $('#noteWhen').value = now.toISOString().slice(0, 16);
+
+})();
+</script>
+</body>
+</html>
