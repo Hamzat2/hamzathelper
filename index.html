@@ -26,23 +26,16 @@
     --sidebar-bg: #1c1f25;
     --pip-bg: #1c1f25;
   }
-
   *{ box-sizing: border-box; }
   html, body{ margin:0; padding:0; height: 100%; }
-
   body {
     font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    display: flex;
-    overflow: hidden;
+    background-color: var(--bg); color: var(--text);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    display: flex; overflow: hidden;
     transition: background-color 0.3s, color 0.3s;
-    font-size: 16px;
-    letter-spacing: 0.1px;
+    font-size: 16px; letter-spacing: 0.1px;
   }
-
   h1, h2, h3, h4,
   .brand h1, .card h2, .top-title, .game-overlay h3, .settings-header h3,
   .cook-score-value, .money-total-value, .recipe-dish-name, .cook-score-box .cook-score-value,
@@ -50,24 +43,18 @@
     font-family: 'Sora', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: -0.4px;
   }
-
   ::-webkit-scrollbar{ width:10px; height:10px; }
   ::-webkit-scrollbar-thumb{ background:var(--line-strong); border-radius:8px; }
   ::-webkit-scrollbar-track{ background:transparent; }
 
   .sidebar {
-    width: 280px;
-    background: var(--sidebar-bg);
+    width: 280px; background: var(--sidebar-bg);
     border-right: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    padding: 28px 20px;
-    flex-shrink: 0;
+    display: flex; flex-direction: column;
+    padding: 28px 20px; flex-shrink: 0;
     transition: transform 0.3s ease, background 0.3s;
-    z-index: 100;
-    height: 100vh;
+    z-index: 100; height: 100vh;
   }
-
   .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; padding: 0 8px; cursor: pointer; user-select: none; border-radius: 12px; transition: background 0.15s; }
   .brand:hover { background: var(--card-2); }
   .brand .logo-h {
@@ -94,8 +81,7 @@
   .nav-item:hover { background: var(--card-2); color: var(--text); }
   .nav-item.active {
     background: var(--card-2); color: var(--accent); font-weight: 700;
-    transform: scale(1.06);
-    z-index: 1;
+    transform: scale(1.06); z-index: 1;
     box-shadow: 0 4px 18px rgba(255, 45, 85, 0.18);
   }
   .nav-item .icon {
@@ -107,7 +93,6 @@
   .nav-item.active .icon { filter: grayscale(100%) contrast(1.5) opacity(1) drop-shadow(0 0 4px var(--accent)); }
 
   .main-wrapper { flex-grow: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; position: relative; min-width: 0; }
-
   .top-bar {
     display: flex; align-items: center; justify-content: space-between;
     gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line);
@@ -178,7 +163,7 @@
   .note-form { display: grid; grid-template-columns: 1fr 260px auto; gap: 16px; }
   .notes-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
   .note-card {
-    display: flex; align-items: center; gap: 20px; background: var(--card-2);
+    display: flex; align-items: center; gap: 12px; background: var(--card-2);
     border: 1px solid var(--line); border-left: 4px solid var(--accent);
     border-radius: 14px; padding: 20px 24px;
   }
@@ -192,6 +177,12 @@
     display: grid; place-items: center;
   }
   .icon-btn:hover { background: var(--line); color: var(--danger); }
+  .pip-icon-btn {
+    flex: none; width: 40px; height: 40px; border-radius: 10px; border: none;
+    background: transparent; color: var(--dim); cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .pip-icon-btn:hover { background: var(--line); color: var(--accent); }
 
   #timersList { display: flex; flex-direction: column; gap: 24px; }
   .timer-card { text-align: center; position: relative; }
@@ -218,7 +209,6 @@
     font-size: 13px; font-family: inherit; font-weight: 600; transition: all 0.2s ease;
   }
   .chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(255, 45, 85, 0.05); transform: translateY(-1px); }
-  .chip:active { transform: translateY(0); }
 
   .sw-time { font-size: 56px; font-weight: 300; font-variant-numeric: tabular-nums; text-align: center; margin: 20px 0; }
   .laps { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; max-height: 240px; overflow-y: auto; }
@@ -244,21 +234,14 @@
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 64px; font-weight: 900; color: #fff;
     box-shadow: 0 0 60px rgba(231, 76, 60, 0.55), 0 10px 30px rgba(0,0,0,0.25);
-    margin-bottom: 28px;
-    font-family: 'Sora', sans-serif;
-    letter-spacing: -2px;
+    margin-bottom: 28px; font-family: 'Sora', sans-serif; letter-spacing: -2px;
   }
   .home-title {
-    font-size: 56px;
-    margin: 0 0 14px;
-    font-weight: 800;
-    line-height: 1.05;
+    font-size: 56px; margin: 0 0 14px; font-weight: 800; line-height: 1.05;
     color: var(--text);
     background: linear-gradient(135deg, var(--text) 30%, var(--accent) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: -1.5px;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; letter-spacing: -1.5px;
   }
   .home-tagline { font-size: 19px; color: var(--muted); margin: 0; font-weight: 500; letter-spacing: 0.2px; }
   .home-text { font-size: 16px; line-height: 1.75; color: var(--muted); margin: 0; }
@@ -267,90 +250,50 @@
   .home-desc-card {
     border-left: 4px solid var(--accent);
     background: linear-gradient(135deg, var(--card) 0%, var(--card-2) 100%);
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
   }
   .home-desc-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -20%;
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
+    content: ''; position: absolute; top: -50%; right: -20%;
+    width: 320px; height: 320px; border-radius: 50%;
     background: radial-gradient(circle, rgba(255,45,85,0.16) 0%, transparent 70%);
     pointer-events: none;
   }
   .home-desc-card .home-text { position: relative; z-index: 1; }
   .home-desc-card h2 { color: var(--accent); letter-spacing: 0.5px; }
 
-  .home-features {
-    list-style: none; padding: 0; margin: 0;
-    display: grid; gap: 12px;
-  }
+  .home-features { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .home-features li {
     display: flex; align-items: center; gap: 14px;
-    padding: 14px 18px;
-    background: var(--card-2);
-    border-radius: 12px;
-    font-size: 15px;
-    color: var(--muted);
-    transition: background 0.15s, transform 0.15s;
-    border: 1px solid transparent;
+    padding: 14px 18px; background: var(--card-2); border-radius: 12px;
+    font-size: 15px; color: var(--muted);
+    transition: background 0.15s, transform 0.15s; border: 1px solid transparent;
   }
   .home-features li:hover { background: var(--line); transform: translateX(3px); border-color: var(--line-strong); }
   .home-features .feat-icon {
-    font-size: 22px;
-    width: 34px;
-    text-align: center;
-    filter: grayscale(100%) contrast(1.3);
-    flex-shrink: 0;
+    font-size: 22px; width: 34px; text-align: center;
+    filter: grayscale(100%) contrast(1.3); flex-shrink: 0;
   }
   .home-features b { color: var(--text); }
 
   /* ================= КАЛЬКУЛЯТОР ================= */
   .calc-card { max-width: 580px; margin: 0 auto; width: 100%; }
   .calc-display {
-    background: var(--card-2);
-    border: 1px solid var(--line-strong);
-    border-radius: 14px;
-    padding: 22px 20px;
-    font-size: 38px;
-    font-weight: 700;
-    text-align: right;
-    margin-bottom: 16px;
-    overflow-x: auto;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    min-height: 96px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    word-break: break-all;
-    color: var(--text);
-    letter-spacing: -1px;
+    background: var(--card-2); border: 1px solid var(--line-strong);
+    border-radius: 14px; padding: 22px 20px;
+    font-size: 38px; font-weight: 700; text-align: right;
+    margin-bottom: 16px; overflow-x: auto; white-space: nowrap;
+    font-variant-numeric: tabular-nums; min-height: 96px;
+    display: flex; align-items: center; justify-content: flex-end;
+    word-break: break-all; color: var(--text); letter-spacing: -1px;
   }
-  .calc-display::-webkit-scrollbar { height: 4px; }
-  .calc-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 10px;
-  }
+  .calc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
   .calc-btn {
-    aspect-ratio: 1;
-    border-radius: 14px;
-    border: 1px solid var(--line-strong);
-    background: var(--card-2);
-    color: var(--text);
-    font-family: 'Sora', 'Manrope', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    cursor: pointer;
+    aspect-ratio: 1; border-radius: 14px;
+    border: 1px solid var(--line-strong); background: var(--card-2);
+    color: var(--text); font-family: 'Sora', 'Manrope', sans-serif;
+    font-size: 22px; font-weight: 700; cursor: pointer;
     transition: background 0.15s, transform 0.08s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 2px;
+    display: flex; align-items: center; justify-content: center; padding: 0 2px;
   }
   .calc-btn:hover { background: var(--line); }
   .calc-btn:active { transform: scale(0.96); }
@@ -359,12 +302,8 @@
   .calc-btn.calc-func { background: var(--card); color: var(--muted); font-size: 19px; }
   .calc-btn.calc-func:hover { color: var(--accent); }
   .calc-btn.calc-equals {
-    grid-column: 1 / -1;
-    aspect-ratio: auto;
-    height: 60px;
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
+    grid-column: 1 / -1; aspect-ratio: auto; height: 60px;
+    background: var(--accent); color: #fff; border-color: var(--accent);
     font-size: 26px;
   }
   .calc-btn.calc-equals:hover { background: var(--accent-hover); }
@@ -381,384 +320,50 @@
     .home-tagline { font-size: 16px; }
   }
 
-  /* ================= ИГРА HamzJump ================= */
+  /* ================= 3D-ИГРЫ ================= */
   .game-card { padding: 24px; text-align: center; }
   .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
-  .game-canvas-wrap { position: relative; width: 100%; max-width: 900px; margin: 0 auto; border-radius: 14px; overflow: hidden; background: var(--card-2); border: 1px solid var(--line); }
-  .game-canvas-wrap canvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
-  .game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(0,0,0,0.55); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px; text-align: center; z-index: 5; }
+  .game-canvas-wrap { position: relative; width: 100%; max-width: 900px; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #0a0d14; border: 1px solid var(--line); }
+  .game-canvas-wrap canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }
+  .game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(0,0,0,0.72); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px; text-align: center; z-index: 5; overflow-y: auto; }
   .game-overlay.show { opacity: 1; pointer-events: auto; }
   .game-overlay h3 { margin: 0; font-size: 24px; color: #fff; font-weight: 800; }
-  .game-overlay p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.8); }
+  .game-overlay p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.85); max-width: 520px; line-height: 1.5; }
   .game-overlay .btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
   .game-hint { margin-top: 12px; font-size: 13px; color: var(--dim); }
-  .game-hud { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 16px; z-index: 10; background: rgba(0,0,0,0.4); padding: 8px 14px; border-radius: 12px; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
-  .hud-score { color: #fff; font-weight: 700; font-size: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.6); display: flex; align-items: center; gap: 4px; }
-  .hud-best { color: #ccc; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,0.6); margin-right: 8px; }
-  .icon-toggle-btn { background: none; border: none; color: #fff; cursor: pointer; padding: 4px; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-  .icon-toggle-btn:hover { background: rgba(255,255,255,0.2); }
 
-  .pip-game-btn {
-    width: 44px; height: 44px;
-    border-radius: 11px;
-    border: 1px solid var(--line-strong);
-    background: var(--card-2);
-    color: var(--text);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: background 0.15s, color 0.15s;
-    flex-shrink: 0;
-  }
-  .pip-game-btn:hover { background: var(--line); color: var(--accent); }
-  .pip-game-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  /* ================= ИГРА HamzCook ================= */
   .cook-scores { display: flex; gap: 12px; }
   .cook-score-box {
-    background: var(--card-2);
-    border: 1px solid var(--line-strong);
-    border-radius: 14px;
-    padding: 8px 22px;
-    text-align: center;
-    min-width: 100px;
+    background: var(--card-2); border: 1px solid var(--line-strong);
+    border-radius: 14px; padding: 8px 22px; text-align: center; min-width: 100px;
   }
   .cook-score-box.best { background: transparent; border-style: dashed; }
   .cook-score-label {
-    font-size: 10.5px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.9px;
-    margin-bottom: 2px;
-    font-weight: 700;
+    font-size: 10.5px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.9px; margin-bottom: 2px; font-weight: 700;
   }
   .cook-score-value {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.15;
-    transition: transform 0.15s;
-    display: inline-block;
+    font-size: 26px; font-weight: 800; color: var(--accent);
+    font-variant-numeric: tabular-nums; line-height: 1.15;
+    transition: transform 0.15s; display: inline-block;
   }
   .cook-score-box.best .cook-score-value { color: var(--text); }
-  .cook-score-value.pulse { animation: scorePulse 0.6s ease-out; }
-  @keyframes scorePulse {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.35); color: #7ec97e; }
-    100% { transform: scale(1); }
-  }
 
   .cook-pause-btn {
-    width: 44px; height: 44px;
-    border-radius: 11px;
-    border: 1px solid var(--line-strong);
-    background: var(--card-2);
-    color: var(--text);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: background 0.15s;
-    flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 11px;
+    border: 1px solid var(--line-strong); background: var(--card-2); color: var(--text);
+    cursor: pointer; display: grid; place-items: center;
+    transition: background 0.15s; flex-shrink: 0;
   }
   .cook-pause-btn:hover { background: var(--line); }
 
-  .cook-wrap {
-    display: grid;
-    grid-template-columns: 280px 1fr 280px;
-    gap: 20px;
-    width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
-    position: relative;
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px;
-    min-height: 520px;
+  .pip-game-btn {
+    width: 44px; height: 44px; border-radius: 11px;
+    border: 1px solid var(--line-strong); background: var(--card-2); color: var(--text);
+    cursor: pointer; display: grid; place-items: center;
+    transition: background 0.15s, color 0.15s; flex-shrink: 0;
   }
-
-  .cook-ingredients {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    align-content: start;
-  }
-  .ing-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 14px 6px;
-    cursor: pointer;
-    transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
-    user-select: none;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-  }
-  .ing-btn:hover { border-color: var(--accent); background: var(--card-2); transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.18); }
-  .ing-btn:active { transform: scale(0.95); }
-  .ing-btn.shake { animation: shake 0.4s; border-color: var(--neg); }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    50% { transform: translateX(5px); }
-    75% { transform: translateX(-5px); }
-  }
-  .ing-btn.used { opacity: 0.32; pointer-events: none; }
-  .ing-emoji { font-size: 36px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-  .ing-name { font-size: 11px; color: var(--muted); text-align: center; font-weight: 600; }
-
-  .cook-assembly {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 460px;
-  }
-  .cook-timer-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 400px;
-    height: 38px;
-    background: var(--card);
-    border: 1px solid var(--line-strong);
-    border-radius: 19px;
-    overflow: hidden;
-    margin-bottom: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
-  }
-  .cook-timer-bar {
-    position: absolute;
-    top: 0; left: 0; bottom: 0;
-    width: 100%;
-    background: linear-gradient(90deg, #7ec97e, #a9c2a9);
-    transition: width 0.1s linear, background 0.3s;
-  }
-  .cook-timer-text {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 800;
-    color: #fff;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.55);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.5px;
-  }
-  .cook-timer-wrap.urgent { animation: pulseUrgent 0.6s ease-in-out infinite; }
-  @keyframes pulseUrgent {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.04); }
-  }
-
-  /* РАЗДЕЛОЧНАЯ ДОСКА */
-  .cook-plate {
-    position: relative;
-    width: 100%;
-    max-width: 420px;
-    aspect-ratio: 4 / 3;
-    border-radius: 18px;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.08) 100%),
-      linear-gradient(135deg, #dbb98f 0%, #c9a271 45%, #b88c5c 100%);
-    border: 9px solid #8b5e3c;
-    box-shadow:
-      inset 0 0 0 2px rgba(255,255,255,0.08),
-      inset 0 6px 20px rgba(0,0,0,0.15),
-      0 14px 32px rgba(0,0,0,0.28);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    transition: box-shadow 0.4s, border-color 0.4s;
-  }
-  .cook-plate::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 10px;
-    background: repeating-linear-gradient(
-      92deg,
-      transparent 0,
-      transparent 5px,
-      rgba(139, 94, 60, 0.12) 5px,
-      rgba(139, 94, 60, 0.12) 7px,
-      transparent 7px,
-      transparent 14px,
-      rgba(90, 60, 35, 0.08) 14px,
-      rgba(90, 60, 35, 0.08) 15px
-    );
-    pointer-events: none;
-  }
-  .cook-plate::after {
-    content: '';
-    position: absolute;
-    top: 18px;
-    left: 20px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 30%, #4a3020 0%, #2a1a10 100%);
-    box-shadow: inset 0 2px 3px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.15);
-    z-index: 2;
-  }
-  .cook-plate.done {
-    box-shadow:
-      inset 0 0 0 2px rgba(255,255,255,0.08),
-      inset 0 6px 20px rgba(0,0,0,0.15),
-      0 0 0 4px rgba(126,201,126,0.6),
-      0 0 40px rgba(126,201,126,0.55),
-      0 14px 32px rgba(0,0,0,0.28);
-    border-color: #6b9f4f;
-  }
-
-  .plate-inner {
-    position: relative;
-    width: 88%;
-    height: 82%;
-    display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 20px 14px 14px;
-    z-index: 1;
-  }
-  .assembly-item {
-    font-size: 60px;
-    line-height: 1;
-    animation: popIn 0.4s cubic-bezier(.2,1.4,.4,1);
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
-    display: inline-block;
-    transition: transform 0.35s ease, opacity 0.35s ease;
-    flex-shrink: 0;
-    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  }
-  @keyframes popIn {
-    0%   { transform: scale(0) rotate(-90deg); opacity: 0; }
-    60%  { transform: scale(1.25) rotate(10deg); opacity: 1; }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
-  }
-  .assembly-done {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    animation: dishPop 0.5s cubic-bezier(.2,1.4,.4,1);
-  }
-  .assembly-done .big-dish {
-    font-size: 140px;
-    line-height: 1;
-    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
-    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  }
-  .assembly-done .dish-name {
-    font-size: 20px;
-    font-weight: 800;
-    color: #2c3038;
-    background: #fff;
-    padding: 6px 20px;
-    border-radius: 20px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-  }
-  @keyframes dishPop {
-    0%   { transform: scale(0.3); opacity: 0; }
-    60%  { transform: scale(1.1); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-  .assembly-hint {
-    font-size: 13px;
-    color: var(--muted);
-    text-align: center;
-    min-height: 20px;
-    font-weight: 500;
-  }
-
-  .cook-recipe-panel {
-    width: 100%;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-  }
-  .recipe-title {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1.4px;
-    margin-bottom: 10px;
-    text-align: center;
-    font-weight: 700;
-  }
-  .recipe-dish {
-    font-size: 58px;
-    text-align: center;
-    margin-bottom: 4px;
-    line-height: 1;
-    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  }
-  .recipe-dish-name {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--text);
-    text-align: center;
-    margin-bottom: 18px;
-    text-transform: capitalize;
-  }
-  .recipe-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .recipe-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    background: var(--card-2);
-    border-radius: 9px;
-    font-size: 15px;
-    color: var(--text);
-    transition: opacity 0.2s, background 0.2s;
-    font-weight: 500;
-  }
-  .recipe-item.done {
-    opacity: 0.45;
-    text-decoration: line-through;
-    background: rgba(126,201,126,0.1);
-  }
-  .recipe-item.done .check { color: #7ec97e; }
-  .recipe-item .check { color: var(--dim); font-weight: 800; width: 16px; text-align: center; }
-  .recipe-item .ing-label { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 16px; }
-
-  @media (max-width: 860px) {
-    .cook-wrap {
-      grid-template-columns: 1fr;
-      min-height: unset;
-    }
-    .cook-ingredients { grid-template-columns: repeat(8, 1fr); }
-    .cook-assembly { min-height: 340px; order: -1; }
-    .cook-plate { max-width: 340px; }
-    .cook-timer-wrap { max-width: 340px; height: 34px; }
-    .cook-timer-text { font-size: 14px; }
-    .ing-emoji { font-size: 28px; }
-    .ing-name { display: none; }
-    .ing-btn { padding: 10px 4px; gap: 0; }
-    .assembly-item { font-size: 46px; }
-    .assembly-done .big-dish { font-size: 100px; }
-    .assembly-done .dish-name { font-size: 17px; }
-    .recipe-dish { font-size: 48px; }
-    .cook-score-box { padding: 6px 14px; min-width: 80px; }
-    .cook-score-value { font-size: 22px; }
-    .cook-pause-btn, .pip-game-btn { width: 40px; height: 40px; }
-  }
+  .pip-game-btn:hover { background: var(--line); color: var(--accent); }
 
   /* ================= НАСТРОЙКИ ================= */
   .settings-drawer {
@@ -781,26 +386,13 @@
 
   .theme-toggle { display: flex; gap: 12px; justify-content: center; }
   .theme-btn {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: 2px solid var(--line-strong);
-    background: var(--card-2);
-    color: var(--muted);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: all 0.25s ease;
-    flex-shrink: 0;
-    padding: 0;
+    width: 64px; height: 64px; border-radius: 50%;
+    border: 2px solid var(--line-strong); background: var(--card-2); color: var(--muted);
+    cursor: pointer; display: grid; place-items: center;
+    transition: all 0.25s ease; flex-shrink: 0; padding: 0;
   }
   .theme-btn:hover { border-color: var(--accent); color: var(--text); transform: scale(1.08); }
-  .theme-btn.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-    box-shadow: 0 0 22px rgba(255, 45, 85, 0.45);
-  }
+  .theme-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 0 22px rgba(255, 45, 85, 0.45); }
   .theme-btn svg { width: 26px; height: 26px; }
 
   .edit-mode-active .panel {
@@ -820,7 +412,6 @@
   .mobile-menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; flex-shrink: 0; }
 
   @media (max-width: 1100px) { .clock-chip .city { display: none; } }
-
   @media (max-width: 900px) {
     .sidebar { position: fixed; transform: translateX(-100%); }
     .sidebar.open { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.2); }
@@ -832,16 +423,27 @@
     .content-area { padding: 20px; }
     .top-bar { padding: 12px 16px; }
     .top-title { font-size: 14px; }
-    .game-hud { top: 8px; right: 8px; padding: 6px 10px; gap: 10px; }
-    .hud-score { font-size: 14px; }
-    .hud-best { font-size: 12px; }
     .home-title { font-size: 40px; }
     .home-logo { width: 100px; height: 100px; font-size: 56px; border-radius: 24px; }
+    .cook-score-box { padding: 6px 14px; min-width: 80px; }
+    .cook-score-value { font-size: 22px; }
+    .cook-pause-btn, .pip-game-btn { width: 40px; height: 40px; }
   }
 
   .toast-wrap { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 1000; }
   .toast { background: var(--card); border: 1px solid var(--accent); border-radius: 14px; padding: 16px 22px; transform: translateY(20px); opacity: 0; transition: 0.3s; font-size: 15px; }
   .toast.show { transform: none; opacity: 1; }
+
+  .aim-settings {
+    display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 10px 0;
+    background: rgba(0,0,0,0.4); padding: 16px; border-radius: 12px; text-align: left;
+  }
+  .aim-settings label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #ccc; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+  .aim-settings label > span { color: #ff2d55; }
+  .aim-settings input[type=range] { width: 120px; }
+  .aim-invert-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .aim-invert-row label { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; }
+  .aim-invert-row input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -862,8 +464,8 @@
     <button class="nav-item" data-tab="stopwatch"><span class="icon">⏱</span> Секундомер</button>
     <button class="nav-item" data-tab="calculator"><span class="icon">🧮</span> Калькулятор</button>
     <button class="nav-item" data-tab="money"><span class="icon">₽</span> Учёт</button>
-    <button class="nav-item" data-tab="game"><span class="icon">🏃</span> HamzJump</button>
-    <button class="nav-item" data-tab="cook"><span class="icon">🍳</span> HamzCook</button>
+    <button class="nav-item" data-tab="aim"><span class="icon">🍌</span> HamzAim 3D</button>
+    <button class="nav-item" data-tab="track"><span class="icon">🎯</span> HamzTrack 3D</button>
   </div>
 </aside>
 
@@ -893,13 +495,13 @@
       <div class="card">
         <h2>Возможности</h2>
         <ul class="home-features">
-          <li><span class="feat-icon">✎</span><div><b>Заметки</b> — напоминания о важных делах с уведомлениями</div></li>
-          <li><span class="feat-icon">⏳</span><div><b>Таймеры</b> — с выбором мелодии и PiP-окном для фоновой работы</div></li>
-          <li><span class="feat-icon">⏱</span><div><b>Секундомер</b> — точный замер времени с фиксацией кругов</div></li>
+          <li><span class="feat-icon">✎</span><div><b>Заметки</b> — напоминания о важных делах с уведомлениями и PiP-окном</div></li>
+          <li><span class="feat-icon">⏳</span><div><b>Таймеры</b> — с выбором мелодии и PiP-окном для каждого таймера</div></li>
+          <li><span class="feat-icon">⏱</span><div><b>Секундомер</b> — точный замер времени с фиксацией кругов и PiP</div></li>
           <li><span class="feat-icon">🧮</span><div><b>Калькулятор</b> — с поддержкой научных операций (√, x², x^y, 1/x, π)</div></li>
           <li><span class="feat-icon">₽</span><div><b>Учёт</b> — доходы и расходы с автоматическим подсчётом итога</div></li>
-          <li><span class="feat-icon">🏃</span><div><b>HamzJump</b> — аркада на реакцию с ускорением и рекордами</div></li>
-          <li><span class="feat-icon">🍳</span><div><b>HamzCook</b> — собери блюдо за 30 секунд, зарабатывай очки</div></li>
+          <li><span class="feat-icon">🍌</span><div><b>HamzAim</b> — 3D-тир от первого лица с бананом в руках</div></li>
+          <li><span class="feat-icon">🎯</span><div><b>HamzTrack</b> — 3D-тренажёр наведения: зелёная мишень краснеет под прицелом</div></li>
         </ul>
       </div>
       <div class="card">
@@ -948,19 +550,18 @@
           <button id="swStart" class="btn primary">Старт</button>
           <button id="swLap" class="btn">Круг</button>
           <button id="swReset" class="btn">Сброс</button>
+          <button id="swPip" class="btn">В отдельном окне</button>
         </div>
         <div class="laps" id="laps"></div>
       </div>
     </section>
 
-    <!-- ============ КАЛЬКУЛЯТОР (6 колонок: 2 функции + 4 цифры) ============ -->
     <section class="panel" id="panel-calculator" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card calc-card">
         <h2>Калькулятор</h2>
         <div class="calc-display" id="calcDisplay">0</div>
         <div class="calc-grid">
-          <!-- Ряд 1: √ | π | 7 8 9 ÷ -->
           <button class="calc-btn calc-func" data-calc="sqrt">√</button>
           <button class="calc-btn calc-func" data-calc="π">π</button>
           <button class="calc-btn" data-calc="7">7</button>
@@ -968,7 +569,6 @@
           <button class="calc-btn" data-calc="9">9</button>
           <button class="calc-btn calc-op" data-calc="/">÷</button>
 
-          <!-- Ряд 2: x² | C | 4 5 6 × -->
           <button class="calc-btn calc-func" data-calc="sq">x²</button>
           <button class="calc-btn calc-func" data-calc="clear">C</button>
           <button class="calc-btn" data-calc="4">4</button>
@@ -976,7 +576,6 @@
           <button class="calc-btn" data-calc="6">6</button>
           <button class="calc-btn calc-op" data-calc="*">×</button>
 
-          <!-- Ряд 3: x^y | ⌫ | 1 2 3 − -->
           <button class="calc-btn calc-func" data-calc="^">x^y</button>
           <button class="calc-btn calc-func" data-calc="back">⌫</button>
           <button class="calc-btn" data-calc="1">1</button>
@@ -984,7 +583,6 @@
           <button class="calc-btn" data-calc="3">3</button>
           <button class="calc-btn calc-op" data-calc="-">−</button>
 
-          <!-- Ряд 4: 1/x | % | ± 0 . + -->
           <button class="calc-btn calc-func" data-calc="inv">1/x</button>
           <button class="calc-btn calc-func" data-calc="%">%</button>
           <button class="calc-btn calc-func" data-calc="neg">±</button>
@@ -992,7 +590,6 @@
           <button class="calc-btn" data-calc=".">.</button>
           <button class="calc-btn calc-op" data-calc="+">+</button>
 
-          <!-- Ряд 5: = (на всю ширину) -->
           <button class="calc-btn calc-equals" data-calc="=">=</button>
         </div>
       </div>
@@ -1015,95 +612,139 @@
       </div>
     </section>
 
-    <section class="panel" id="panel-game" draggable="true">
+    <section class="panel" id="panel-aim" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
-      <div class="card game-card">
+      <div class="card game-card" style="padding: 20px;">
         <div class="game-header">
-          <h2 style="margin:0;">HamzJump</h2>
-          <button class="pip-game-btn" id="jumpPipBtn" title="Открыть в отдельном окне">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
-          </button>
-        </div>
-        <div class="game-canvas-wrap">
-          <div class="game-hud" id="gameHud" style="display: none;">
-            <div class="hud-score">Счёт: <span id="gameScoreHUD">0</span></div>
-            <div class="hud-best">Рекорд: <span id="gameBestHUD">0</span></div>
-            <button id="gamePauseToggle" class="icon-toggle-btn" title="Пауза">
-              <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-              <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </button>
-          </div>
-
-          <canvas id="gameCanvas" width="900" height="240"></canvas>
-          <div class="game-overlay" id="gameOverlay">
-            <h3 id="gameOverlayTitle">Готовы?</h3>
-            <p id="gameOverlayText">Пробел, клик или тап — прыжок</p>
-            <button class="btn primary" id="gameStartBtn">Играть</button>
-          </div>
-        </div>
-        <p class="game-hint">Пробел / клик / тап — прыжок. Пауза — кнопка в углу или Escape. Скорость растёт со временем!</p>
-      </div>
-    </section>
-
-    <section class="panel" id="panel-cook" draggable="true">
-      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
-      <div class="card game-card" style="padding: 24px;">
-        <div class="game-header">
-          <h2 style="margin:0;">HamzCook</h2>
+          <h2 style="margin:0;">HamzAim 3D</h2>
           <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-            <button class="pip-game-btn" id="cookPipBtn" title="Открыть в отдельном окне">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+            <button id="aimRestartHeaderBtn" class="cook-pause-btn" title="Перезапустить игру">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"></path><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
             </button>
-            <button id="cookPauseBtn" class="cook-pause-btn" style="display: none;" title="Пауза">
-              <svg id="cookPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-              <svg id="cookPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <button id="aimPauseBtn" class="cook-pause-btn" style="display: none;" title="Пауза">
+              <svg id="aimPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
             </button>
             <div class="cook-scores">
               <div class="cook-score-box">
                 <div class="cook-score-label">Счёт</div>
-                <div class="cook-score-value" id="cookScoreHUD">0</div>
+                <div class="cook-score-value" id="aimScoreHUD">0</div>
+              </div>
+              <div class="cook-score-box best">
+                <div class="cook-score-label">Время</div>
+                <div class="cook-score-value" id="aimTimeHUD">30.0</div>
               </div>
               <div class="cook-score-box best">
                 <div class="cook-score-label">Рекорд</div>
-                <div class="cook-score-value" id="cookBestHUD">0</div>
+                <div class="cook-score-value" id="aimBestHUD">0</div>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="cook-wrap">
-          <div class="cook-ingredients" id="cookIngredients"></div>
-
-          <div class="cook-assembly">
-            <div class="cook-timer-wrap" id="cookTimerWrap">
-              <div class="cook-timer-bar" id="cookTimerBar"></div>
-              <span class="cook-timer-text" id="cookTimerText">30с</span>
+        
+        <div class="game-canvas-wrap" style="max-width: 900px;">
+          <canvas id="aimCanvas" width="900" height="500" style="cursor: crosshair; touch-action: none; display: block; width: 100%;"></canvas>
+          
+          <div class="game-overlay show" id="aimOverlay">
+            <h3>🍌 HamzAim 3D</h3>
+            <p>Кликни, чтобы захватить мышь. Мишень появляется в поле зрения — наведись и стреляй бананом! (Esc — пауза)</p>
+            
+            <div class="aim-settings">
+              <label>Время: <span id="aimTimeLabel">30с</span>
+                <input type="range" id="aimTimeInput" value="30" min="10" max="120" step="5">
+              </label>
+              <label>Скорость: <span id="aimSpeedLabel">1.0×</span>
+                <input type="range" id="aimSpeedInput" value="1" min="0.2" max="6" step="0.1">
+              </label>
+              <label>Размер мишени: <span id="aimSizeLabel">Средний</span>
+                <input type="range" id="aimSizeInput" value="1" min="0.5" max="2" step="0.1">
+              </label>
+              <label>Чувствительность: <span id="aimSensLabel">1.0</span>
+                <input type="range" id="aimSensInput" value="1" min="0.1" max="3" step="0.1">
+              </label>
+              <div class="aim-invert-row">
+                <label><input type="checkbox" id="aimInvertXInput"> Инверсия X</label>
+                <label><input type="checkbox" id="aimInvertYInput"> Инверсия Y</label>
+              </div>
             </div>
-            <div class="cook-plate" id="cookPlate">
-              <div class="plate-inner" id="assemblyArea"></div>
-            </div>
-            <div class="assembly-hint" id="assemblyHint">Кликай по продуктам слева — они появятся на доске</div>
+            
+            <button class="btn primary" id="aimStartBtn" style="margin-top: 10px; font-size: 18px; padding: 16px 36px;">Играть</button>
           </div>
-
-          <div class="cook-recipe-panel">
-            <div class="recipe-title">Заказ</div>
-            <div class="recipe-dish" id="recipeDish">🍽️</div>
-            <div class="recipe-dish-name" id="recipeName">Ожидание...</div>
-            <div class="recipe-list" id="recipeList"></div>
-          </div>
-
-          <div class="game-overlay show" id="cookOverlay" style="border-radius: 14px;">
-            <h3>HamzCook</h3>
-            <p>Собери блюдо за 30 секунд! Чем быстрее — тем больше очков</p>
-            <button class="btn primary" id="cookStartBtn">Начать готовку</button>
-          </div>
-
-          <div class="game-overlay" id="cookPauseOverlay" style="border-radius: 14px;">
-            <h3>Пауза</h3>
-            <p>Таймер остановлен. Продолжи, когда будешь готов.</p>
-            <button class="btn primary" id="cookResumeBtn">Продолжить</button>
+          
+          <div class="game-overlay" id="aimEndOverlay">
+            <h3 id="aimEndTitle">Время вышло!</h3>
+            <p id="aimEndText">Счёт: 0</p>
+            <button class="btn primary" id="aimRestartBtn">Ещё раз</button>
           </div>
         </div>
+        <p class="game-hint">Захват мыши (Pointer Lock) для полного контроля камеры. Выстрел — левая кнопка мыши. Попадание: +10, промах: -2. Мишень всегда появляется в поле зрения.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-track" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card game-card" style="padding: 20px;">
+        <div class="game-header">
+          <h2 style="margin:0;">HamzTrack 3D</h2>
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <button id="trackRestartHeaderBtn" class="cook-pause-btn" title="Перезапустить игру">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"></path><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            </button>
+            <button id="trackPauseBtn" class="cook-pause-btn" style="display: none;" title="Пауза">
+              <svg id="trackPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <div class="cook-scores">
+              <div class="cook-score-box">
+                <div class="cook-score-label">Очки</div>
+                <div class="cook-score-value" id="trackScoreHUD">0</div>
+              </div>
+              <div class="cook-score-box best">
+                <div class="cook-score-label">Время</div>
+                <div class="cook-score-value" id="trackTimeHUD">30.0</div>
+              </div>
+              <div class="cook-score-box best">
+                <div class="cook-score-label">Рекорд</div>
+                <div class="cook-score-value" id="trackBestHUD">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="game-canvas-wrap" style="max-width: 900px;">
+          <canvas id="trackCanvas" width="900" height="500" style="cursor: crosshair; touch-action: none; display: block; width: 100%;"></canvas>
+          
+          <div class="game-overlay show" id="trackOverlay">
+            <h3>🎯 HamzTrack 3D</h3>
+            <p>Наведись на <b style="color:#7ec97e;">зелёную</b> мишень — она станет <b style="color:#ff4567;">красной</b>, а очки начнут расти. Стрелять не нужно — только наводись мышкой!</p>
+            
+            <div class="aim-settings">
+              <label>Время: <span id="trackTimeLabel">30с</span>
+                <input type="range" id="trackTimeInput" value="30" min="10" max="120" step="5">
+              </label>
+              <label>Скорость: <span id="trackSpeedLabel">1.0×</span>
+                <input type="range" id="trackSpeedInput" value="1" min="0.2" max="6" step="0.1">
+              </label>
+              <label>Размер мишени: <span id="trackSizeLabel">Средний</span>
+                <input type="range" id="trackSizeInput" value="1" min="0.5" max="2" step="0.1">
+              </label>
+              <label>Чувствительность: <span id="trackSensLabel">1.0</span>
+                <input type="range" id="trackSensInput" value="1" min="0.1" max="3" step="0.1">
+              </label>
+              <div class="aim-invert-row">
+                <label><input type="checkbox" id="trackInvertXInput"> Инверсия X</label>
+                <label><input type="checkbox" id="trackInvertYInput"> Инверсия Y</label>
+              </div>
+            </div>
+            
+            <button class="btn primary" id="trackStartBtn" style="margin-top: 10px; font-size: 18px; padding: 16px 36px;">Играть</button>
+          </div>
+          
+          <div class="game-overlay" id="trackEndOverlay">
+            <h3 id="trackEndTitle">Время вышло!</h3>
+            <p id="trackEndText">Очки: 0</p>
+            <button class="btn primary" id="trackRestartBtn">Ещё раз</button>
+          </div>
+        </div>
+        <p class="game-hint">Захват мыши (Pointer Lock) для контроля камеры. Держи прицел на мишени — она краснеет, очки растут (+10/сек). Промах — очки не начисляются.</p>
       </div>
     </section>
 
@@ -1180,20 +821,23 @@
 (function(){
   'use strict';
   const clockPipWindows = {};
-  const gamePipWindows = {};
 
-  const $ = (s) => {
-    let el = document.querySelector(s);
-    if (el) return el;
-    for (const key in gamePipWindows) {
-      const win = gamePipWindows[key];
-      if (win && !win.closed) {
-        const found = win.document.querySelector(s);
-        if (found) return found;
-      }
-    }
-    return null;
-  };
+  const $ = (s, root) => (root || document).querySelector(s);
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
+
+  function showToast(title, text) {
+    const wrap = document.getElementById('toastWrap');
+    if (!wrap) return;
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = '<b>' + title + '</b>' + (text ? '<br>' + text : '');
+    wrap.appendChild(t);
+    requestAnimationFrame(() => t.classList.add('show'));
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 4000);
+  }
 
   /* ========== НАСТРОЙКИ ========== */
   const defaultSettings = {
@@ -1214,7 +858,6 @@
     localStorage.setItem('hamzat.settings', JSON.stringify(settings));
   }
 
-  /* ========== ЦВЕТА ========== */
   function hexToRgb(hex) {
     const r = parseInt(hex.slice(1, 3), 16);
     const g = parseInt(hex.slice(3, 5), 16);
@@ -1241,7 +884,6 @@
     const themeColors = settings.colors[theme] || defaultSettings.colors[theme];
     const bg = themeColors.bg;
     const accent = themeColors.accent;
-
     const isDark = isHexDark(bg);
     const card = adjustColor(bg, isDark ? 5 : -4);
     const card2 = adjustColor(bg, isDark ? 8 : -7);
@@ -1273,17 +915,6 @@
         try {
           win.document.body.style.background = card;
           win.document.body.style.color = text;
-        } catch(e){}
-      }
-    });
-    Object.values(gamePipWindows).forEach(win => {
-      if (win && !win.closed) {
-        try {
-          win.document.documentElement.setAttribute('data-theme', theme);
-          ['--bg','--card','--card-2','--text','--muted','--dim','--line','--line-strong',
-           '--accent','--accent-hover','--pos','--neg','--danger','--sidebar-bg','--pip-bg'].forEach(v => {
-            win.document.documentElement.style.setProperty(v, root.getPropertyValue(v));
-          });
         } catch(e){}
       }
     });
@@ -1335,6 +966,22 @@
     osc.stop(t + dur + 0.05);
   }
 
+  function playShootSound() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(1200, t);
+    osc.frequency.exponentialRampToValueAtTime(200, t + 0.03);
+    osc.connect(gain).connect(ctx.destination);
+    gain.gain.setValueAtTime(0.03 * settings.volume, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    osc.start(t);
+    osc.stop(t + 0.03);
+  }
+
   const MELODIES = {
     soft: [[659.25, 0.00, 1.05],[783.99, 0.17, 1.05],[987.77, 0.34, 1.10],[1318.51, 0.52, 1.55],[987.77, 0.94, 0.95],[1174.66, 1.14, 0.95],[1318.51, 1.38, 1.85]],
     chime: [[1046.50, 0.0, 0.8],[1318.51, 0.2, 0.8],[1567.98, 0.4, 0.8],[2093.00, 0.6, 1.5]],
@@ -1364,15 +1011,16 @@
     window.removeEventListener('pointerdown', once);
   }, { once: true });
 
-  $('#melodySelect').value = settings.melody;
-  $('#melodySelect').addEventListener('change', (e) => {
+  const melodySelect = document.getElementById('melodySelect');
+  melodySelect.value = settings.melody;
+  melodySelect.addEventListener('change', (e) => {
     settings.melody = e.target.value;
     saveSettings();
     ensureCtx();
     playMelody();
   });
 
-  const volSlider = $('#volumeSlider');
+  const volSlider = document.getElementById('volumeSlider');
   volSlider.value = settings.volume;
   let volPreviewTimeout;
   volSlider.addEventListener('input', (e) => {
@@ -1381,23 +1029,21 @@
     clearTimeout(volPreviewTimeout);
     volPreviewTimeout = setTimeout(() => {
       ensureCtx();
-      playNote(880, audioCtx ? audioCtx.currentTime : 0, 0.25, 0.4);
+      if (audioCtx) playNote(880, audioCtx.currentTime, 0.25, 0.4);
     }, 150);
   });
 
   /* ========== НАВИГАЦИЯ ========== */
   const tabs = document.querySelectorAll('.nav-item');
   const panels = document.querySelectorAll('.panel');
-  const topTitle = $('#currentTabTitle');
-  const sidebar = $('#sidebar');
-  const mobileMenuBtn = $('#mobileMenuBtn');
+  const topTitle = document.getElementById('currentTabTitle');
+  const sidebar = document.getElementById('sidebar');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 
   const tabNames = {
     home: 'Главная', notes: 'Заметки', timer: 'Таймеры', stopwatch: 'Секундомер',
-    calculator: 'Калькулятор', money: 'Учёт', game: 'HamzJump', cook: 'HamzCook'
+    calculator: 'Калькулятор', money: 'Учёт', aim: 'HamzAim 3D', track: 'HamzTrack 3D'
   };
-
-  let gameState = 'idle';
 
   function activateTab(target) {
     tabs.forEach(t => t.classList.remove('active'));
@@ -1410,25 +1056,25 @@
     });
     if (window.innerWidth <= 900) sidebar.classList.remove('open');
 
-    if (target !== 'game' && gameState === 'running') pauseGame();
-    if (target !== 'cook' && typeof cookActive !== 'undefined' && cookActive && !cookPaused && !gamePipWindows['cook']) pauseCook();
+    if (target !== 'aim' && typeof aimPause === 'function') aimPause();
+    if (target !== 'track' && typeof trackPause === 'function') trackPause();
   }
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => activateTab(tab.dataset.tab));
   });
 
-  $('#brandHome').addEventListener('click', () => activateTab('home'));
+  document.getElementById('brandHome').addEventListener('click', () => activateTab('home'));
   mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
 
   /* ========== НАСТРОЙКИ (ПАНЕЛЬ) ========== */
-  const drawer = $('#settingsDrawer');
-  $('#settingsBtn').addEventListener('click', () => drawer.classList.add('open'));
-  $('#closeSettings').addEventListener('click', () => drawer.classList.remove('open'));
+  const drawer = document.getElementById('settingsDrawer');
+  document.getElementById('settingsBtn').addEventListener('click', () => drawer.classList.add('open'));
+  document.getElementById('closeSettings').addEventListener('click', () => drawer.classList.remove('open'));
 
   /* ========== РЕЖИМ РЕДАКТИРОВАНИЯ ========== */
-  const editToggle = $('#editModeToggle');
-  const contentArea = $('#contentArea');
+  const editToggle = document.getElementById('editModeToggle');
+  const contentArea = document.getElementById('contentArea');
   let isEditMode = false;
 
   editToggle.addEventListener('change', (e) => {
@@ -1463,9 +1109,63 @@
 
   /* ========== ЗАМЕТКИ ========== */
   let notes = JSON.parse(localStorage.getItem('hamzat.notes')) || [];
-  const notesList = $('#notesList');
+  const notesList = document.getElementById('notesList');
 
-  function saveNotes() { localStorage.setItem('hamzat.notes', JSON.stringify(notes)); }
+  function saveNotes() {
+    // pipWindow нельзя сериализовать — сохраняем только данные
+    localStorage.setItem('hamzat.notes', JSON.stringify(notes.map(n => ({
+      id: n.id, text: n.text, time: n.time, fired: n.fired
+    }))));
+  }
+
+  async function openNotePiP(note) {
+    if (!('documentPictureInPicture' in window)) { alert('Ваш браузер не поддерживает Picture-in-Picture.'); return; }
+    if (note.pipWindow) { note.pipWindow.close(); note.pipWindow = null; return; }
+    try {
+      const win = await documentPictureInPicture.requestWindow({ width: 300, height: 180 });
+      note.pipWindow = win;
+      const root = getComputedStyle(document.documentElement);
+      const style = win.document.createElement('style');
+      style.textContent = `
+        body { margin:0; padding:16px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:10px; height:100vh; font-family:'Manrope',sans-serif; background:${root.getPropertyValue('--pip-bg').trim()}; color:${root.getPropertyValue('--text').trim()}; }
+        .note-label { font-size:11px; font-weight:700; color:${root.getPropertyValue('--muted').trim()}; text-transform:uppercase; letter-spacing:1px; }
+        .note-text { font-size:15px; font-weight:600; line-height:1.35; word-break:break-word; max-height:60px; overflow-y:auto; }
+        .note-countdown { font-size:26px; font-weight:300; font-variant-numeric:tabular-nums; font-family:'Sora','Manrope',sans-serif; color:${root.getPropertyValue('--accent').trim()}; }
+      `;
+      win.document.head.append(style);
+      win.document.body.innerHTML = `
+        <div class="note-label">Напоминание</div>
+        <div class="note-text" id="pipNoteText"></div>
+        <div class="note-countdown" id="pipNoteCountdown">--:--:--</div>
+      `;
+      updateNotePiP(note);
+      win.addEventListener('pagehide', () => { note.pipWindow = null; });
+    } catch(e) { console.error(e); }
+  }
+
+  function updateNotePiP(note) {
+    if (!note || !note.pipWindow || note.pipWindow.closed) return;
+    try {
+      const doc = note.pipWindow.document;
+      const textEl = doc.getElementById('pipNoteText');
+      const cdEl = doc.getElementById('pipNoteCountdown');
+      if (textEl) textEl.textContent = note.text;
+      if (cdEl) {
+        const diff = note.time - Date.now();
+        if (note.fired || diff <= 0) {
+          cdEl.textContent = 'Время пришло!';
+          cdEl.style.color = '#c89b9b';
+        } else {
+          const s = Math.floor(diff / 1000);
+          const h = Math.floor(s / 3600);
+          const m = Math.floor((s % 3600) / 60);
+          const sec = s % 60;
+          cdEl.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+          cdEl.style.color = '';
+        }
+      }
+    } catch(e){}
+  }
 
   function renderNotes() {
     if (!notes.length) {
@@ -1478,27 +1178,39 @@
       const cls = fired ? ' fired' : '';
       return `<div class="note-card${cls}">
         <div class="note-main">
-          <p class="note-text">${n.text}</p>
+          <p class="note-text">${escapeHtml(n.text)}</p>
           <p class="note-meta">${new Date(n.time).toLocaleString('ru-RU')} · ${fired ? 'время пришло' : 'ожидание'}</p>
         </div>
+        <button class="pip-icon-btn" data-pip="${n.id}" title="Открыть в отдельном окне">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+        </button>
         <button class="icon-btn" data-del="${n.id}">✕</button>
       </div>`;
     }).join('');
   }
 
-  $('#addNote').addEventListener('click', () => {
-    const text = $('#noteText').value.trim();
-    const time = new Date($('#noteWhen').value).getTime();
+  document.getElementById('addNote').addEventListener('click', () => {
+    const text = document.getElementById('noteText').value.trim();
+    const time = new Date(document.getElementById('noteWhen').value).getTime();
     if (!text || isNaN(time)) return;
-    notes.push({ id: Date.now().toString(), text, time, fired: false });
-    saveNotes(); renderNotes(); $('#noteText').value = '';
+    notes.push({ id: Date.now().toString(), text, time, fired: false, pipWindow: null });
+    saveNotes(); renderNotes(); document.getElementById('noteText').value = '';
   });
 
   notesList.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-del]');
-    if (!btn) return;
-    notes = notes.filter(n => n.id !== btn.dataset.del);
-    saveNotes(); renderNotes();
+    const delBtn = e.target.closest('[data-del]');
+    if (delBtn) {
+      const note = notes.find(n => n.id === delBtn.dataset.del);
+      if (note && note.pipWindow) { try { note.pipWindow.close(); } catch(_){} }
+      notes = notes.filter(n => n.id !== delBtn.dataset.del);
+      saveNotes(); renderNotes();
+      return;
+    }
+    const pipBtn = e.target.closest('[data-pip]');
+    if (pipBtn) {
+      const note = notes.find(n => n.id === pipBtn.dataset.pip);
+      if (note) openNotePiP(note);
+    }
   });
 
   function checkNotes() {
@@ -1507,10 +1219,12 @@
       if (!n.fired && n.time <= Date.now()) {
         n.fired = true; changed = true; playMelody(); showToast('Напоминание', n.text);
       }
+      updateNotePiP(n);
     });
     if (changed) { saveNotes(); renderNotes(); }
   }
   renderNotes();
+  setInterval(checkNotes, 1000);
 
   /* ========== МИРОВОЕ ВРЕМЯ ========== */
   const CITIES = [
@@ -1522,7 +1236,7 @@
   ];
 
   function buildTopClocks() {
-    const container = $('#topClocks');
+    const container = document.getElementById('topClocks');
     container.innerHTML = CITIES.map(c => `
       <div class="clock-chip">
         <span class="flag">${c.flag}</span>
@@ -1581,6 +1295,7 @@
 
   buildTopClocks();
   updateClocks();
+  setInterval(updateClocks, 1000);
 
   /* ========== ТАЙМЕРЫ ========== */
   const CIRC = 2 * Math.PI * 118;
@@ -1601,12 +1316,12 @@
   function addTimer(minutes = 5, name = '') { timers.push(createTimer(name, minutes)); renderTimers(); }
 
   function renderTimers() {
-    const list = $('#timersList');
+    const list = document.getElementById('timersList');
     if (!timers.length) { list.innerHTML = '<div style="color: var(--dim); text-align:center; padding:40px; font-size:15px;">Нет таймеров. Добавьте первый!</div>'; return; }
     list.innerHTML = timers.map(t => `
       <div class="timer-card card" data-id="${t.id}">
         <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px;">
-          <input class="timer-name-input" type="text" placeholder="Название таймера" value="${t.name.replace(/"/g, '&quot;')}">
+          <input class="timer-name-input" type="text" placeholder="Название таймера" value="${(t.name||'').replace(/"/g, '&quot;')}">
           <button class="icon-btn timer-del" title="Удалить">✕</button>
         </div>
         <div class="ring-wrap">
@@ -1659,17 +1374,19 @@
       card.querySelector('.timer-label').textContent = t.running ? 'идёт отсчёт' : (t.remaining > 0 ? 'пауза' : 'готов');
     }
     if (t.pipWindow && !t.pipWindow.closed) {
-      const doc = t.pipWindow.document;
-      const timeEl = doc.getElementById('pipTime');
-      const ringEl = doc.getElementById('pipRing');
-      const nameEl = doc.getElementById('pipName');
-      const labelEl = doc.getElementById('pipLabel');
-      const toggleBtn = doc.getElementById('pipToggle');
-      if (timeEl) timeEl.textContent = fmtHMS(t.remaining);
-      if (ringEl) ringEl.style.strokeDashoffset = CIRC * (1 - (t.total > 0 ? Math.max(0, Math.min(1, t.remaining / t.total)) : 1));
-      if (nameEl) nameEl.textContent = t.name || 'Таймер';
-      if (labelEl) labelEl.textContent = t.running ? 'идёт' : (t.remaining > 0 ? 'пауза' : 'готов');
-      if (toggleBtn) toggleBtn.textContent = t.running ? 'Пауза' : 'Старт';
+      try {
+        const doc = t.pipWindow.document;
+        const timeEl = doc.getElementById('pipTime');
+        const ringEl = doc.getElementById('pipRing');
+        const nameEl = doc.getElementById('pipName');
+        const labelEl = doc.getElementById('pipLabel');
+        const toggleBtn = doc.getElementById('pipToggle');
+        if (timeEl) timeEl.textContent = fmtHMS(t.remaining);
+        if (ringEl) ringEl.style.strokeDashoffset = CIRC * (1 - (t.total > 0 ? Math.max(0, Math.min(1, t.remaining / t.total)) : 1));
+        if (nameEl) nameEl.textContent = t.name || 'Таймер';
+        if (labelEl) labelEl.textContent = t.running ? 'идёт' : (t.remaining > 0 ? 'пауза' : 'готов');
+        if (toggleBtn) toggleBtn.textContent = t.running ? 'Пауза' : 'Старт';
+      } catch(e){}
     }
   }
 
@@ -1749,7 +1466,7 @@
     });
   }, 100);
 
-  $('#addTimerBtn').addEventListener('click', () => addTimer(5));
+  document.getElementById('addTimerBtn').addEventListener('click', () => addTimer(5));
   document.querySelectorAll('.quick-add').forEach(btn => {
     btn.addEventListener('click', () => addTimer(Number(btn.dataset.min)));
   });
@@ -1757,8 +1474,10 @@
   addTimer(5, 'Мой таймер');
 
   /* ========== СЕКУНДОМЕР ========== */
-  const sw = { running: false, elapsed: 0, startAt: 0, raf: null };
-  const swDisplay = $('#swDisplay');
+  const sw = { running: false, elapsed: 0, startAt: 0, raf: null, laps: [], pipWindow: null };
+  const swDisplay = document.getElementById('swDisplay');
+  const lapsContainer = document.getElementById('laps');
+
   function fmtSW(ms) {
     const s = Math.max(0, ms);
     const m = Math.floor(s / 60000);
@@ -1766,21 +1485,104 @@
     const cs = Math.floor((s % 1000) / 10);
     return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
   }
-  function swLoop() { if (!sw.running) return; swDisplay.textContent = fmtSW(sw.elapsed + (performance.now() - sw.startAt)); sw.raf = requestAnimationFrame(swLoop); }
-  $('#swStart').addEventListener('click', () => {
-    if (sw.running) { sw.elapsed += performance.now() - sw.startAt; sw.running = false; cancelAnimationFrame(sw.raf); $('#swStart').textContent = 'Продолжить'; }
-    else { sw.startAt = performance.now(); sw.running = true; $('#swStart').textContent = 'Пауза'; swLoop(); }
+  function swLoop() {
+    if (!sw.running) return;
+    swDisplay.textContent = fmtSW(sw.elapsed + (performance.now() - sw.startAt));
+    sw.raf = requestAnimationFrame(swLoop);
+  }
+  document.getElementById('swStart').addEventListener('click', () => {
+    if (sw.running) {
+      sw.elapsed += performance.now() - sw.startAt;
+      sw.running = false;
+      cancelAnimationFrame(sw.raf);
+      document.getElementById('swStart').textContent = 'Продолжить';
+    } else {
+      sw.startAt = performance.now();
+      sw.running = true;
+      document.getElementById('swStart').textContent = 'Пауза';
+      swLoop();
+    }
+    updateStopwatchPiP();
   });
-  $('#swReset').addEventListener('click', () => { sw.running = false; cancelAnimationFrame(sw.raf); sw.elapsed = 0; swDisplay.textContent = '00:00.00'; $('#swStart').textContent = 'Старт'; $('#laps').innerHTML = ''; });
+  document.getElementById('swLap').addEventListener('click', () => {
+    if (!sw.running) return;
+    const t = sw.elapsed + (performance.now() - sw.startAt);
+    sw.laps.push(t);
+    const row = document.createElement('div');
+    row.className = 'lap-row';
+    row.innerHTML = `<span>Круг ${sw.laps.length}</span><span>${fmtSW(t)}</span><span>${fmtSW(t - (sw.laps[sw.laps.length-2]||0))}</span>`;
+    lapsContainer.prepend(row);
+    updateStopwatchPiP();
+  });
+  document.getElementById('swReset').addEventListener('click', () => {
+    sw.running = false; cancelAnimationFrame(sw.raf); sw.elapsed = 0; sw.laps = [];
+    swDisplay.textContent = '00:00.00'; document.getElementById('swStart').textContent = 'Старт';
+    lapsContainer.innerHTML = '';
+    updateStopwatchPiP();
+  });
+
+  async function openStopwatchPiP() {
+    if (!('documentPictureInPicture' in window)) { alert('Ваш браузер не поддерживает Picture-in-Picture.'); return; }
+    if (sw.pipWindow) { sw.pipWindow.close(); sw.pipWindow = null; return; }
+    try {
+      const win = await documentPictureInPicture.requestWindow({ width: 300, height: 220 });
+      sw.pipWindow = win;
+      const root = getComputedStyle(document.documentElement);
+      const style = win.document.createElement('style');
+      style.textContent = `
+        body { margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; font-family:'Manrope',sans-serif; background:${root.getPropertyValue('--pip-bg').trim()}; color:${root.getPropertyValue('--text').trim()}; gap:14px; }
+        .sw-time { font-size:36px; font-weight:300; font-variant-numeric:tabular-nums; font-family:'Sora','Manrope',sans-serif; letter-spacing:-0.5px; }
+        .controls { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+        .sw-btn { background:${root.getPropertyValue('--card-2').trim()}; color:${root.getPropertyValue('--text').trim()}; border:1px solid ${root.getPropertyValue('--line-strong').trim()}; padding:6px 14px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:13px; font-weight:600; }
+        .sw-btn.primary { background:${root.getPropertyValue('--accent').trim()}; color:#fff; border-color:${root.getPropertyValue('--accent').trim()}; }
+      `;
+      win.document.head.append(style);
+      win.document.body.innerHTML = `
+        <div class="sw-time" id="pipSwTime">00:00.00</div>
+        <div class="controls">
+          <button class="sw-btn primary" id="pipSwToggle">Старт</button>
+          <button class="sw-btn" id="pipSwLap">Круг</button>
+          <button class="sw-btn" id="pipSwReset">Сброс</button>
+        </div>
+      `;
+      win.document.getElementById('pipSwToggle').addEventListener('click', () => {
+        document.getElementById('swStart').click();
+        updateStopwatchPiP();
+      });
+      win.document.getElementById('pipSwLap').addEventListener('click', () => {
+        document.getElementById('swLap').click();
+        updateStopwatchPiP();
+      });
+      win.document.getElementById('pipSwReset').addEventListener('click', () => {
+        document.getElementById('swReset').click();
+        updateStopwatchPiP();
+      });
+      win.addEventListener('pagehide', () => { sw.pipWindow = null; });
+      updateStopwatchPiP();
+    } catch(e) { console.error(e); }
+  }
+
+  function updateStopwatchPiP() {
+    if (!sw.pipWindow || sw.pipWindow.closed) return;
+    try {
+      const doc = sw.pipWindow.document;
+      const t = sw.running ? sw.elapsed + (performance.now() - sw.startAt) : sw.elapsed;
+      const timeEl = doc.getElementById('pipSwTime');
+      if (timeEl) timeEl.textContent = fmtSW(t);
+      const toggleBtn = doc.getElementById('pipSwToggle');
+      if (toggleBtn) toggleBtn.textContent = sw.running ? 'Пауза' : (sw.elapsed > 0 ? 'Продолжить' : 'Старт');
+    } catch(e){}
+  }
+
+  document.getElementById('swPip').addEventListener('click', openStopwatchPiP);
+  setInterval(updateStopwatchPiP, 50);
 
   /* ========== КАЛЬКУЛЯТОР ========== */
   let calcExpr = '';
   let calcJustEvaluated = false;
+  const calcDisplay = document.getElementById('calcDisplay');
 
-  function calcUpdateDisplay() {
-    const el = $('#calcDisplay');
-    if (el) el.textContent = calcExpr || '0';
-  }
+  function calcUpdateDisplay() { calcDisplay.textContent = calcExpr || '0'; }
 
   function calcInput(val) {
     if (calcExpr === 'Ошибка') calcExpr = '';
@@ -1791,32 +1593,17 @@
     calcExpr += val;
     calcUpdateDisplay();
   }
-
-  function calcClear() {
-    calcExpr = '';
-    calcJustEvaluated = false;
-    calcUpdateDisplay();
-  }
-
+  function calcClear() { calcExpr = ''; calcJustEvaluated = false; calcUpdateDisplay(); }
   function calcBackspace() {
-    if (calcJustEvaluated) {
-      calcJustEvaluated = false;
-      calcExpr = '';
-      calcUpdateDisplay();
-      return;
-    }
+    if (calcJustEvaluated) { calcJustEvaluated = false; calcExpr = ''; calcUpdateDisplay(); return; }
     calcExpr = calcExpr.slice(0, -1);
     calcUpdateDisplay();
   }
-
   function calcEval() {
-    const raw = calcExpr.replace(/π/g, '#').replace(/\^/g, '#');
-    if (!/^[0-9+\-*/(). #^]+$/.test(raw)) throw new Error('bad');
     let expr = calcExpr.replace(/π/g, String(Math.PI)).replace(/\^/g, '**');
     expr = expr.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
     return Function('"use strict";return (' + expr + ')')();
   }
-
   function calcEquals() {
     if (!calcExpr) return;
     try {
@@ -1826,39 +1613,24 @@
       calcJustEvaluated = true;
       calcUpdateDisplay();
     } catch (e) {
-      calcExpr = 'Ошибка';
-      calcJustEvaluated = true;
-      calcUpdateDisplay();
+      calcExpr = 'Ошибка'; calcJustEvaluated = true; calcUpdateDisplay();
     }
   }
-
   function calcUnary(op) {
     if (!calcExpr) return;
     try {
       const val = calcEval();
       if (!isFinite(val)) throw new Error('inf');
       let res;
-      if (op === 'sqrt') {
-        if (val < 0) throw new Error('neg');
-        res = Math.sqrt(val);
-      } else if (op === 'sq') {
-        res = val * val;
-      } else if (op === 'inv') {
-        if (val === 0) throw new Error('div');
-        res = 1 / val;
-      } else if (op === 'neg') {
-        res = -val;
-      }
+      if (op === 'sqrt') { if (val < 0) throw new Error('neg'); res = Math.sqrt(val); }
+      else if (op === 'sq') res = val * val;
+      else if (op === 'inv') { if (val === 0) throw new Error('div'); res = 1 / val; }
+      else if (op === 'neg') res = -val;
       calcExpr = String(Math.round(res * 1e10) / 1e10);
       calcJustEvaluated = true;
       calcUpdateDisplay();
-    } catch (e) {
-      calcExpr = 'Ошибка';
-      calcJustEvaluated = true;
-      calcUpdateDisplay();
-    }
+    } catch (e) { calcExpr = 'Ошибка'; calcJustEvaluated = true; calcUpdateDisplay(); }
   }
-
   function handleCalcAction(action) {
     if (action === 'clear') return calcClear();
     if (action === 'back') return calcBackspace();
@@ -1866,11 +1638,9 @@
     if (action === 'sqrt' || action === 'sq' || action === 'inv' || action === 'neg') return calcUnary(action);
     calcInput(action);
   }
-
   document.querySelectorAll('[data-calc]').forEach(btn => {
     btn.addEventListener('click', () => handleCalcAction(btn.dataset.calc));
   });
-
   document.addEventListener('keydown', (e) => {
     if (!document.querySelector('.nav-item.active[data-tab="calculator"]')) return;
     const k = e.key;
@@ -1885,8 +1655,8 @@
 
   /* ========== УЧЁТ ========== */
   let money = JSON.parse(localStorage.getItem('hamzat.money')) || [];
-  const moneyList = $('#moneyList');
-  const moneyTotalEl = $('#moneyTotalValue');
+  const moneyList = document.getElementById('moneyList');
+  const moneyTotalEl = document.getElementById('moneyTotalValue');
   function renderMoney() {
     if (!money.length) moneyList.innerHTML = '<div style="color: var(--dim); text-align: center; padding: 24px; font-size:15px;">Нет записей</div>';
     else {
@@ -1901,634 +1671,714 @@
     const total = money.reduce((s, m) => s + m.amount, 0);
     moneyTotalEl.textContent = total.toLocaleString('ru-RU', {minimumFractionDigits: 2}) + ' ₽';
   }
-  $('#addMoney').addEventListener('click', () => {
-    const name = $('#moneyName').value.trim(); const amt = parseFloat($('#moneyAmount').value);
+  document.getElementById('addMoney').addEventListener('click', () => {
+    const name = document.getElementById('moneyName').value.trim();
+    const amt = parseFloat(document.getElementById('moneyAmount').value);
     if (!name || isNaN(amt)) return;
     money.unshift({ id: Date.now().toString(), name, amount: amt, ts: Date.now() });
     localStorage.setItem('hamzat.money', JSON.stringify(money));
-    renderMoney(); $('#moneyName').value = ''; $('#moneyAmount').value = '';
+    renderMoney();
+    document.getElementById('moneyName').value = '';
+    document.getElementById('moneyAmount').value = '';
   });
   moneyList.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-del-money]'); if (!btn) return;
+    const btn = e.target.closest('[data-del-money]');
+    if (!btn) return;
     money = money.filter(m => m.id !== btn.dataset.delMoney);
-    localStorage.setItem('hamzat.money', JSON.stringify(money)); renderMoney();
+    localStorage.setItem('hamzat.money', JSON.stringify(money));
+    renderMoney();
   });
   renderMoney();
 
-  /* ========== ИГРА HamzJump ========== */
-  const canvas = $('#gameCanvas');
-  let ctx = canvas.getContext('2d');
-  const W = canvas.width;
-  const H = canvas.height;
-  gameState = 'idle';
-  let gameScore = 0;
-  let gameBest = Number(localStorage.getItem('hamzat.gameBest')) || 0;
-  $('#gameBestHUD').textContent = gameBest;
+  /* ============================================================
+     ОБЩИЙ 3D-МОДУЛЬ
+  ============================================================ */
+  function getForward(yaw, pitch) {
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    return { x: cp * sy, y: sp, z: -cp * cy };
+  }
 
-  const player = { x: 70, y: H - 76, w: 32, h: 50, vy: 0, jumpForce: -12, gravity: 0.6, grounded: true };
-  let obstacles = [];
-  let clouds = [];
-  let speed = 5;
-  let groundOffset = 0;
-  let spawnTimer = 0;
-  let animFrame = null;
-  let lastTime = 0;
+  function projectPoint(px, py, pz, yaw, pitch, cx, cy, f) {
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = px * cyw + pz * syw;
+    const y1 = py;
+    const z1 = -px * syw + pz * cyw;
+    const x2 = x1;
+    const y2 = y1 * cp + z1 * sp;
+    const z2 = -y1 * sp + z1 * cp;
+    if (z2 >= -0.05) return null;
+    const depth = -z2;
+    return {
+      sx: cx + (x2 / depth) * f,
+      sy: cy - (y2 / depth) * f,
+      depth,
+      dist: Math.hypot(x2, y2, z2)
+    };
+  }
 
-  function rafWin() { return canvas.ownerDocument.defaultView || window; }
-  function scheduleLoop() { animFrame = rafWin().requestAnimationFrame(gameLoop); }
-  function cancelLoop() {
-    if (animFrame) {
-      try { rafWin().cancelAnimationFrame(animFrame); } catch(e) {}
-      animFrame = null;
+  function isAimingAt(target, yaw, pitch) {
+    const d = Math.hypot(target.x, target.y, target.z);
+    if (d < 0.001) return false;
+    const fwd = getForward(yaw, pitch);
+    const dot = (target.x / d) * fwd.x + (target.y / d) * fwd.y + (target.z / d) * fwd.z;
+    const dotClamped = Math.max(-1, Math.min(1, dot));
+    const angle = Math.acos(dotClamped);
+    const angRadius = Math.atan(target.radius / d);
+    return angle < angRadius;
+  }
+
+  const AIM_FOV = 75 * Math.PI / 180;
+  function focalFromHeight(h) { return (h / 2) / Math.tan(AIM_FOV / 2); }
+
+  /* ============================================================
+     ИГРА HamzAim 3D  (одна мишень, спавн в FOV, без вспышки)
+  ============================================================ */
+  const aimCanvas = document.getElementById('aimCanvas');
+  const aimCtx = aimCanvas.getContext('2d');
+  const aimCW = aimCanvas.width, aimCH = aimCanvas.height;
+  const aimCX = aimCW / 2, aimCY = aimCH / 2;
+  const aimF = focalFromHeight(aimCH);
+
+  // Кэш фонового градиента (не создаём каждый кадр)
+  const aimBgGrad = (() => {
+    const g = aimCtx.createRadialGradient(aimCX, aimCY, 0, aimCX, aimCY, aimCW * 0.75);
+    g.addColorStop(0, '#1a2232');
+    g.addColorStop(1, '#0a0d14');
+    return g;
+  })();
+
+  let aimState = 'idle';
+  let aimYaw = 0, aimPitch = 0;
+  let aimSensitivity = 1.0;
+  let aimInvertX = false, aimInvertY = false;
+  let aimTimeLimit = 30;
+  let aimTimeLeft = 30;
+  let aimSpeed = 1.0;
+  let aimSize = 1.0;
+  let aimTargets = [];
+  let aimScore = 0;
+  let aimBest = Number(localStorage.getItem('hamzat.aimBest')) || 0;
+  let aimLastTs = 0;
+  let aimRafId = null;
+
+  document.getElementById('aimBestHUD').textContent = aimBest;
+
+  // Спавн мишени в поле зрения камеры (относительно текущего направления)
+  function aimSpawnTarget() {
+    const dist = 8 + Math.random() * 6;
+    // Половина горизонтального FOV ~37.5°, берём с запасом 28° (0.49 рад)
+    // Вертикальный FOV уже — берём 17° (0.30 рад)
+    const halfH = 0.49;
+    const halfV = 0.30;
+    const dH = (Math.random() - 0.5) * 2 * halfH;
+    const dV = (Math.random() - 0.5) * 2 * halfV;
+    const fwd = getForward(aimYaw + dH, aimPitch + dV);
+    const x = fwd.x * dist;
+    const y = fwd.y * dist;
+    const z = fwd.z * dist;
+    const radius = (0.55 + Math.random() * 0.35) * aimSize;
+    const sp = aimSpeed * 1.6;
+    return {
+      x, y, z, radius,
+      vx: (Math.random() - 0.5) * sp,
+      vy: (Math.random() - 0.5) * sp,
+      vz: (Math.random() - 0.5) * sp * 0.4
+    };
+  }
+
+  function aimInitTargets() {
+    aimTargets = [aimSpawnTarget()];
+  }
+
+  function aimUpdateTargets(dt) {
+    for (const t of aimTargets) {
+      t.x += t.vx * dt;
+      t.y += t.vy * dt;
+      t.z += t.vz * dt;
+      if (t.x < -8) { t.x = -8; t.vx = Math.abs(t.vx); }
+      if (t.x > 8) { t.x = 8; t.vx = -Math.abs(t.vx); }
+      if (t.y < -5) { t.y = -5; t.vy = Math.abs(t.vy); }
+      if (t.y > 5) { t.y = 5; t.vy = -Math.abs(t.vy); }
+      if (t.z < -18) { t.z = -18; t.vz = Math.abs(t.vz); }
+      if (t.z > -6) { t.z = -6; t.vz = -Math.abs(t.vz); }
     }
   }
 
-  for (let i = 0; i < 4; i++) clouds.push({ x: Math.random() * W, y: 30 + Math.random() * 60, s: 0.5 + Math.random() * 0.7 });
-
-  function resetGame() {
-    gameScore = 0; speed = 5; obstacles = []; spawnTimer = 0; groundOffset = 0;
-    player.y = H - 76; player.vy = 0; player.grounded = true;
-    $('#gameScoreHUD').textContent = '0';
-  }
-
-  function spawnObstacle() {
-    const type = Math.random();
-    let w, h;
-    if (type < 0.6) { w = 18 + Math.random() * 8; h = 30 + Math.random() * 15; }
-    else if (type < 0.9) { w = 26 + Math.random() * 10; h = 40 + Math.random() * 15; }
-    else { w = 40 + Math.random() * 15; h = 35 + Math.random() * 10; }
-    obstacles.push({ x: W + 20, y: H - 26 - h, w, h });
-  }
-
-  function jump() { if (gameState === 'running' && player.grounded) { player.vy = player.jumpForce; player.grounded = false; } }
-
-  function gameLoop(timestamp) {
-    if (gameState !== 'running') { animFrame = null; return; }
-    if (!lastTime) lastTime = timestamp;
-    const dt = Math.min(50, timestamp - lastTime) / 16.67;
-    lastTime = timestamp;
-
-    player.vy += player.gravity * dt;
-    player.y += player.vy * dt;
-    if (player.y >= H - 76) { player.y = H - 76; player.vy = 0; player.grounded = true; }
-
-    groundOffset = (groundOffset + speed * dt) % 40;
-
-    for (let i = obstacles.length - 1; i >= 0; i--) {
-      const o = obstacles[i];
-      o.x -= speed * dt;
-      if (o.x + o.w < 0) { obstacles.splice(i, 1); continue; }
-      const pb = { x: player.x + 4, y: player.y + 4, w: player.w - 8, h: player.h - 8 };
-      if (pb.x < o.x + o.w && pb.x + pb.w > o.x && pb.y < o.y + o.h && pb.y + pb.h > o.y) { gameOver(); return; }
+  function aimShoot() {
+    if (aimState !== 'running') return;
+    let hit = false;
+    if (aimTargets[0] && isAimingAt(aimTargets[0], aimYaw, aimPitch)) {
+      hit = true;
+      aimTargets[0] = aimSpawnTarget();
     }
-
-    gameScore += dt * 0.15;
-    if (Math.floor(gameScore) > Math.floor(gameScore - 0.15)) {
-      const el = $('#gameScoreHUD'); if (el) el.textContent = Math.floor(gameScore);
-    }
-    speed = 5 + Math.min(gameScore * 0.06, 10);
-
-    spawnTimer -= dt;
-    if (spawnTimer <= 0) { spawnObstacle(); spawnTimer = Math.max(40, 70 + Math.random() * 50 - Math.min(gameScore * 0.5, 30)); }
-
-    clouds.forEach(c => { c.x -= c.s * dt * 0.5; if (c.x < -100) { c.x = W + 50; c.y = 30 + Math.random() * 60; c.s = 0.5 + Math.random() * 0.7; } });
-
-    drawJump();
-    scheduleLoop();
+    aimScore += hit ? 10 : -2;
+    playShootSound();
+    document.getElementById('aimScoreHUD').textContent = aimScore;
   }
 
-  function drawJump() {
-    const root = getComputedStyle(document.documentElement);
-    const isDark = isHexDark(root.getPropertyValue('--bg').trim());
-    const bg = isDark ? '#1a1d23' : '#f0f2f5';
-    const ground = isDark ? '#2a2f38' : '#d0d5dc';
-    const groundLine = isDark ? '#3a4050' : '#b0b8c4';
-    const obsColor = isDark ? '#8a929e' : '#6c757d';
-    const obsDark = isDark ? '#666e7b' : '#495057';
-    const cloudColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+  function aimDrawScene() {
+    aimCtx.fillStyle = aimBgGrad;
+    aimCtx.fillRect(0, 0, aimCW, aimCH);
 
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    clouds.forEach(c => {
-      ctx.fillStyle = cloudColor;
-      ctx.beginPath(); ctx.arc(c.x, c.y, 18 * c.s, 0, Math.PI * 2);
-      ctx.arc(c.x + 20 * c.s, c.y - 6 * c.s, 22 * c.s, 0, Math.PI * 2);
-      ctx.arc(c.x + 42 * c.s, c.y, 16 * c.s, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.fillStyle = ground; ctx.fillRect(0, H - 26, W, 26);
-    ctx.strokeStyle = groundLine; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(0, H - 26); ctx.lineTo(W, H - 26); ctx.stroke();
-    ctx.fillStyle = groundLine;
-    for (let i = -1; i < W / 40 + 1; i++) {
-      const x = i * 40 - groundOffset;
-      ctx.fillRect(x, H - 18, 6, 2); ctx.fillRect(x + 18, H - 10, 4, 2);
-    }
-    obstacles.forEach(o => {
-      ctx.fillStyle = 'rgba(0,0,0,0.15)';
-      ctx.beginPath(); ctx.ellipse(o.x + o.w / 2, H - 26, o.w / 2 + 4, 3, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = obsColor;
-      ctx.fillRect(o.x + o.w * 0.35, o.y, o.w * 0.3, o.h);
-      ctx.fillRect(o.x + o.w * 0.1, o.y + o.h * 0.25, o.w * 0.3, o.h * 0.15);
-      ctx.fillRect(o.x + o.w * 0.6, o.y + o.h * 0.4, o.w * 0.3, o.h * 0.15);
-      ctx.fillStyle = obsDark;
-      ctx.fillRect(o.x + o.w * 0.42, o.y + 4, 2, o.h - 8);
-    });
-
-    ctx.save(); ctx.translate(player.x, player.y);
-    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(16, 54, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
-    const legPhase = Math.floor(gameScore * 3) % 2;
-    let ll = 0, rl = 0;
-    if (player.grounded && gameState === 'running') { if (legPhase === 0) { ll = -4; rl = 2; } else { ll = 2; rl = -4; } }
-    ctx.fillStyle = '#e6c229'; ctx.fillRect(6, 36 + ll, 8, 14); ctx.fillStyle = '#222'; ctx.fillRect(6, 46 + ll, 9, 5);
-    ctx.fillStyle = '#e6c229'; ctx.fillRect(18, 36 + rl, 8, 14); ctx.fillStyle = '#222'; ctx.fillRect(18, 46 + rl, 9, 5);
-    ctx.fillStyle = '#e6c229'; ctx.fillRect(4, 22, 24, 18);
-    ctx.fillStyle = '#333'; ctx.fillRect(15, 22, 2, 18);
-    ctx.fillStyle = '#e6c229'; ctx.fillRect(-2, 24, 6, 14); ctx.fillRect(28, 24, 6, 14);
-    ctx.fillStyle = '#2b5797'; ctx.fillRect(-2, 38, 6, 6); ctx.fillRect(28, 38, 6, 6);
-    ctx.fillStyle = '#d94141'; ctx.beginPath(); ctx.arc(16, 12, 14, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(16, 12, 9, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#2b5797'; ctx.fillRect(10, 20, 12, 3);
-    ctx.restore();
-  }
-
-  function startGame() {
-    resetGame(); gameState = 'running';
-    $('#gameOverlay').classList.remove('show'); $('#gameHud').style.display = 'flex';
-    $('#pauseIcon').style.display = 'block'; $('#playIcon').style.display = 'none';
-    cancelLoop();
-    lastTime = 0;
-    scheduleLoop();
-  }
-  function pauseGame() {
-    if (gameState !== 'running') return;
-    gameState = 'paused';
-    cancelLoop();
-    $('#gameOverlayTitle').textContent = 'Пауза';
-    $('#gameOverlayText').textContent = 'Игра приостановлена';
-    $('#gameStartBtn').textContent = 'Продолжить';
-    $('#gameOverlay').classList.add('show');
-    $('#pauseIcon').style.display = 'none'; $('#playIcon').style.display = 'block';
-  }
-  function resumeGame() {
-    if (gameState !== 'paused') return;
-    gameState = 'running';
-    $('#gameOverlay').classList.remove('show');
-    $('#pauseIcon').style.display = 'block'; $('#playIcon').style.display = 'none';
-    cancelLoop();
-    lastTime = 0;
-    scheduleLoop();
-  }
-  function gameOver() {
-    gameState = 'over';
-    cancelLoop();
-    $('#gameHud').style.display = 'none';
-    const finalScore = Math.floor(gameScore);
-    if (finalScore > gameBest) { gameBest = finalScore; localStorage.setItem('hamzat.gameBest', gameBest); $('#gameBestHUD').textContent = gameBest; }
-    $('#gameOverlayTitle').textContent = 'Игра окончена!';
-    $('#gameOverlayText').textContent = `Счёт: ${finalScore}. Рекорд: ${gameBest}`;
-    $('#gameStartBtn').textContent = 'Играть снова';
-    $('#gameOverlay').classList.add('show'); drawJump();
-  }
-  function drawIdleJump() {
-    resetGame(); gameState = 'idle'; $('#gameHud').style.display = 'none';
-    $('#gameOverlayTitle').textContent = 'Готовы?';
-    $('#gameOverlayText').textContent = 'Пробел, клик или тап — прыжок';
-    $('#gameStartBtn').textContent = 'Играть'; drawJump();
-  }
-  function togglePause() { if (gameState === 'running') pauseGame(); else if (gameState === 'paused') resumeGame(); }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' || e.code === 'ArrowUp') {
-      if (document.querySelector('.nav-item.active[data-tab="game"]') && !gamePipWindows['jump']) {
-        e.preventDefault();
-        if (gameState === 'running') jump();
+    aimCtx.save();
+    aimCtx.globalAlpha = 0.15;
+    aimCtx.strokeStyle = '#3a4a6a';
+    aimCtx.lineWidth = 1;
+    for (let i = -10; i <= 10; i++) {
+      const p1 = projectPoint(i * 2, -4, -20, aimYaw, aimPitch, aimCX, aimCY, aimF);
+      const p2 = projectPoint(i * 2, -4, -4, aimYaw, aimPitch, aimCX, aimCY, aimF);
+      if (p1 && p2) {
+        aimCtx.beginPath();
+        aimCtx.moveTo(p1.sx, p1.sy);
+        aimCtx.lineTo(p2.sx, p2.sy);
+        aimCtx.stroke();
       }
     }
-    if (e.code === 'Escape') {
-      if (document.querySelector('.nav-item.active[data-tab="game"]') && !gamePipWindows['jump'] && (gameState === 'running' || gameState === 'paused')) togglePause();
-    }
-  });
-
-  canvas.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    if (gameState === 'running') jump();
-    else if (gameState === 'idle' || gameState === 'over') startGame();
-  });
-
-  $('#gamePauseToggle').addEventListener('click', togglePause);
-  $('#gameStartBtn').addEventListener('click', () => { if (gameState === 'paused') resumeGame(); else startGame(); });
-  drawIdleJump();
-
-  /* ========== ИГРА HamzCook ========== */
-  const INGREDIENTS = [
-    { emoji: '🍅', name: 'Помидор' }, { emoji: '🧀', name: 'Сыр' }, { emoji: '🥩', name: 'Мясо' }, { emoji: '🥬', name: 'Салат' },
-    { emoji: '🍞', name: 'Хлеб' }, { emoji: '🥚', name: 'Яйцо' }, { emoji: '🥔', name: 'Картофель' }, { emoji: '🥕', name: 'Морковь' },
-    { emoji: '🧅', name: 'Лук' }, { emoji: '🍄', name: 'Грибы' }, { emoji: '🍚', name: 'Рис' }, { emoji: '🍝', name: 'Паста' },
-    { emoji: '🍗', name: 'Курица' }, { emoji: '🐟', name: 'Рыба' }, { emoji: '🥑', name: 'Авокадо' }, { emoji: '🌶️', name: 'Перец' }
-  ];
-
-  const RECIPES = [
-    { name: 'Бургер', emoji: '🍔', ingredients: ['🍞', '🥩', '🧀', '🥬', '🍅'] },
-    { name: 'Салат', emoji: '🥗', ingredients: ['🥬', '🍅', '🥑', '🧅'] },
-    { name: 'Пицца', emoji: '🍕', ingredients: ['🍞', '🧀', '🍅', '🍄'] },
-    { name: 'Омлет', emoji: '🍳', ingredients: ['🥚', '🧀', '🍅', '🧅'] },
-    { name: 'Суши', emoji: '🍣', ingredients: ['🍚', '🐟', '🥑'] },
-    { name: 'Паста', emoji: '🍝', ingredients: ['🍝', '🍅', '🧀', '🍄'] },
-    { name: 'Суп', emoji: '🥣', ingredients: ['🥔', '🥕', '🧅', '🍗'] },
-    { name: 'Тако', emoji: '🌮', ingredients: ['🍞', '🥩', '🍅', '🥬', '🌶️'] },
-    { name: 'Картошка фри', emoji: '🍟', ingredients: ['🥔', '🌶️'] },
-    { name: 'Курица с рисом', emoji: '🍛', ingredients: ['🍗', '🍚', '🥕', '🧅'] }
-  ];
-
-  let cookScore = 0;
-  let cookBest = Number(localStorage.getItem('hamzat.cookBest')) || 0;
-  let currentRecipe = null;
-  let collectedIngredients = [];
-  let cookActive = false;
-  let cookPaused = false;
-  let cookPausedRemaining = 0;
-
-  const COOK_TIME_MS = 30000;
-  let cookTimerEnd = 0;
-  let cookTimerInterval = null;
-
-  $('#cookBestHUD').textContent = cookBest;
-
-  const ingGrid = $('#cookIngredients');
-  const assemblyArea = $('#assemblyArea');
-  const cookPlate = $('#cookPlate');
-  const assemblyHint = $('#assemblyHint');
-
-  /* Перемешивание Фишера-Йетса */
-  function shuffleArray(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function renderIngredientsGrid() {
-    const shuffled = shuffleArray(INGREDIENTS);
-    ingGrid.innerHTML = shuffled.map(ing => `
-      <div class="ing-btn" data-emoji="${ing.emoji}">
-        <div class="ing-emoji">${ing.emoji}</div>
-        <div class="ing-name">${ing.name}</div>
-      </div>
-    `).join('');
-  }
-  renderIngredientsGrid();
-
-  function stopCookTimer() {
-    if (cookTimerInterval) { clearInterval(cookTimerInterval); cookTimerInterval = null; }
-  }
-
-  function startCookTimer() {
-    stopCookTimer();
-    cookTimerEnd = Date.now() + COOK_TIME_MS;
-    updateCookTimerUI();
-    cookTimerInterval = setInterval(updateCookTimerUI, 100);
-  }
-
-  function updateCookTimerUI() {
-    if (cookPaused) return;
-    const left = Math.max(0, cookTimerEnd - Date.now());
-    const seconds = Math.ceil(left / 1000);
-    const textEl = $('#cookTimerText');
-    const barEl = $('#cookTimerBar');
-    const wrapEl = $('#cookTimerWrap');
-
-    if (textEl) textEl.textContent = seconds + 'с';
-    if (barEl) {
-      const pct = (left / COOK_TIME_MS) * 100;
-      barEl.style.width = pct + '%';
-      if (seconds <= 5) barEl.style.background = 'linear-gradient(90deg, #c89b9b, #e06c8a)';
-      else if (seconds <= 10) barEl.style.background = 'linear-gradient(90deg, #ff2d55, #ff5c7a)';
-      else barEl.style.background = 'linear-gradient(90deg, #7ec97e, #a9c2a9)';
-    }
-    if (wrapEl) wrapEl.classList.toggle('urgent', seconds <= 5 && seconds > 0);
-
-    if (left <= 0) { stopCookTimer(); onCookTimeOut(); }
-  }
-
-  function onCookTimeOut() {
-    if (!cookActive) return;
-    cookActive = false;
-    assemblyHint.textContent = 'Время вышло! ⏰';
-    setTimeout(() => {
-      cookActive = true;
-      loadNextRecipe();
-    }, 1500);
-  }
-
-  function pauseCook() {
-    if (!cookActive || cookPaused) return;
-    cookPaused = true;
-    cookPausedRemaining = Math.max(0, cookTimerEnd - Date.now());
-    stopCookTimer();
-    $('#cookPauseOverlay').classList.add('show');
-    $('#cookPauseIcon').style.display = 'none';
-    $('#cookPlayIcon').style.display = 'block';
-  }
-
-  function resumeCook() {
-    if (!cookPaused) return;
-    cookPaused = false;
-    cookTimerEnd = Date.now() + cookPausedRemaining;
-    $('#cookPauseOverlay').classList.remove('show');
-    $('#cookPauseIcon').style.display = 'block';
-    $('#cookPlayIcon').style.display = 'none';
-    updateCookTimerUI();
-    cookTimerInterval = setInterval(updateCookTimerUI, 100);
-  }
-
-  function toggleCookPause() { cookPaused ? resumeCook() : pauseCook(); }
-
-  function startCook() {
-    cookScore = 0;
-    $('#cookScoreHUD').textContent = '0';
-    cookActive = true;
-    cookPaused = false;
-    $('#cookOverlay').classList.remove('show');
-    $('#cookPauseOverlay').classList.remove('show');
-    $('#cookPauseBtn').style.display = 'grid';
-    $('#cookPauseIcon').style.display = 'block';
-    $('#cookPlayIcon').style.display = 'none';
-    loadNextRecipe();
-  }
-
-  function loadNextRecipe() {
-    collectedIngredients = [];
-    cookPaused = false;
-    $('#cookPauseOverlay').classList.remove('show');
-    $('#cookPauseIcon').style.display = 'block';
-    $('#cookPlayIcon').style.display = 'none';
-    assemblyArea.innerHTML = '';
-    cookPlate.classList.remove('done');
-    assemblyHint.textContent = 'Кликай по продуктам слева — они появятся на доске';
-
-    /* Перемешиваем ингредиенты в новом раунде */
-    renderIngredientsGrid();
-
-    const randomIndex = Math.floor(Math.random() * RECIPES.length);
-    currentRecipe = JSON.parse(JSON.stringify(RECIPES[randomIndex]));
-
-    $('#recipeDish').textContent = currentRecipe.emoji;
-    $('#recipeName').textContent = currentRecipe.name;
-
-    renderRecipeList();
-    startCookTimer();
-  }
-
-  function renderRecipeList() {
-    const list = $('#recipeList');
-    if (!list) return;
-    list.innerHTML = currentRecipe.ingredients.map((ing) => {
-      const isDone = collectedIngredients.includes(ing);
-      const ingData = INGREDIENTS.find(i => i.emoji === ing);
-      return `<div class="recipe-item ${isDone ? 'done' : ''}">
-        <span class="check">${isDone ? '✓' : '○'}</span>
-        <span class="ing-label">${ing}</span>
-        <span>${ingData ? ingData.name : ''}</span>
-      </div>`;
-    }).join('');
-  }
-
-  function addIngredientToPlate(emoji) {
-    const span = document.createElement('span');
-    span.className = 'assembly-item';
-    span.textContent = emoji;
-    assemblyArea.appendChild(span);
-  }
-
-  function showDishDone() {
-    const items = Array.from(assemblyArea.querySelectorAll('.assembly-item'));
-    items.forEach((item, i) => {
-      setTimeout(() => {
-        item.style.transform = 'scale(0) translateY(-30px) rotate(15deg)';
-        item.style.opacity = '0';
-      }, i * 60);
-    });
-
-    setTimeout(() => {
-      assemblyArea.innerHTML = '';
-      const done = document.createElement('div');
-      done.className = 'assembly-done';
-      done.innerHTML = `
-        <div class="big-dish">${currentRecipe.emoji}</div>
-        <div class="dish-name">${currentRecipe.name}</div>
-      `;
-      assemblyArea.appendChild(done);
-      cookPlate.classList.add('done');
-      assemblyHint.textContent = 'Блюдо готово! 🎉';
-    }, items.length * 60 + 350);
-  }
-
-  function pulseScore() {
-    const el = $('#cookScoreHUD');
-    if (!el) return;
-    el.classList.remove('pulse');
-    void el.offsetWidth;
-    el.classList.add('pulse');
-  }
-
-  function handleIngredientClick(emoji) {
-    if (!cookActive || !currentRecipe || cookPaused) return;
-
-    const isRequired = currentRecipe.ingredients.includes(emoji);
-    const alreadyCollected = collectedIngredients.includes(emoji);
-
-    if (isRequired && !alreadyCollected) {
-      collectedIngredients.push(emoji);
-      addIngredientToPlate(emoji);
-      renderRecipeList();
-
-      const usedBtn = ingGrid.querySelector(`[data-emoji="${emoji}"]`);
-      if (usedBtn) usedBtn.classList.add('used');
-
-      if (collectedIngredients.length === currentRecipe.ingredients.length) {
-        cookActive = false;
-        stopCookTimer();
-
-        const secondsLeft = Math.max(0, Math.ceil((cookTimerEnd - Date.now()) / 1000));
-        const points = 10 + secondsLeft;
-        cookScore += points;
-        $('#cookScoreHUD').textContent = cookScore;
-        pulseScore();
-
-        if (cookScore > cookBest) {
-          cookBest = cookScore;
-          localStorage.setItem('hamzat.cookBest', cookBest);
-          $('#cookBestHUD').textContent = cookBest;
-        }
-
-        setTimeout(() => { showDishDone(); }, 250);
-        setTimeout(() => { cookActive = true; loadNextRecipe(); }, 2000);
-      }
-    } else {
-      const btn = ingGrid.querySelector(`[data-emoji="${emoji}"]`);
-      if (btn) {
-        btn.classList.add('shake');
-        setTimeout(() => btn.classList.remove('shake'), 400);
+    for (let j = 4; j <= 20; j += 2) {
+      const p1 = projectPoint(-20, -4, -j, aimYaw, aimPitch, aimCX, aimCY, aimF);
+      const p2 = projectPoint(20, -4, -j, aimYaw, aimPitch, aimCX, aimCY, aimF);
+      if (p1 && p2) {
+        aimCtx.beginPath();
+        aimCtx.moveTo(p1.sx, p1.sy);
+        aimCtx.lineTo(p2.sx, p2.sy);
+        aimCtx.stroke();
       }
     }
+    aimCtx.restore();
+
+    const projected = [];
+    for (const t of aimTargets) {
+      const p = projectPoint(t.x, t.y, t.z, aimYaw, aimPitch, aimCX, aimCY, aimF);
+      if (p) {
+        const screenR = aimF * (t.radius / p.depth);
+        projected.push({ ...p, screenR, target: t });
+      }
+    }
+    projected.sort((a, b) => b.depth - a.depth);
+
+    for (const p of projected) {
+      const r = Math.max(2, p.screenR);
+      const onAim = isAimingAt(p.target, aimYaw, aimPitch);
+      // Без createRadialGradient — рисуем заливку + блик (меньше аллокаций)
+      aimCtx.beginPath();
+      aimCtx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+      aimCtx.fillStyle = onAim ? '#ff2d55' : '#b02040';
+      aimCtx.fill();
+      aimCtx.beginPath();
+      aimCtx.arc(p.sx - r * 0.3, p.sy - r * 0.3, r * 0.55, 0, Math.PI * 2);
+      aimCtx.fillStyle = onAim ? 'rgba(255,220,220,0.6)' : 'rgba(255,190,190,0.45)';
+      aimCtx.fill();
+      aimCtx.lineWidth = Math.max(1, r * 0.06);
+      aimCtx.strokeStyle = onAim ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.35)';
+      aimCtx.beginPath();
+      aimCtx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+      aimCtx.stroke();
+    }
+
+    // Банан в руке
+    aimCtx.save();
+    aimCtx.translate(aimCW - 130, aimCH + 20);
+    aimCtx.rotate(-0.55);
+    aimCtx.font = '90px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    aimCtx.textAlign = 'center';
+    aimCtx.textBaseline = 'middle';
+    aimCtx.fillText('🍌', 0, 0);
+    aimCtx.restore();
+
+    // Прицел
+    aimCtx.strokeStyle = 'rgba(255,255,255,0.9)';
+    aimCtx.lineWidth = 2;
+    aimCtx.beginPath();
+    aimCtx.moveTo(aimCX - 14, aimCY); aimCtx.lineTo(aimCX - 5, aimCY);
+    aimCtx.moveTo(aimCX + 5, aimCY); aimCtx.lineTo(aimCX + 14, aimCY);
+    aimCtx.moveTo(aimCX, aimCY - 14); aimCtx.lineTo(aimCX, aimCY - 5);
+    aimCtx.moveTo(aimCX, aimCY + 5); aimCtx.lineTo(aimCX, aimCY + 14);
+    aimCtx.stroke();
+    aimCtx.beginPath();
+    aimCtx.arc(aimCX, aimCY, 1.8, 0, Math.PI * 2);
+    aimCtx.fillStyle = '#fff';
+    aimCtx.fill();
   }
 
-  ingGrid.addEventListener('click', (e) => {
-    const btn = e.target.closest('.ing-btn');
-    if (btn) handleIngredientClick(btn.dataset.emoji);
-  });
+  function aimLoop(ts) {
+    if (aimState !== 'running') { aimRafId = null; return; }
+    if (!aimLastTs) aimLastTs = ts;
+    let dt = (ts - aimLastTs) / 1000;
+    aimLastTs = ts;
+    if (dt > 0.1) dt = 0.1;
 
-  $('#cookStartBtn').addEventListener('click', startCook);
-  $('#cookPauseBtn').addEventListener('click', toggleCookPause);
-  $('#cookResumeBtn').addEventListener('click', resumeCook);
-
-  document.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' && document.querySelector('.nav-item.active[data-tab="cook"]') && !gamePipWindows['cook']) {
-      const active = document.activeElement;
-      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
-      e.preventDefault();
-      if (cookActive) toggleCookPause();
-    }
-    if (e.code === 'Escape') {
-      if (document.querySelector('.nav-item.active[data-tab="cook"]') && !gamePipWindows['cook'] && cookActive && !cookPaused) pauseCook();
-    }
-  });
-
-  /* ========== PiP ДЛЯ ИГР ========== */
-  async function openGamePiP(gameType) {
-    if (!('documentPictureInPicture' in window)) {
-      alert('Ваш браузер не поддерживает Picture-in-Picture.');
+    aimTimeLeft -= dt;
+    if (aimTimeLeft <= 0) {
+      aimTimeLeft = 0;
+      document.getElementById('aimTimeHUD').textContent = '0.0';
+      aimDrawScene();
+      aimEnd();
       return;
     }
-    const existing = gamePipWindows[gameType];
-    if (existing && !existing.closed) { existing.close(); return; }
+    aimUpdateTargets(dt);
+    aimDrawScene();
+    document.getElementById('aimTimeHUD').textContent = aimTimeLeft.toFixed(1);
+    aimRafId = requestAnimationFrame(aimLoop);
+  }
 
-    try {
-      const isJump = gameType === 'jump';
-      const win = await documentPictureInPicture.requestWindow({
-        width: isJump ? 720 : 800,
-        height: isJump ? 340 : 640
-      });
-      gamePipWindows[gameType] = win;
+  function aimStart() {
+    aimTimeLimit = parseFloat(document.getElementById('aimTimeInput').value);
+    aimTimeLeft = aimTimeLimit;
+    aimScore = 0;
+    aimYaw = 0;
+    aimPitch = 0;
+    aimLastTs = 0;
+    aimInitTargets();
+    aimState = 'running';
+    document.getElementById('aimScoreHUD').textContent = '0';
+    document.getElementById('aimTimeHUD').textContent = aimTimeLeft.toFixed(1);
+    document.getElementById('aimOverlay').classList.remove('show');
+    document.getElementById('aimEndOverlay').classList.remove('show');
+    document.getElementById('aimPauseBtn').style.display = 'grid';
+    document.getElementById('aimPauseIcon').style.display = 'block';
+    aimCanvas.requestPointerLock && aimCanvas.requestPointerLock();
+    cancelAnimationFrame(aimRafId);
+    aimRafId = requestAnimationFrame(aimLoop);
+  }
 
-      document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
-        const newLink = win.document.createElement('link');
-        newLink.rel = 'stylesheet';
-        newLink.href = link.href;
-        win.document.head.appendChild(newLink);
-      });
-      document.querySelectorAll('style').forEach(s => {
-        const newStyle = win.document.createElement('style');
-        newStyle.textContent = s.textContent;
-        win.document.head.appendChild(newStyle);
-      });
+  function aimPause() {
+    if (aimState !== 'running') return;
+    aimState = 'paused';
+    cancelAnimationFrame(aimRafId);
+    aimRafId = null;
+    if (document.pointerLockElement === aimCanvas) document.exitPointerLock();
+    document.getElementById('aimOverlay').classList.add('show');
+    document.getElementById('aimStartBtn').textContent = 'Продолжить';
+  }
 
-      win.document.documentElement.setAttribute('data-theme', settings.theme);
-      const computed = getComputedStyle(document.documentElement);
-      ['--bg','--card','--card-2','--text','--muted','--dim','--line','--line-strong',
-       '--accent','--accent-hover','--pos','--neg','--danger','--sidebar-bg','--pip-bg'].forEach(v => {
-        win.document.documentElement.style.setProperty(v, computed.getPropertyValue(v).trim());
-      });
+  function aimResume() {
+    if (aimState !== 'paused') { aimStart(); return; }
+    aimState = 'running';
+    aimLastTs = 0;
+    document.getElementById('aimOverlay').classList.remove('show');
+    aimCanvas.requestPointerLock && aimCanvas.requestPointerLock();
+    cancelAnimationFrame(aimRafId);
+    aimRafId = requestAnimationFrame(aimLoop);
+  }
 
-      const pipStyle = win.document.createElement('style');
-      pipStyle.textContent = isJump ? `
-        body { margin: 0; padding: 0; overflow: hidden; background: var(--bg); font-family: 'Manrope', sans-serif; }
-        .game-canvas-wrap { border-radius: 0; border: none; max-width: 100%; width: 100vw; height: 100vh; margin: 0; display: flex; align-items: center; background: var(--bg); }
-        .game-canvas-wrap canvas { width: 100%; height: auto; max-height: 100vh; object-fit: contain; }
-        .game-hud { top: 10px; right: 10px; }
-      ` : `
-        body { margin: 0; padding: 0; overflow: hidden; background: var(--bg); font-family: 'Manrope', sans-serif; }
-        .cook-wrap {
-          min-height: 100vh;
-          height: 100vh;
-          border-radius: 0;
-          border: none;
-          padding: 12px;
-          gap: 10px;
-          grid-template-columns: 200px 1fr 200px;
-          background: var(--bg);
-        }
-        .cook-ingredients { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-        .ing-btn { padding: 10px 4px; gap: 3px; }
-        .ing-emoji { font-size: 26px; }
-        .ing-name { font-size: 9.5px; }
-        .cook-assembly { min-height: unset; }
-        .cook-plate { max-width: 280px; }
-        .cook-timer-wrap { max-width: 280px; height: 32px; }
-        .cook-timer-text { font-size: 14px; }
-        .assembly-item { font-size: 44px; }
-        .assembly-done .big-dish { font-size: 100px; }
-        .cook-recipe-panel { padding: 12px; }
-        .recipe-dish { font-size: 44px; }
-        .recipe-dish-name { font-size: 15px; margin-bottom: 10px; }
-        .recipe-item { font-size: 13px; padding: 7px 10px; }
-      `;
-      win.document.head.appendChild(pipStyle);
+  function aimEnd() {
+    aimState = 'ended';
+    cancelAnimationFrame(aimRafId);
+    aimRafId = null;
+    if (document.pointerLockElement === aimCanvas) document.exitPointerLock();
+    document.getElementById('aimPauseBtn').style.display = 'none';
+    if (aimScore > aimBest) {
+      aimBest = aimScore;
+      localStorage.setItem('hamzat.aimBest', String(aimBest));
+      document.getElementById('aimBestHUD').textContent = aimBest;
+    }
+    document.getElementById('aimEndText').textContent = `Счёт: ${aimScore} · Рекорд: ${aimBest}`;
+    document.getElementById('aimEndOverlay').classList.add('show');
+  }
 
-      const wrapperSelector = isJump ? '.game-canvas-wrap' : '.cook-wrap';
-      const el = document.querySelector(wrapperSelector);
-      if (!el) return;
-      const returnParent = el.parentNode;
-      const nextSibling = el.nextSibling;
-      win.document.body.appendChild(el);
+  document.getElementById('aimStartBtn').addEventListener('click', () => {
+    if (aimState === 'paused') aimResume();
+    else aimStart();
+  });
+  document.getElementById('aimRestartBtn').addEventListener('click', () => {
+    document.getElementById('aimEndOverlay').classList.remove('show');
+    aimStart();
+  });
+  document.getElementById('aimRestartHeaderBtn').addEventListener('click', () => {
+    aimStart();
+  });
+  document.getElementById('aimPauseBtn').addEventListener('click', () => {
+    if (aimState === 'running') aimPause();
+    else if (aimState === 'paused') aimResume();
+  });
 
-      if (isJump) {
-        ctx = canvas.getContext('2d');
-        if (gameState === 'running') {
-          cancelLoop();
-          lastTime = 0;
-          scheduleLoop();
-        } else {
-          drawJump();
+  aimCanvas.addEventListener('mousedown', (e) => {
+    if (aimState !== 'running') return;
+    if (document.pointerLockElement !== aimCanvas) {
+      aimCanvas.requestPointerLock && aimCanvas.requestPointerLock();
+      return;
+    }
+    if (e.button === 0) {
+      e.preventDefault();
+      aimShoot();
+    }
+  });
+
+  const aimTimeInput = document.getElementById('aimTimeInput');
+  const aimSpeedInput = document.getElementById('aimSpeedInput');
+  const aimSizeInput = document.getElementById('aimSizeInput');
+  const aimSensInput = document.getElementById('aimSensInput');
+  const aimInvertXInput = document.getElementById('aimInvertXInput');
+  const aimInvertYInput = document.getElementById('aimInvertYInput');
+
+  function aimSizeWord(v) {
+    if (v < 0.85) return 'Маленький';
+    if (v < 1.35) return 'Средний';
+    return 'Большой';
+  }
+  function updateAimLabels() {
+    document.getElementById('aimTimeLabel').textContent = aimTimeInput.value + 'с';
+    document.getElementById('aimSpeedLabel').textContent = parseFloat(aimSpeedInput.value).toFixed(1) + '×';
+    document.getElementById('aimSizeLabel').textContent = aimSizeWord(parseFloat(aimSizeInput.value));
+    document.getElementById('aimSensLabel').textContent = parseFloat(aimSensInput.value).toFixed(1);
+  }
+  aimTimeInput.addEventListener('input', updateAimLabels);
+  aimSpeedInput.addEventListener('input', () => { aimSpeed = parseFloat(aimSpeedInput.value); updateAimLabels(); });
+  aimSizeInput.addEventListener('input', () => { aimSize = parseFloat(aimSizeInput.value); updateAimLabels(); });
+  aimSensInput.addEventListener('input', () => { aimSensitivity = parseFloat(aimSensInput.value); updateAimLabels(); });
+  aimInvertXInput.addEventListener('change', () => { aimInvertX = aimInvertXInput.checked; });
+  aimInvertYInput.addEventListener('change', () => { aimInvertY = aimInvertYInput.checked; });
+
+  aimSpeed = parseFloat(aimSpeedInput.value);
+  aimSize = parseFloat(aimSizeInput.value);
+  aimSensitivity = parseFloat(aimSensInput.value);
+  updateAimLabels();
+
+  /* ============================================================
+     ИГРА HamzTrack 3D
+  ============================================================ */
+  const trackCanvas = document.getElementById('trackCanvas');
+  const trackCtx = trackCanvas.getContext('2d');
+  const trackCW = trackCanvas.width, trackCH = trackCanvas.height;
+  const trackCX = trackCW / 2, trackCY = trackCH / 2;
+  const trackF = focalFromHeight(trackCH);
+
+  const trackBgGrad = (() => {
+    const g = trackCtx.createRadialGradient(trackCX, trackCY, 0, trackCX, trackCY, trackCW * 0.75);
+    g.addColorStop(0, '#122a1a');
+    g.addColorStop(1, '#07100a');
+    return g;
+  })();
+
+  let trackState = 'idle';
+  let trackYaw = 0, trackPitch = 0;
+  let trackSensitivity = 1.0;
+  let trackInvertX = false, trackInvertY = false;
+  let trackTimeLimit = 30;
+  let trackTimeLeft = 30;
+  let trackSpeed = 1.0;
+  let trackSize = 1.0;
+  let trackScore = 0;
+  let trackBest = Number(localStorage.getItem('hamzat.trackBest')) || 0;
+  let trackLastTs = 0;
+  let trackRafId = null;
+  let trackOnTarget = false;
+  let trackTarget = null;
+  let trackPulse = 0;
+
+  document.getElementById('trackBestHUD').textContent = trackBest;
+
+  function trackSpawnTarget() {
+    const dist = 9 + Math.random() * 4;
+    const halfH = 0.49;
+    const halfV = 0.30;
+    const dH = (Math.random() - 0.5) * 2 * halfH;
+    const dV = (Math.random() - 0.5) * 2 * halfV;
+    const fwd = getForward(trackYaw + dH, trackPitch + dV);
+    const x = fwd.x * dist;
+    const y = fwd.y * dist;
+    const z = fwd.z * dist;
+    const radius = (0.7 + Math.random() * 0.3) * trackSize;
+    return {
+      x, y, z, radius,
+      vx: 0, vy: 0, vz: 0,
+      changeTimer: 0
+    };
+  }
+
+  function trackInitTarget() {
+    trackTarget = trackSpawnTarget();
+  }
+
+  function trackUpdate(dt) {
+    if (!trackTarget) return;
+    trackTarget.changeTimer -= dt;
+    if (trackTarget.changeTimer <= 0) {
+      trackTarget.changeTimer = 0.4 + Math.random() * 1.3;
+      const sp = trackSpeed * 1.8;
+      trackTarget.vx = (Math.random() - 0.5) * sp * 2;
+      trackTarget.vy = (Math.random() - 0.5) * sp * 2;
+      trackTarget.vz = (Math.random() - 0.5) * sp * 0.8;
+    }
+    const t = trackTarget;
+    t.x += t.vx * dt;
+    t.y += t.vy * dt;
+    t.z += t.vz * dt;
+    if (t.x < -8) { t.x = -8; t.vx = Math.abs(t.vx); }
+    if (t.x > 8) { t.x = 8; t.vx = -Math.abs(t.vx); }
+    if (t.y < -5) { t.y = -5; t.vy = Math.abs(t.vy); }
+    if (t.y > 5) { t.y = 5; t.vy = -Math.abs(t.vy); }
+    if (t.z < -18) { t.z = -18; t.vz = Math.abs(t.vz); }
+    if (t.z > -6) { t.z = -6; t.vz = -Math.abs(t.vz); }
+
+    trackOnTarget = isAimingAt(t, trackYaw, trackPitch);
+    if (trackOnTarget) {
+      trackScore += dt * 10;
+      trackPulse = 1;
+    }
+    document.getElementById('trackScoreHUD').textContent = Math.round(trackScore);
+  }
+
+  function trackDrawScene() {
+    trackCtx.fillStyle = trackBgGrad;
+    trackCtx.fillRect(0, 0, trackCW, trackCH);
+
+    trackCtx.save();
+    trackCtx.globalAlpha = 0.14;
+    trackCtx.strokeStyle = '#2a6a3a';
+    trackCtx.lineWidth = 1;
+    for (let i = -10; i <= 10; i++) {
+      const p1 = projectPoint(i * 2, -4, -20, trackYaw, trackPitch, trackCX, trackCY, trackF);
+      const p2 = projectPoint(i * 2, -4, -4, trackYaw, trackPitch, trackCX, trackCY, trackF);
+      if (p1 && p2) {
+        trackCtx.beginPath();
+        trackCtx.moveTo(p1.sx, p1.sy);
+        trackCtx.lineTo(p2.sx, p2.sy);
+        trackCtx.stroke();
+      }
+    }
+    for (let j = 4; j <= 20; j += 2) {
+      const p1 = projectPoint(-20, -4, -j, trackYaw, trackPitch, trackCX, trackCY, trackF);
+      const p2 = projectPoint(20, -4, -j, trackYaw, trackPitch, trackCX, trackCY, trackF);
+      if (p1 && p2) {
+        trackCtx.beginPath();
+        trackCtx.moveTo(p1.sx, p1.sy);
+        trackCtx.lineTo(p2.sx, p2.sy);
+        trackCtx.stroke();
+      }
+    }
+    trackCtx.restore();
+
+    if (trackTarget) {
+      const p = projectPoint(trackTarget.x, trackTarget.y, trackTarget.z, trackYaw, trackPitch, trackCX, trackCY, trackF);
+      if (p) {
+        const r = Math.max(2, trackF * (trackTarget.radius / p.depth));
+        const pulseK = 1 + trackPulse * 0.15;
+        const rr = r * pulseK;
+        const onAim = trackOnTarget;
+        trackCtx.beginPath();
+        trackCtx.arc(p.sx, p.sy, rr, 0, Math.PI * 2);
+        trackCtx.fillStyle = onAim ? '#ff2d55' : '#3ecb66';
+        trackCtx.fill();
+        trackCtx.beginPath();
+        trackCtx.arc(p.sx - rr * 0.3, p.sy - rr * 0.3, rr * 0.55, 0, Math.PI * 2);
+        trackCtx.fillStyle = onAim ? 'rgba(255,220,220,0.6)' : 'rgba(220,255,220,0.55)';
+        trackCtx.fill();
+        trackCtx.lineWidth = Math.max(1.5, rr * 0.07);
+        trackCtx.strokeStyle = onAim ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.45)';
+        trackCtx.beginPath();
+        trackCtx.arc(p.sx, p.sy, rr, 0, Math.PI * 2);
+        trackCtx.stroke();
+        if (onAim) {
+          trackCtx.font = 'bold ' + Math.round(rr * 0.9) + 'px Sora, sans-serif';
+          trackCtx.textAlign = 'center';
+          trackCtx.textBaseline = 'middle';
+          trackCtx.fillStyle = 'rgba(255,255,255,0.95)';
+          trackCtx.fillText('+', p.sx, p.sy);
         }
       }
-
-      const pipBtn = isJump ? document.getElementById('jumpPipBtn') : document.getElementById('cookPipBtn');
-      if (pipBtn) pipBtn.classList.add('active');
-
-      win.addEventListener('pagehide', () => {
-        const backEl = win.document.querySelector(wrapperSelector);
-        if (backEl && returnParent) {
-          if (nextSibling && nextSibling.parentNode === returnParent) {
-            returnParent.insertBefore(backEl, nextSibling);
-          } else {
-            returnParent.appendChild(backEl);
-          }
-        }
-        if (isJump) {
-          ctx = canvas.getContext('2d');
-          if (gameState === 'running') {
-            animFrame = null;
-            lastTime = 0;
-            scheduleLoop();
-          } else {
-            drawJump();
-          }
-        }
-        if (pipBtn) pipBtn.classList.remove('active');
-        gamePipWindows[gameType] = null;
-      });
-    } catch (err) {
-      console.error('PiP error:', err);
-      gamePipWindows[gameType] = null;
     }
+
+    trackPulse = Math.max(0, trackPulse - 0.08);
+
+    // Статичный белый прицел с тёмной обводкой
+    const crossSize = 14, crossGap = 5;
+    function drawCross(width, color) {
+      trackCtx.strokeStyle = color;
+      trackCtx.lineWidth = width;
+      trackCtx.lineCap = 'round';
+      trackCtx.beginPath();
+      trackCtx.moveTo(trackCX - crossSize, trackCY); trackCtx.lineTo(trackCX - crossGap, trackCY);
+      trackCtx.moveTo(trackCX + crossGap, trackCY); trackCtx.lineTo(trackCX + crossSize, trackCY);
+      trackCtx.moveTo(trackCX, trackCY - crossSize); trackCtx.lineTo(trackCX, trackCY - crossGap);
+      trackCtx.moveTo(trackCX, trackCY + crossGap); trackCtx.lineTo(trackCX, trackCY + crossSize);
+      trackCtx.stroke();
+    }
+    drawCross(5, 'rgba(0,0,0,0.85)');
+    drawCross(2, '#ffffff');
+    trackCtx.beginPath();
+    trackCtx.arc(trackCX, trackCY, 3.2, 0, Math.PI * 2);
+    trackCtx.fillStyle = 'rgba(0,0,0,0.85)';
+    trackCtx.fill();
+    trackCtx.beginPath();
+    trackCtx.arc(trackCX, trackCY, 1.8, 0, Math.PI * 2);
+    trackCtx.fillStyle = '#ffffff';
+    trackCtx.fill();
   }
 
-  document.getElementById('jumpPipBtn').addEventListener('click', () => openGamePiP('jump'));
-  document.getElementById('cookPipBtn').addEventListener('click', () => openGamePiP('cook'));
+  function trackLoop(ts) {
+    if (trackState !== 'running') { trackRafId = null; return; }
+    if (!trackLastTs) trackLastTs = ts;
+    let dt = (ts - trackLastTs) / 1000;
+    trackLastTs = ts;
+    if (dt > 0.1) dt = 0.1;
 
-  /* ========== ТОСТЫ ========== */
-  function showToast(title, sub) {
-    const el = document.createElement('div');
-    el.className = 'toast';
-    el.innerHTML = `<strong>${title}</strong><br><span style="font-size:13px; color:var(--muted);">${sub}</span>`;
-    $('#toastWrap').appendChild(el);
-    requestAnimationFrame(() => el.classList.add('show'));
-    setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 6000);
+    trackTimeLeft -= dt;
+    if (trackTimeLeft <= 0) {
+      trackTimeLeft = 0;
+      document.getElementById('trackTimeHUD').textContent = '0.0';
+      trackDrawScene();
+      trackEnd();
+      return;
+    }
+    trackUpdate(dt);
+    trackDrawScene();
+    document.getElementById('trackTimeHUD').textContent = trackTimeLeft.toFixed(1);
+    trackRafId = requestAnimationFrame(trackLoop);
   }
 
-  setInterval(() => { checkNotes(); updateClocks(); }, 1000);
+  function trackStart() {
+    trackTimeLimit = parseFloat(document.getElementById('trackTimeInput').value);
+    trackTimeLeft = trackTimeLimit;
+    trackScore = 0;
+    trackYaw = 0;
+    trackPitch = 0;
+    trackLastTs = 0;
+    trackOnTarget = false;
+    trackPulse = 0;
+    trackInitTarget();
+    trackState = 'running';
+    document.getElementById('trackScoreHUD').textContent = '0';
+    document.getElementById('trackTimeHUD').textContent = trackTimeLeft.toFixed(1);
+    document.getElementById('trackOverlay').classList.remove('show');
+    document.getElementById('trackEndOverlay').classList.remove('show');
+    document.getElementById('trackPauseBtn').style.display = 'grid';
+    trackCanvas.requestPointerLock && trackCanvas.requestPointerLock();
+    cancelAnimationFrame(trackRafId);
+    trackRafId = requestAnimationFrame(trackLoop);
+  }
+
+  function trackPause() {
+    if (trackState !== 'running') return;
+    trackState = 'paused';
+    cancelAnimationFrame(trackRafId);
+    trackRafId = null;
+    if (document.pointerLockElement === trackCanvas) document.exitPointerLock();
+    document.getElementById('trackOverlay').classList.add('show');
+    document.getElementById('trackStartBtn').textContent = 'Продолжить';
+  }
+
+  function trackResume() {
+    if (trackState !== 'paused') { trackStart(); return; }
+    trackState = 'running';
+    trackLastTs = 0;
+    document.getElementById('trackOverlay').classList.remove('show');
+    trackCanvas.requestPointerLock && trackCanvas.requestPointerLock();
+    cancelAnimationFrame(trackRafId);
+    trackRafId = requestAnimationFrame(trackLoop);
+  }
+
+  function trackEnd() {
+    trackState = 'ended';
+    cancelAnimationFrame(trackRafId);
+    trackRafId = null;
+    if (document.pointerLockElement === trackCanvas) document.exitPointerLock();
+    document.getElementById('trackPauseBtn').style.display = 'none';
+    const finalScore = Math.round(trackScore);
+    if (finalScore > trackBest) {
+      trackBest = finalScore;
+      localStorage.setItem('hamzat.trackBest', String(trackBest));
+      document.getElementById('trackBestHUD').textContent = trackBest;
+    }
+    document.getElementById('trackEndText').textContent = `Очки: ${finalScore} · Рекорд: ${trackBest}`;
+    document.getElementById('trackEndOverlay').classList.add('show');
+  }
+
+  document.getElementById('trackStartBtn').addEventListener('click', () => {
+    if (trackState === 'paused') trackResume();
+    else trackStart();
+  });
+  document.getElementById('trackRestartBtn').addEventListener('click', () => {
+    document.getElementById('trackEndOverlay').classList.remove('show');
+    trackStart();
+  });
+  document.getElementById('trackRestartHeaderBtn').addEventListener('click', () => {
+    trackStart();
+  });
+  document.getElementById('trackPauseBtn').addEventListener('click', () => {
+    if (trackState === 'running') trackPause();
+    else if (trackState === 'paused') trackResume();
+  });
+
+  trackCanvas.addEventListener('mousedown', (e) => {
+    if (trackState !== 'running') return;
+    if (document.pointerLockElement !== trackCanvas) {
+      trackCanvas.requestPointerLock && trackCanvas.requestPointerLock();
+    }
+  });
+
+  const trackTimeInput = document.getElementById('trackTimeInput');
+  const trackSpeedInput = document.getElementById('trackSpeedInput');
+  const trackSizeInput = document.getElementById('trackSizeInput');
+  const trackSensInput = document.getElementById('trackSensInput');
+  const trackInvertXInput = document.getElementById('trackInvertXInput');
+  const trackInvertYInput = document.getElementById('trackInvertYInput');
+
+  function trackSizeWord(v) {
+    if (v < 0.85) return 'Маленький';
+    if (v < 1.35) return 'Средний';
+    return 'Большой';
+  }
+  function updateTrackLabels() {
+    document.getElementById('trackTimeLabel').textContent = trackTimeInput.value + 'с';
+    document.getElementById('trackSpeedLabel').textContent = parseFloat(trackSpeedInput.value).toFixed(1) + '×';
+    document.getElementById('trackSizeLabel').textContent = trackSizeWord(parseFloat(trackSizeInput.value));
+    document.getElementById('trackSensLabel').textContent = parseFloat(trackSensInput.value).toFixed(1);
+  }
+  trackTimeInput.addEventListener('input', updateTrackLabels);
+  trackSpeedInput.addEventListener('input', () => { trackSpeed = parseFloat(trackSpeedInput.value); updateTrackLabels(); });
+  trackSizeInput.addEventListener('input', () => {
+    trackSize = parseFloat(trackSizeInput.value);
+    if (trackTarget) trackTarget.radius = (0.7 + 0.3) * trackSize * 0.8;
+    updateTrackLabels();
+  });
+  trackSensInput.addEventListener('input', () => { trackSensitivity = parseFloat(trackSensInput.value); updateTrackLabels(); });
+  trackInvertXInput.addEventListener('change', () => { trackInvertX = trackInvertXInput.checked; });
+  trackInvertYInput.addEventListener('change', () => { trackInvertY = trackInvertYInput.checked; });
+
+  trackSpeed = parseFloat(trackSpeedInput.value);
+  trackSize = parseFloat(trackSizeInput.value);
+  trackSensitivity = parseFloat(trackSensInput.value);
+  updateTrackLabels();
+
+  /* ========== ОБРАБОТКА МЫШИ И POINTER LOCK ========== */
+  document.addEventListener('mousemove', (e) => {
+    if (!document.pointerLockElement) return;
+    if (document.pointerLockElement === aimCanvas && aimState === 'running') {
+      const s = aimSensitivity * 0.0022;
+      aimYaw += e.movementX * s * (aimInvertX ? -1 : 1);
+      aimPitch -= e.movementY * s * (aimInvertY ? -1 : 1);
+      aimPitch = Math.max(-Math.PI/2 + 0.01, Math.min(Math.PI/2 - 0.01, aimPitch));
+    } else if (document.pointerLockElement === trackCanvas && trackState === 'running') {
+      const s = trackSensitivity * 0.0022;
+      trackYaw += e.movementX * s * (trackInvertX ? -1 : 1);
+      trackPitch -= e.movementY * s * (trackInvertY ? -1 : 1);
+      trackPitch = Math.max(-Math.PI/2 + 0.01, Math.min(Math.PI/2 - 0.01, trackPitch));
+    }
+  });
+
+  document.addEventListener('pointerlockchange', () => {
+    if (document.pointerLockElement === aimCanvas) {
+      // ок
+    } else if (aimState === 'running') {
+      aimPause();
+    }
+    if (document.pointerLockElement === trackCanvas) {
+      // ок
+    } else if (trackState === 'running') {
+      trackPause();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (aimState === 'running') aimPause();
+      if (trackState === 'running') trackPause();
+    }
+  });
+
 })();
 </script>
 </body>
