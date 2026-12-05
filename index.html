@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HamzatHELPER — заметки, таймер, чат</title>
+<title>HamzatHELPER — заметки, таймер, учёт</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e74c3c'/%3E%3Cpath d='M30 25 V75 M70 25 V75 M30 50 H70' stroke='white' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #15171b;
@@ -15,8 +18,8 @@
     --text: #dde1e6;
     --muted: #8a929e;
     --dim: #666e7b;
-    --accent: #f78fa7;
-    --accent-hover: #ffa6bb;
+    --accent: #ff1744;
+    --accent-hover: #ff4567;
     --pos: #a9c2a9;
     --neg: #c89b9b;
     --danger: #c89b9b;
@@ -28,14 +31,24 @@
   html, body{ margin:0; padding:0; height: 100%; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     display: flex;
     overflow: hidden;
     transition: background-color 0.3s, color 0.3s;
     font-size: 16px;
+    letter-spacing: 0.1px;
+  }
+
+  h1, h2, h3, h4,
+  .brand h1, .card h2, .top-title, .game-overlay h3, .settings-header h3,
+  .cook-score-value, .money-total-value, .recipe-dish-name, .cook-score-box .cook-score-value,
+  .home-title, .calc-display {
+    font-family: 'Sora', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.4px;
   }
 
   ::-webkit-scrollbar{ width:10px; height:10px; }
@@ -55,30 +68,29 @@
     height: 100vh;
   }
 
-  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; padding: 0 8px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; padding: 0 8px; cursor: pointer; user-select: none; border-radius: 12px; transition: background 0.15s; }
+  .brand:hover { background: var(--card-2); }
   .brand .logo-h {
     width: 48px; height: 48px; border-radius: 12px;
     background: #e74c3c; display: flex; align-items: center; justify-content: center;
-    font-size: 26px; font-weight: 900; color: #fff;
+    font-size: 26px; font-weight: 800; color: #fff;
     box-shadow: 0 0 15px rgba(231, 76, 60, 0.4);
     flex-shrink: 0; letter-spacing: -1px;
   }
-  .brand h1 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: 0.5px; }
-  .brand p { font-size: 12px; text-transform: uppercase; color: var(--dim); margin: 2px 0 0; letter-spacing: 0.8px; }
+  .brand h1 { font-size: 20px; font-weight: 800; margin: 0; }
+  .brand p { font-size: 11px; text-transform: uppercase; color: var(--dim); margin: 2px 0 0; letter-spacing: 1px; font-weight: 600; }
 
   .nav-list { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; align-items: stretch; }
   .nav-item {
     display: flex; align-items: center; justify-content: flex-start;
     gap: 12px; width: 100%; padding: 14px 18px; border-radius: 10px;
     border: none; background: transparent; color: var(--muted);
-    font-size: 15px; font-family: inherit; cursor: pointer;
+    font-size: 15px; font-family: inherit; font-weight: 500; cursor: pointer;
     text-align: left; transition: background 0.15s, color 0.15s;
     box-sizing: border-box; white-space: nowrap;
   }
   .nav-item:hover { background: var(--card-2); color: var(--text); }
-  .nav-item.active { background: var(--card-2); color: var(--accent); font-weight: 500; }
-  .nav-item.active .dot { background: var(--accent); opacity: 1; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.4; }
+  .nav-item.active { background: var(--card-2); color: var(--accent); font-weight: 700; }
   .nav-item .icon {
     font-size: 18px; width: 24px; min-width: 24px; height: 24px;
     display: inline-flex; align-items: center; justify-content: center;
@@ -95,7 +107,7 @@
     background: var(--bg); z-index: 50; transition: background 0.3s; min-width: 0;
   }
   .top-left { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-  .top-title { font-size: 16px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .top-title { font-size: 16px; font-weight: 700; color: var(--text); white-space: nowrap; }
 
   .top-clocks { flex: 1; display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; min-width: 0; scrollbar-width: none; -ms-overflow-style: none; }
   .top-clocks::-webkit-scrollbar { display: none; }
@@ -106,8 +118,8 @@
   }
   .clock-chip:hover { border-color: var(--line-strong); }
   .clock-chip .flag { font-size: 16px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-  .clock-chip .city { color: var(--muted); font-size: 11.5px; }
-  .clock-chip .time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); font-size: 12.5px; letter-spacing: 0.2px; }
+  .clock-chip .city { color: var(--muted); font-size: 11.5px; font-weight: 600; }
+  .clock-chip .time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); font-size: 12.5px; letter-spacing: 0.2px; }
   .clock-chip .pip-mini {
     width: 22px; height: 22px; border-radius: 5px; border: none; background: transparent;
     color: var(--dim); cursor: pointer; display: grid; place-items: center; padding: 0; margin-left: 2px;
@@ -133,26 +145,27 @@
     border-radius: 20px; padding: 32px;
     transition: background 0.3s, border-color 0.3s;
   }
-  .card h2 { margin: 0 0 20px; font-size: 18px; font-weight: 600; color: var(--text); }
+  .card h2 { margin: 0 0 20px; font-size: 18px; font-weight: 700; color: var(--text); }
 
   input[type="text"], input[type="datetime-local"], input[type="number"], select, input[type="password"] {
     font-family: inherit; font-size: 16px; color: var(--text);
     background: var(--card-2); border: 1px solid var(--line-strong);
     border-radius: 12px; padding: 14px 18px; outline: none;
     width: 100%; transition: border-color 0.15s, background 0.15s;
+    font-weight: 500;
   }
   input:focus, select:focus { border-color: var(--accent); }
-  input::placeholder { color: var(--dim); }
+  input::placeholder { color: var(--dim); font-weight: 400; }
   input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.5); cursor: pointer; }
   [data-theme="light"] input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: none; }
 
   .btn {
-    font-family: inherit; font-size: 15px; padding: 14px 24px; border-radius: 12px;
+    font-family: inherit; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 12px;
     border: 1px solid var(--line-strong); background: var(--card-2); color: var(--text);
     cursor: pointer; transition: background 0.15s; white-space: nowrap;
   }
   .btn:hover { background: var(--line); }
-  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
   .btn.primary:hover { background: var(--accent-hover); }
 
   .note-form { display: grid; grid-template-columns: 1fr 260px auto; gap: 16px; }
@@ -164,7 +177,7 @@
   }
   .note-card.fired { border-left-color: var(--neg); opacity: 0.6; }
   .note-main { flex: 1; min-width: 0; }
-  .note-text { margin: 0 0 8px; font-size: 16px; word-break: break-word; }
+  .note-text { margin: 0 0 8px; font-size: 16px; word-break: break-word; font-weight: 600; }
   .note-meta { margin: 0; font-size: 13px; color: var(--muted); }
   .icon-btn {
     flex: none; width: 40px; height: 40px; border-radius: 10px; border: none;
@@ -178,7 +191,7 @@
   .timer-card .timer-name-input {
     text-align: center; border: none; background: transparent;
     font-size: 20px; color: var(--text); margin-bottom: 20px;
-    font-weight: 600; outline: none; width: 100%;
+    font-weight: 700; outline: none; width: 100%;
   }
   .ring-wrap { position: relative; width: 260px; height: 260px; margin: 0 auto 20px; }
   .ring { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -187,7 +200,7 @@
   .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
   .big-time { font-size: 48px; font-weight: 300; font-variant-numeric: tabular-nums; }
   .time-inputs { display: flex; gap: 16px; justify-content: center; margin: 20px 0; }
-  .time-inputs label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; text-transform: uppercase; color: var(--dim); }
+  .time-inputs label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; text-transform: uppercase; color: var(--dim); font-weight: 600; }
   .time-inputs input { width: 80px; text-align: center; font-size: 18px; }
   .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; }
 
@@ -195,9 +208,9 @@
   .chip {
     padding: 8px 16px; border-radius: 20px; border: 1px solid var(--line-strong);
     background: var(--card-2); color: var(--text); cursor: pointer;
-    font-size: 13px; font-family: inherit; font-weight: 500; transition: all 0.2s ease;
+    font-size: 13px; font-family: inherit; font-weight: 600; transition: all 0.2s ease;
   }
-  .chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(247, 143, 167, 0.05); transform: translateY(-1px); }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(255, 23, 68, 0.05); transform: translateY(-1px); }
   .chip:active { transform: translateY(0); }
 
   .sw-time { font-size: 56px; font-weight: 300; font-variant-numeric: tabular-nums; text-align: center; margin: 20px 0; }
@@ -208,65 +221,111 @@
   .money-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
   .money-row { display: flex; align-items: center; gap: 20px; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 24px; }
   .money-info { flex: 1; }
-  .money-name { font-size: 16px; margin: 0 0 6px; }
+  .money-name { font-size: 16px; margin: 0 0 6px; font-weight: 600; }
   .money-date { font-size: 13px; color: var(--dim); margin: 0; }
-  .money-sum { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 17px; }
+  .money-sum { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 17px; }
   .money-sum.pos { color: var(--pos); }
   .money-sum.neg { color: var(--neg); }
-  .money-total { display: flex; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; margin-top: 20px; font-size: 18px; }
-  .money-total-value { font-weight: 600; font-size: 24px; }
+  .money-total { display: flex; justify-content: space-between; padding: 24px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; margin-top: 20px; font-size: 18px; font-weight: 600; }
+  .money-total-value { font-weight: 800; font-size: 24px; }
 
-  /* ================= ЧАТ ================= */
-  .chat-card { display: flex; flex-direction: column; height: calc(100vh - 200px); min-height: 400px; padding: 0; overflow: hidden; }
-  .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap; }
-  .chat-header h2 { margin: 0; font-size: 18px; }
-  .chat-mode-badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: var(--card-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
-  .chat-mode-badge.live { color: #7ec97e; border-color: rgba(126,201,126,0.3); background: rgba(126,201,126,0.08); }
-
-  .chat-api-setup { padding: 16px 24px; background: var(--card-2); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-  .chat-api-setup p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
-  .api-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
-  .api-input-row input { flex: 1; min-width: 180px; }
-  .api-input-row select { width: auto; padding: 14px 18px; }
-  .api-input-row .btn { padding: 14px 20px; font-size: 14px; }
-
-  .chat-messages { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
-  .chat-msg { display: flex; gap: 12px; max-width: 85%; animation: msgIn 0.25s ease; }
-  @keyframes msgIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
-  .chat-msg .avatar { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #fff; }
-  .chat-msg.ai .avatar { background: var(--accent); }
-  .chat-msg.user .avatar { background: #4a7bd1; }
-  .chat-bubble { padding: 12px 16px; border-radius: 14px; font-size: 15px; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
-  .chat-msg.ai .chat-bubble { background: var(--card-2); border: 1px solid var(--line); border-top-left-radius: 4px; }
-  .chat-msg.user .chat-bubble { background: var(--accent); color: #fff; border-top-right-radius: 4px; }
-
-  .chat-typing { display: inline-flex; gap: 4px; padding: 14px 18px; background: var(--card-2); border-radius: 14px; border: 1px solid var(--line); align-self: flex-start; }
-  .chat-typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: typingBounce 1.2s infinite ease-in-out; }
-  .chat-typing span:nth-child(2) { animation-delay: 0.15s; }
-  .chat-typing span:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-6px); opacity: 1; } }
-
-  .chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--dim); gap: 12px; padding: 40px; }
-  .chat-empty .big-icon { font-size: 48px; filter: grayscale(100%) opacity(0.5); }
-  .chat-empty p { margin: 0; max-width: 400px; font-size: 14px; line-height: 1.6; }
-
-  .chat-input-row { display: flex; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line); background: var(--card); }
-  .chat-input-row textarea {
-    flex: 1; font-family: inherit; font-size: 15px; color: var(--text);
-    background: var(--card-2); border: 1px solid var(--line-strong);
-    border-radius: 12px; padding: 12px 16px; outline: none;
-    resize: none; max-height: 140px; min-height: 48px; line-height: 1.4;
-    transition: border-color 0.15s;
+  /* ================= ГЛАВНАЯ ================= */
+  .home-hero { text-align: center; padding: 30px 20px 10px; }
+  .home-logo {
+    width: 100px; height: 100px; border-radius: 24px;
+    background: #e74c3c;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 54px; font-weight: 900; color: #fff;
+    box-shadow: 0 0 40px rgba(231, 76, 60, 0.5);
+    margin-bottom: 22px;
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -2px;
   }
-  .chat-input-row textarea:focus { border-color: var(--accent); }
-  .chat-send-btn {
-    width: 48px; height: 48px; border-radius: 12px; border: none;
-    background: var(--accent); color: #fff; cursor: pointer;
-    display: grid; place-items: center; transition: background 0.15s, opacity 0.15s; flex-shrink: 0;
+  .home-title { font-size: 36px; margin: 0 0 8px; font-weight: 800; color: var(--text); }
+  .home-tagline { font-size: 16px; color: var(--muted); margin: 0; font-weight: 500; }
+  .home-text { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
+  .home-text b { color: var(--text); }
+  .home-features {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 12px;
   }
-  .chat-send-btn:hover { background: var(--accent-hover); }
-  .chat-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .home-features li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px;
+    background: var(--card-2);
+    border-radius: 12px;
+    font-size: 15px;
+    color: var(--muted);
+    transition: background 0.15s;
+  }
+  .home-features li:hover { background: var(--line); }
+  .home-features .feat-icon {
+    font-size: 22px;
+    width: 34px;
+    text-align: center;
+    filter: grayscale(100%) contrast(1.3);
+    flex-shrink: 0;
+  }
+  .home-features b { color: var(--text); }
+
+  /* ================= КАЛЬКУЛЯТОР ================= */
+  .calc-card { max-width: 420px; margin: 0 auto; width: 100%; }
+  .calc-display {
+    background: var(--card-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 22px 20px;
+    font-size: 40px;
+    font-weight: 700;
+    text-align: right;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    min-height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    word-break: break-all;
+    color: var(--text);
+    letter-spacing: -1px;
+  }
+  .calc-display::-webkit-scrollbar { height: 4px; }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .calc-btn {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    border: 1px solid var(--line-strong);
+    background: var(--card-2);
+    color: var(--text);
+    font-family: 'Sora', 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.08s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .calc-btn:hover { background: var(--line); }
+  .calc-btn:active { transform: scale(0.96); }
+  .calc-btn.calc-op { background: rgba(255, 23, 68, 0.12); color: var(--accent); border-color: rgba(255, 23, 68, 0.3); }
+  .calc-btn.calc-op:hover { background: rgba(255, 23, 68, 0.22); }
+  .calc-btn.calc-func { background: var(--card); color: var(--muted); font-size: 20px; }
+  .calc-btn.calc-equals { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .calc-btn.calc-equals:hover { background: var(--accent-hover); }
+  .calc-btn.calc-zero { grid-column: span 2; aspect-ratio: auto; }
+
+  @media (max-width: 500px) {
+    .calc-display { font-size: 32px; min-height: 80px; }
+    .calc-btn { font-size: 20px; border-radius: 12px; }
+    .home-title { font-size: 28px; }
+    .home-logo { width: 84px; height: 84px; font-size: 44px; }
+  }
 
   /* ================= ИГРА HamzJump ================= */
   .game-card { padding: 24px; text-align: center; }
@@ -275,9 +334,9 @@
   .game-canvas-wrap canvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
   .game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(0,0,0,0.55); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px; text-align: center; z-index: 5; }
   .game-overlay.show { opacity: 1; pointer-events: auto; }
-  .game-overlay h3 { margin: 0; font-size: 24px; color: #fff; font-weight: 700; }
+  .game-overlay h3 { margin: 0; font-size: 24px; color: #fff; font-weight: 800; }
   .game-overlay p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.8); }
-  .game-overlay .btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .game-overlay .btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
   .game-hint { margin-top: 12px; font-size: 13px; color: var(--dim); }
   .game-hud { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 16px; z-index: 10; background: rgba(0,0,0,0.4); padding: 8px 14px; border-radius: 12px; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
   .hud-score { color: #fff; font-weight: 700; font-size: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.6); display: flex; align-items: center; gap: 4px; }
@@ -285,10 +344,74 @@
   .icon-toggle-btn { background: none; border: none; color: #fff; cursor: pointer; padding: 4px; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
   .icon-toggle-btn:hover { background: rgba(255,255,255,0.2); }
 
+  .pip-game-btn {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    border: 1px solid var(--line-strong);
+    background: var(--card-2);
+    color: var(--text);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
+  }
+  .pip-game-btn:hover { background: var(--line); color: var(--accent); }
+  .pip-game-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
   /* ================= ИГРА HamzCook ================= */
+  .cook-scores { display: flex; gap: 12px; }
+  .cook-score-box {
+    background: var(--card-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 8px 22px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .cook-score-box.best { background: transparent; border-style: dashed; }
+  .cook-score-label {
+    font-size: 10.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    margin-bottom: 2px;
+    font-weight: 700;
+  }
+  .cook-score-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    transition: transform 0.15s;
+    display: inline-block;
+  }
+  .cook-score-box.best .cook-score-value { color: var(--text); }
+  .cook-score-value.pulse { animation: scorePulse 0.6s ease-out; }
+  @keyframes scorePulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); color: #7ec97e; }
+    100% { transform: scale(1); }
+  }
+
+  .cook-pause-btn {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    border: 1px solid var(--line-strong);
+    background: var(--card-2);
+    color: var(--text);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .cook-pause-btn:hover { background: var(--line); }
+
   .cook-wrap {
     display: grid;
-    grid-template-columns: 280px 1fr 260px;
+    grid-template-columns: 280px 1fr 280px;
     gap: 20px;
     width: 100%;
     max-width: 1000px;
@@ -298,14 +421,13 @@
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 20px;
-    min-height: 460px;
+    min-height: 480px;
   }
 
-  /* Левая колонка — ингредиенты */
   .cook-ingredients {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 10px;
     align-content: start;
   }
   .ing-btn {
@@ -313,41 +435,79 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 6px;
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 8px 4px;
+    border-radius: 14px;
+    padding: 14px 6px;
     cursor: pointer;
-    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
     user-select: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   }
-  .ing-btn:hover { border-color: var(--accent); background: #262c35; transform: translateY(-2px); }
+  .ing-btn:hover { border-color: var(--accent); background: #262c35; transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.18); }
   .ing-btn:active { transform: scale(0.95); }
   .ing-btn.shake { animation: shake 0.4s; border-color: var(--neg); }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    50% { transform: translateX(4px); }
-    75% { transform: translateX(-4px); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
   }
-  .ing-btn.used { opacity: 0.35; pointer-events: none; }
-  .ing-emoji { font-size: 26px; line-height: 1; }
-  .ing-name { font-size: 9.5px; color: var(--muted); text-align: center; }
+  .ing-btn.used { opacity: 0.32; pointer-events: none; }
+  .ing-emoji { font-size: 36px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+  .ing-name { font-size: 11px; color: var(--muted); text-align: center; font-weight: 600; }
 
-  /* Центральная колонка — тарелка */
   .cook-assembly {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    min-height: 400px;
+    gap: 10px;
+    min-height: 420px;
+  }
+  .cook-timer-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: 38px;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 19px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+  }
+  .cook-timer-bar {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #7ec97e, #a9c2a9);
+    transition: width 0.1s linear, background 0.3s;
+  }
+  .cook-timer-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.55);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+  }
+  .cook-timer-wrap.urgent { animation: pulseUrgent 0.6s ease-in-out infinite; }
+  @keyframes pulseUrgent {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
   }
   .cook-plate {
     position: relative;
     width: 100%;
-    max-width: 340px;
+    max-width: 360px;
     aspect-ratio: 1;
     border-radius: 50%;
     background: radial-gradient(circle at 50% 42%, #fbfcfe 0%, #eef1f6 55%, #d9dfe8 100%);
@@ -379,21 +539,24 @@
   }
   .plate-inner {
     position: relative;
-    width: 80%;
-    height: 80%;
+    width: 92%;
+    height: 92%;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column-reverse;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 10px;
+    justify-content: flex-start;
+    padding: 12px;
   }
   .assembly-item {
-    font-size: 44px;
+    font-size: 50px;
     line-height: 1;
+    margin-top: -10px;
     animation: popIn 0.4s cubic-bezier(.2,1.4,.4,1);
-    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.15));
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.2));
     display: inline-block;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    flex-shrink: 0;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   }
   @keyframes popIn {
     0%   { transform: scale(0) rotate(-90deg); opacity: 0; }
@@ -405,20 +568,21 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
     animation: dishPop 0.5s cubic-bezier(.2,1.4,.4,1);
   }
   .assembly-done .big-dish {
-    font-size: 96px;
+    font-size: 112px;
     line-height: 1;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   }
   .assembly-done .dish-name {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 800;
     color: #2c3038;
     background: #fff;
-    padding: 4px 14px;
+    padding: 6px 18px;
     border-radius: 20px;
     box-shadow: 0 3px 8px rgba(0,0,0,0.15);
   }
@@ -432,9 +596,9 @@
     color: var(--muted);
     text-align: center;
     min-height: 20px;
+    font-weight: 500;
   }
 
-  /* Правая колонка — рецепт */
   .cook-recipe-panel {
     width: 100%;
     background: var(--card);
@@ -445,23 +609,24 @@
     flex-direction: column;
   }
   .recipe-title {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.4px;
     margin-bottom: 10px;
     text-align: center;
-    font-weight: 600;
+    font-weight: 700;
   }
   .recipe-dish {
-    font-size: 48px;
+    font-size: 58px;
     text-align: center;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     line-height: 1;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   }
   .recipe-dish-name {
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 800;
     color: var(--text);
     text-align: center;
     margin-bottom: 18px;
@@ -472,12 +637,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 12px;
+    padding: 10px 14px;
     background: var(--card-2);
-    border-radius: 8px;
-    font-size: 14px;
+    border-radius: 9px;
+    font-size: 15px;
     color: var(--text);
     transition: opacity 0.2s, background 0.2s;
+    font-weight: 500;
   }
   .recipe-item.done {
     opacity: 0.45;
@@ -485,30 +651,8 @@
     background: rgba(126,201,126,0.1);
   }
   .recipe-item.done .check { color: #7ec97e; }
-  .recipe-item .check { color: var(--dim); font-weight: bold; width: 14px; text-align: center; }
-
-  /* Плашка с сообщением */
-  .cook-msg {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    background: var(--accent);
-    color: #fff;
-    padding: 16px 32px;
-    border-radius: 16px;
-    font-size: 24px;
-    font-weight: bold;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s, transform 0.3s;
-    z-index: 20;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    white-space: nowrap;
-  }
-  .cook-msg.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.1);
-  }
+  .recipe-item .check { color: var(--dim); font-weight: 800; width: 16px; text-align: center; }
+  .recipe-item .ing-label { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 16px; }
 
   @media (max-width: 860px) {
     .cook-wrap {
@@ -516,12 +660,19 @@
       min-height: unset;
     }
     .cook-ingredients { grid-template-columns: repeat(8, 1fr); }
-    .cook-assembly { min-height: 320px; order: -1; }
-    .cook-plate { max-width: 280px; }
-    .ing-emoji { font-size: 22px; }
+    .cook-assembly { min-height: 340px; order: -1; }
+    .cook-plate { max-width: 300px; }
+    .cook-timer-wrap { max-width: 300px; height: 34px; }
+    .cook-timer-text { font-size: 14px; }
+    .ing-emoji { font-size: 28px; }
     .ing-name { display: none; }
-    .assembly-item { font-size: 36px; }
-    .assembly-done .big-dish { font-size: 76px; }
+    .ing-btn { padding: 10px 4px; gap: 0; }
+    .assembly-item { font-size: 44px; margin-top: -8px; }
+    .assembly-done .big-dish { font-size: 88px; }
+    .recipe-dish { font-size: 48px; }
+    .cook-score-box { padding: 6px 14px; min-width: 80px; }
+    .cook-score-value { font-size: 22px; }
+    .cook-pause-btn, .pip-game-btn { width: 40px; height: 40px; }
   }
 
   /* ================= НАСТРОЙКИ ================= */
@@ -534,19 +685,45 @@
   }
   .settings-drawer.open { transform: translateX(0); }
   .settings-header { display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; border-bottom: 1px solid var(--line); }
-  .settings-header h3 { margin: 0; font-size: 18px; }
+  .settings-header h3 { margin: 0; font-size: 18px; font-weight: 700; }
   .settings-close { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
   .settings-body { padding: 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 28px; }
   .setting-group { display: flex; flex-direction: column; gap: 10px; }
-  .setting-group label { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .setting-group > label { font-size: 14px; color: var(--muted); font-weight: 700; }
   .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .toggle-row:last-child { border-bottom: none; }
-  .toggle-row span { font-size: 15px; }
+  .toggle-row span { font-size: 15px; font-weight: 500; }
 
   .color-picker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
   .color-picker-row input[type="color"] { width: 44px; height: 44px; padding: 0; border: 2px solid var(--line-strong); border-radius: 10px; cursor: pointer; background: transparent; }
   .color-picker-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
   .color-picker-row input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+
+  .theme-toggle { display: flex; gap: 10px; }
+  .theme-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--card-2);
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .theme-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(255, 23, 68, 0.25);
+  }
 
   .edit-mode-active .panel {
     display: flex !important; cursor: grab;
@@ -580,10 +757,6 @@
     .game-hud { top: 8px; right: 8px; padding: 6px 10px; gap: 10px; }
     .hud-score { font-size: 14px; }
     .hud-best { font-size: 12px; }
-    .chat-card { height: calc(100vh - 170px); }
-    .chat-msg { max-width: 95%; }
-    .api-input-row { flex-direction: column; }
-    .api-input-row .btn { width: 100%; }
   }
 
   .toast-wrap { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 1000; }
@@ -594,7 +767,7 @@
 <body>
 
 <aside class="sidebar" id="sidebar">
-  <div class="brand">
+  <div class="brand" id="brandHome">
     <div class="logo-h">H</div>
     <div>
       <h1>HamzatHELPER</h1>
@@ -603,13 +776,14 @@
   </div>
 
   <div class="nav-list">
-    <button class="nav-item active" data-tab="notes"><span class="icon">✎</span> Заметки</button>
+    <button class="nav-item active" data-tab="home"><span class="icon">🏠</span> Главная</button>
+    <button class="nav-item" data-tab="notes"><span class="icon">✎</span> Заметки</button>
     <button class="nav-item" data-tab="timer"><span class="icon">⏳</span> Таймеры</button>
     <button class="nav-item" data-tab="stopwatch"><span class="icon">⏱</span> Секундомер</button>
+    <button class="nav-item" data-tab="calculator"><span class="icon">🧮</span> Калькулятор</button>
     <button class="nav-item" data-tab="money"><span class="icon">₽</span> Учёт</button>
     <button class="nav-item" data-tab="game"><span class="icon">🏃</span> HamzJump</button>
     <button class="nav-item" data-tab="cook"><span class="icon">🍳</span> HamzCook</button>
-    <button class="nav-item" data-tab="chat"><span class="icon">💬</span> Чат с ИИ</button>
   </div>
 </aside>
 
@@ -617,7 +791,7 @@
   <header class="top-bar">
     <div class="top-left">
       <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-      <span class="top-title" id="currentTabTitle">Заметки</span>
+      <span class="top-title" id="currentTabTitle">Главная</span>
     </div>
     <div class="top-clocks" id="topClocks"></div>
     <button class="settings-btn" id="settingsBtn" title="Настройки">☰</button>
@@ -625,7 +799,38 @@
 
   <div class="content-area" id="contentArea">
 
-    <section class="panel active" id="panel-notes" draggable="true">
+    <!-- ============ ГЛАВНАЯ ============ -->
+    <section class="panel active" id="panel-home" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="home-hero">
+        <div class="home-logo">H</div>
+        <h1 class="home-title">HamzatHELPER</h1>
+        <p class="home-tagline">Твой личный помощник в одном окне</p>
+      </div>
+      <div class="card">
+        <h2>О сервисе</h2>
+        <p class="home-text">HamzatHELPER — это удобный веб-сервис, который объединяет в себе самые нужные инструменты для повседневной жизни. Заметки, таймеры, калькулятор, учёт финансов и даже мини-игры — всё в одном месте. Никаких лишних установок: всё работает прямо в браузере, данные сохраняются на вашем устройстве.</p>
+      </div>
+      <div class="card">
+        <h2>Возможности</h2>
+        <ul class="home-features">
+          <li><span class="feat-icon">✎</span><div><b>Заметки</b> — напоминания о важных делах с уведомлениями</div></li>
+          <li><span class="feat-icon">⏳</span><div><b>Таймеры</b> — с выбором мелодии и PiP-окном для фоновой работы</div></li>
+          <li><span class="feat-icon">⏱</span><div><b>Секундомер</b> — точный замер времени с фиксацией кругов</div></li>
+          <li><span class="feat-icon">🧮</span><div><b>Калькулятор</b> — быстрые расчёты с поддержкой клавиатуры</div></li>
+          <li><span class="feat-icon">₽</span><div><b>Учёт</b> — доходы и расходы с автоматическим подсчётом итога</div></li>
+          <li><span class="feat-icon">🏃</span><div><b>HamzJump</b> — аркада на реакцию с рекордами</div></li>
+          <li><span class="feat-icon">🍳</span><div><b>HamzCook</b> — собери блюдо за 30 секунд, зарабатывай очки</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Создатель</h2>
+        <p class="home-text">Сервис создан <b>Hamzat</b> как личный проект для удобной работы с задачами, временем и деньгами. Всё, что нужно каждый день, — под рукой в одном приложении.</p>
+      </div>
+    </section>
+
+    <!-- ============ ЗАМЕТКИ ============ -->
+    <section class="panel" id="panel-notes" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card">
         <h2>Новая заметка</h2>
@@ -638,6 +843,7 @@
       <div class="notes-list" id="notesList"></div>
     </section>
 
+    <!-- ============ ТАЙМЕРЫ ============ -->
     <section class="panel" id="panel-timer" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card" style="padding: 20px 28px;">
@@ -657,6 +863,7 @@
       <div id="timersList"></div>
     </section>
 
+    <!-- ============ СЕКУНДОМЕР ============ -->
     <section class="panel" id="panel-stopwatch" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card">
@@ -670,6 +877,37 @@
       </div>
     </section>
 
+    <!-- ============ КАЛЬКУЛЯТОР ============ -->
+    <section class="panel" id="panel-calculator" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card calc-card">
+        <h2>Калькулятор</h2>
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-grid">
+          <button class="calc-btn calc-func" data-calc="clear">C</button>
+          <button class="calc-btn calc-func" data-calc="back">⌫</button>
+          <button class="calc-btn calc-func" data-calc="%">%</button>
+          <button class="calc-btn calc-op" data-calc="/">÷</button>
+          <button class="calc-btn" data-calc="7">7</button>
+          <button class="calc-btn" data-calc="8">8</button>
+          <button class="calc-btn" data-calc="9">9</button>
+          <button class="calc-btn calc-op" data-calc="*">×</button>
+          <button class="calc-btn" data-calc="4">4</button>
+          <button class="calc-btn" data-calc="5">5</button>
+          <button class="calc-btn" data-calc="6">6</button>
+          <button class="calc-btn calc-op" data-calc="-">−</button>
+          <button class="calc-btn" data-calc="1">1</button>
+          <button class="calc-btn" data-calc="2">2</button>
+          <button class="calc-btn" data-calc="3">3</button>
+          <button class="calc-btn calc-op" data-calc="+">+</button>
+          <button class="calc-btn calc-zero" data-calc="0">0</button>
+          <button class="calc-btn" data-calc=".">.</button>
+          <button class="calc-btn calc-equals" data-calc="=">=</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ УЧЁТ ============ -->
     <section class="panel" id="panel-money" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card">
@@ -687,11 +925,15 @@
       </div>
     </section>
 
+    <!-- ============ HamzJump ============ -->
     <section class="panel" id="panel-game" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card game-card">
         <div class="game-header">
           <h2 style="margin:0;">HamzJump</h2>
+          <button class="pip-game-btn" id="jumpPipBtn" title="Открыть в отдельном окне">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+          </button>
         </div>
         <div class="game-canvas-wrap">
           <div class="game-hud" id="gameHud" style="display: none;">
@@ -710,7 +952,7 @@
             <button class="btn primary" id="gameStartBtn">Играть</button>
           </div>
         </div>
-        <p class="game-hint">Пробел / клик / тап — прыжок. Пауза — клик по кнопке в углу или Escape.</p>
+        <p class="game-hint">Пробел / клик / тап — прыжок. Пауза — кнопка в углу или Escape.</p>
       </div>
     </section>
 
@@ -720,26 +962,41 @@
       <div class="card game-card" style="padding: 24px;">
         <div class="game-header">
           <h2 style="margin:0;">HamzCook</h2>
-          <div class="game-scores" style="display: flex; gap: 20px; font-size: 14px; color: var(--muted);">
-            <span>Приготовлено: <strong id="cookScoreHUD" style="color: var(--text); font-size: 16px;">0</strong></span>
-            <span>Рекорд: <strong id="cookBestHUD" style="color: var(--text); font-size: 16px;">0</strong></span>
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <button class="pip-game-btn" id="cookPipBtn" title="Открыть в отдельном окне">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+            </button>
+            <button id="cookPauseBtn" class="cook-pause-btn" style="display: none;" title="Пауза">
+              <svg id="cookPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              <svg id="cookPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <div class="cook-scores">
+              <div class="cook-score-box">
+                <div class="cook-score-label">Счёт</div>
+                <div class="cook-score-value" id="cookScoreHUD">0</div>
+              </div>
+              <div class="cook-score-box best">
+                <div class="cook-score-label">Рекорд</div>
+                <div class="cook-score-value" id="cookBestHUD">0</div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="cook-wrap">
-
-          <!-- ЛЕВО: продукты -->
           <div class="cook-ingredients" id="cookIngredients"></div>
 
-          <!-- ЦЕНТР: тарелка -->
           <div class="cook-assembly">
+            <div class="cook-timer-wrap" id="cookTimerWrap">
+              <div class="cook-timer-bar" id="cookTimerBar"></div>
+              <span class="cook-timer-text" id="cookTimerText">30с</span>
+            </div>
             <div class="cook-plate" id="cookPlate">
               <div class="plate-inner" id="assemblyArea"></div>
             </div>
             <div class="assembly-hint" id="assemblyHint">Кликай по продуктам слева — они появятся на тарелке</div>
           </div>
 
-          <!-- ПРАВО: рецепт -->
           <div class="cook-recipe-panel">
             <div class="recipe-title">Заказ</div>
             <div class="recipe-dish" id="recipeDish">🍽️</div>
@@ -747,47 +1004,17 @@
             <div class="recipe-list" id="recipeList"></div>
           </div>
 
-          <div class="cook-msg" id="cookMsg">Отлично! 🎉</div>
-
           <div class="game-overlay show" id="cookOverlay" style="border-radius: 14px;">
             <h3>HamzCook</h3>
-            <p>Кликай по продуктам слева, чтобы собрать блюдо по рецепту</p>
+            <p>Собери блюдо за 30 секунд! Чем быстрее — тем больше очков</p>
             <button class="btn primary" id="cookStartBtn">Начать готовку</button>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="panel" id="panel-chat" draggable="true">
-      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
-      <div class="card chat-card">
-        <div class="chat-header">
-          <h2 style="margin:0;">Чат с ИИ</h2>
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <span class="chat-mode-badge" id="chatModeBadge">Демо-режим</span>
-            <button class="btn" style="padding: 8px 14px; font-size: 13px;" id="chatClearBtn">Очистить</button>
+          <div class="game-overlay" id="cookPauseOverlay" style="border-radius: 14px;">
+            <h3>Пауза</h3>
+            <p>Таймер остановлен. Продолжи, когда будешь готов.</p>
+            <button class="btn primary" id="cookResumeBtn">Продолжить</button>
           </div>
-        </div>
-
-        <div class="chat-api-setup" id="chatApiSetup">
-          <p>Для реальных ответов нужен API-ключ OpenAI. Ключ хранится только в вашем браузере.</p>
-          <div class="api-input-row">
-            <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off">
-            <select id="modelSelect">
-              <option value="gpt-4o-mini">gpt-4o-mini</option>
-              <option value="gpt-4o">gpt-4o</option>
-              <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
-            </select>
-            <button class="btn primary" id="saveApiKey">Сохранить</button>
-          </div>
-        </div>
-
-        <div class="chat-messages" id="chatMessages"></div>
-        <div class="chat-input-row">
-          <textarea id="chatInput" placeholder="Напишите сообщение..." rows="1"></textarea>
-          <button class="chat-send-btn" id="chatSendBtn" title="Отправить">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-          </button>
         </div>
       </div>
     </section>
@@ -804,33 +1031,33 @@
 
     <div class="setting-group">
       <label>Тема оформления</label>
-      <select id="themeSelect">
-        <option value="dark">Тёмная</option>
-        <option value="light">Светлая</option>
-      </select>
+      <div class="theme-toggle">
+        <button class="theme-btn" data-theme="dark">🌙 Тёмная</button>
+        <button class="theme-btn" data-theme="light">☀️ Светлая</button>
+      </div>
     </div>
 
     <div class="setting-group">
       <label>Цвета интерфейса</label>
 
-      <p style="font-size: 12px; color: var(--muted); margin: 0 0 8px;">Тёмная тема</p>
+      <p style="font-size: 12px; color: var(--muted); margin: 0 0 8px; font-weight: 600;">Тёмная тема</p>
       <div class="color-picker-row">
         <span style="font-size: 13px;">Фон</span>
         <input type="color" id="colorBgDark" value="#15171b">
       </div>
       <div class="color-picker-row">
         <span style="font-size: 13px;">Акцент</span>
-        <input type="color" id="colorAccentDark" value="#f78fa7">
+        <input type="color" id="colorAccentDark" value="#ff1744">
       </div>
 
-      <p style="font-size: 12px; color: var(--muted); margin: 12px 0 8px;">Светлая тема</p>
+      <p style="font-size: 12px; color: var(--muted); margin: 12px 0 8px; font-weight: 600;">Светлая тема</p>
       <div class="color-picker-row">
         <span style="font-size: 13px;">Фон</span>
         <input type="color" id="colorBgLight" value="#f4f5f7">
       </div>
       <div class="color-picker-row">
         <span style="font-size: 13px;">Акцент</span>
-        <input type="color" id="colorAccentLight" value="#e06c8a">
+        <input type="color" id="colorAccentLight" value="#d50000">
       </div>
 
       <button class="btn" style="margin-top: 12px; font-size: 13px; padding: 10px;" id="resetColors">Сбросить цвета</button>
@@ -874,8 +1101,21 @@
 <script>
 (function(){
   'use strict';
-  const $ = (s) => document.querySelector(s);
   const clockPipWindows = {};
+  const gamePipWindows = {};
+
+  const $ = (s) => {
+    let el = document.querySelector(s);
+    if (el) return el;
+    for (const key in gamePipWindows) {
+      const win = gamePipWindows[key];
+      if (win && !win.closed) {
+        const found = win.document.querySelector(s);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
 
   /* ========== НАСТРОЙКИ ========== */
   const defaultSettings = {
@@ -883,14 +1123,18 @@
     melody: 'soft',
     volume: 0.5,
     colors: {
-      dark: { bg: '#15171b', accent: '#f78fa7' },
-      light: { bg: '#f4f5f7', accent: '#e06c8a' }
+      dark: { bg: '#15171b', accent: '#ff1744' },
+      light: { bg: '#f4f5f7', accent: '#d50000' }
     }
   };
 
   let settings = JSON.parse(localStorage.getItem('hamzat.settings')) || {};
   settings = { ...defaultSettings, ...settings };
   settings.colors = { ...defaultSettings.colors, ...(settings.colors || {}) };
+
+  // Миграция со старых розовых цветов на неоновый красный
+  if (settings.colors.dark.accent === '#f78fa7') settings.colors.dark.accent = '#ff1744';
+  if (settings.colors.light.accent === '#e06c8a') settings.colors.light.accent = '#d50000';
 
   function saveSettings() {
     localStorage.setItem('hamzat.settings', JSON.stringify(settings));
@@ -958,6 +1202,17 @@
         } catch(e){}
       }
     });
+    Object.values(gamePipWindows).forEach(win => {
+      if (win && !win.closed) {
+        try {
+          win.document.documentElement.setAttribute('data-theme', theme);
+          ['--bg','--card','--card-2','--text','--muted','--dim','--line','--line-strong',
+           '--accent','--accent-hover','--pos','--neg','--danger','--sidebar-bg','--pip-bg'].forEach(v => {
+            win.document.documentElement.style.setProperty(v, root.getPropertyValue(v));
+          });
+        } catch(e){}
+      }
+    });
   }
 
   function applyTheme() {
@@ -967,7 +1222,9 @@
     $('#colorAccentDark').value = settings.colors.dark.accent;
     $('#colorBgLight').value = settings.colors.light.bg;
     $('#colorAccentLight').value = settings.colors.light.accent;
-    $('#themeSelect').value = settings.theme;
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.theme === settings.theme);
+    });
   }
 
   applyTheme();
@@ -977,9 +1234,15 @@
   $('#colorBgLight').addEventListener('input', (e) => { settings.colors.light.bg = e.target.value; if (settings.theme === 'light') applyColors(); saveSettings(); });
   $('#colorAccentLight').addEventListener('input', (e) => { settings.colors.light.accent = e.target.value; if (settings.theme === 'light') applyColors(); saveSettings(); });
   $('#resetColors').addEventListener('click', () => { settings.colors = JSON.parse(JSON.stringify(defaultSettings.colors)); applyTheme(); saveSettings(); });
-  $('#themeSelect').addEventListener('change', (e) => { settings.theme = e.target.value; applyTheme(); saveSettings(); });
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      settings.theme = btn.dataset.theme;
+      applyTheme();
+      saveSettings();
+    });
+  });
 
-  /* ========== ЗВУК ========== */
+  /* ========== ЗВУК (только для заметок и таймеров) ========== */
   let audioCtx = null;
   function ensureCtx() {
     if (!audioCtx) {
@@ -1065,27 +1328,33 @@
   const mobileMenuBtn = $('#mobileMenuBtn');
 
   const tabNames = {
-    notes: 'Заметки', timer: 'Таймеры', stopwatch: 'Секундомер', money: 'Учёт',
-    game: 'HamzJump', cook: 'HamzCook', chat: 'Чат с ИИ'
+    home: 'Главная', notes: 'Заметки', timer: 'Таймеры', stopwatch: 'Секундомер',
+    calculator: 'Калькулятор', money: 'Учёт', game: 'HamzJump', cook: 'HamzCook'
   };
 
   let gameState = 'idle';
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const target = tab.dataset.tab;
-      topTitle.textContent = tabNames[target];
-      panels.forEach(p => {
-        p.classList.remove('active');
-        if (p.id === 'panel-' + target) p.classList.add('active');
-      });
-      if (window.innerWidth <= 900) sidebar.classList.remove('open');
-
-      if (target !== 'game' && gameState === 'running') pauseGame();
+  function activateTab(target) {
+    tabs.forEach(t => t.classList.remove('active'));
+    const tab = document.querySelector(`.nav-item[data-tab="${target}"]`);
+    if (tab) tab.classList.add('active');
+    topTitle.textContent = tabNames[target] || '';
+    panels.forEach(p => {
+      p.classList.remove('active');
+      if (p.id === 'panel-' + target) p.classList.add('active');
     });
+    if (window.innerWidth <= 900) sidebar.classList.remove('open');
+
+    if (target !== 'game' && gameState === 'running') pauseGame();
+    if (target !== 'cook' && typeof cookActive !== 'undefined' && cookActive && !cookPaused && !gamePipWindows['cook']) pauseCook();
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => activateTab(tab.dataset.tab));
   });
+
+  // Клик по названию сервиса — на главную
+  $('#brandHome').addEventListener('click', () => activateTab('home'));
 
   mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
 
@@ -1219,9 +1488,9 @@
       const root = getComputedStyle(document.documentElement);
       const style = win.document.createElement('style');
       style.textContent = `
-        body { margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:${root.getPropertyValue('--pip-bg').trim()}; color:${root.getPropertyValue('--text').trim()}; }
+        body { margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; font-family:'Manrope',sans-serif; background:${root.getPropertyValue('--pip-bg').trim()}; color:${root.getPropertyValue('--text').trim()}; }
         .flag { font-size:38px; margin-bottom:6px; line-height:1; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
-        .city { font-size:13px; color:${root.getPropertyValue('--muted').trim()}; margin-bottom:8px; }
+        .city { font-size:13px; color:${root.getPropertyValue('--muted').trim()}; margin-bottom:8px; font-weight:600; }
         .time { font-size:32px; font-weight:300; font-variant-numeric:tabular-nums; letter-spacing:1px; }
       `;
       win.document.head.append(style);
@@ -1381,17 +1650,17 @@
       const root = getComputedStyle(document.documentElement);
       const style = win.document.createElement('style');
       style.textContent = `
-        body { background:${root.getPropertyValue('--pip-bg').trim()}; color:${root.getPropertyValue('--text').trim()}; font-family:sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; margin:0; overflow:hidden; position:relative; }
+        body { background:${root.getPropertyValue('--pip-bg').trim()}; color:${root.getPropertyValue('--text').trim()}; font-family:'Manrope',sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; margin:0; overflow:hidden; position:relative; }
         .ring-wrap { position:relative; width:160px; height:160px; }
         .ring { width:100%; height:100%; transform:rotate(-90deg); }
         .ring-bg { fill:none; stroke:rgba(128,128,128,0.2); stroke-width:6; }
         .ring-fg { fill:none; stroke:${root.getPropertyValue('--accent').trim()}; stroke-width:6; stroke-linecap:round; }
         .ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 10px; }
-        .pip-name { font-size:12px; font-weight:600; color:${root.getPropertyValue('--muted').trim()}; margin-bottom:4px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; }
+        .pip-name { font-size:12px; font-weight:700; color:${root.getPropertyValue('--muted').trim()}; margin-bottom:4px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; }
         .big-time { font-size:28px; font-weight:300; font-variant-numeric:tabular-nums; }
         .label { font-size:10px; color:${root.getPropertyValue('--muted').trim()}; margin-top:2px; }
         .controls { margin-top:14px; display:flex; gap:8px; }
-        .pip-btn { background:${root.getPropertyValue('--card-2').trim()}; color:${root.getPropertyValue('--text').trim()}; border:1px solid ${root.getPropertyValue('--line-strong').trim()}; padding:6px 12px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:12px; }
+        .pip-btn { background:${root.getPropertyValue('--card-2').trim()}; color:${root.getPropertyValue('--text').trim()}; border:1px solid ${root.getPropertyValue('--line-strong').trim()}; padding:6px 12px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:12px; font-weight:600; }
       `;
       win.document.head.append(style);
       win.document.body.innerHTML = `
@@ -1441,6 +1710,79 @@
   });
   $('#swReset').addEventListener('click', () => { sw.running = false; cancelAnimationFrame(sw.raf); sw.elapsed = 0; swDisplay.textContent = '00:00.00'; $('#swStart').textContent = 'Старт'; $('#laps').innerHTML = ''; });
 
+  /* ========== КАЛЬКУЛЯТОР ========== */
+  let calcExpr = '';
+  let calcJustEvaluated = false;
+
+  function calcUpdateDisplay() {
+    const el = $('#calcDisplay');
+    if (el) el.textContent = calcExpr || '0';
+  }
+
+  function calcInput(val) {
+    if (calcExpr === 'Ошибка') calcExpr = '';
+    if (calcJustEvaluated) {
+      if (/[0-9.]/.test(val)) calcExpr = '';
+      calcJustEvaluated = false;
+    }
+    calcExpr += val;
+    calcUpdateDisplay();
+  }
+
+  function calcClear() {
+    calcExpr = '';
+    calcJustEvaluated = false;
+    calcUpdateDisplay();
+  }
+
+  function calcBackspace() {
+    if (calcJustEvaluated) { calcJustEvaluated = false; }
+    calcExpr = calcExpr.slice(0, -1);
+    calcUpdateDisplay();
+  }
+
+  function calcEquals() {
+    if (!calcExpr) return;
+    try {
+      let expr = calcExpr;
+      // Проценты: 50% -> (50/100)
+      expr = expr.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+      if (!/^[0-9+\-*/(). ]+$/.test(expr)) throw new Error('bad');
+      const result = Function('"use strict";return (' + expr + ')')();
+      if (!isFinite(result)) throw new Error('inf');
+      // Округление, чтобы убрать плавающие артефакты (0.1+0.2 = 0.30000000000000004)
+      calcExpr = String(Math.round(result * 1e10) / 1e10);
+      calcJustEvaluated = true;
+      calcUpdateDisplay();
+    } catch (e) {
+      calcExpr = 'Ошибка';
+      calcJustEvaluated = true;
+      calcUpdateDisplay();
+    }
+  }
+
+  function handleCalcAction(action) {
+    if (action === 'clear') return calcClear();
+    if (action === 'back') return calcBackspace();
+    if (action === '=') return calcEquals();
+    calcInput(action);
+  }
+
+  document.querySelectorAll('[data-calc]').forEach(btn => {
+    btn.addEventListener('click', () => handleCalcAction(btn.dataset.calc));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!document.querySelector('.nav-item.active[data-tab="calculator"]')) return;
+    const k = e.key;
+    if (/^[0-9.]$/.test(k)) { e.preventDefault(); calcInput(k); }
+    else if (k === '+' || k === '-' || k === '*' || k === '/') { e.preventDefault(); calcInput(k); }
+    else if (k === '%') { e.preventDefault(); calcInput('%'); }
+    else if (k === 'Enter' || k === '=') { e.preventDefault(); calcEquals(); }
+    else if (k === 'Backspace') { e.preventDefault(); calcBackspace(); }
+    else if (k === 'Escape' || k === 'c' || k === 'C') { e.preventDefault(); calcClear(); }
+  });
+
   /* ========== УЧЁТ ========== */
   let money = JSON.parse(localStorage.getItem('hamzat.money')) || [];
   const moneyList = $('#moneyList');
@@ -1475,7 +1817,7 @@
 
   /* ========== ИГРА HamzJump ========== */
   const canvas = $('#gameCanvas');
-  const ctx = canvas.getContext('2d');
+  let ctx = canvas.getContext('2d');
   const W = canvas.width;
   const H = canvas.height;
   gameState = 'idle';
@@ -1491,6 +1833,15 @@
   let spawnTimer = 0;
   let animFrame = null;
   let lastTime = 0;
+
+  function rafWin() { return canvas.ownerDocument.defaultView || window; }
+  function scheduleLoop() { animFrame = rafWin().requestAnimationFrame(gameLoop); }
+  function cancelLoop() {
+    if (animFrame) {
+      try { rafWin().cancelAnimationFrame(animFrame); } catch(e) {}
+      animFrame = null;
+    }
+  }
 
   for (let i = 0; i < 4; i++) clouds.push({ x: Math.random() * W, y: 30 + Math.random() * 60, s: 0.5 + Math.random() * 0.7 });
 
@@ -1532,7 +1883,9 @@
     }
 
     gameScore += dt * 0.15;
-    if (Math.floor(gameScore) > Math.floor(gameScore - 0.15)) $('#gameScoreHUD').textContent = Math.floor(gameScore);
+    if (Math.floor(gameScore) > Math.floor(gameScore - 0.15)) {
+      const el = $('#gameScoreHUD'); if (el) el.textContent = Math.floor(gameScore);
+    }
     speed = 5 + Math.min(gameScore * 0.03, 8);
 
     spawnTimer -= dt;
@@ -1541,7 +1894,7 @@
     clouds.forEach(c => { c.x -= c.s * dt * 0.5; if (c.x < -100) { c.x = W + 50; c.y = 30 + Math.random() * 60; c.s = 0.5 + Math.random() * 0.7; } });
 
     drawJump();
-    animFrame = requestAnimationFrame(gameLoop);
+    scheduleLoop();
   }
 
   function drawJump() {
@@ -1601,12 +1954,14 @@
     resetGame(); gameState = 'running';
     $('#gameOverlay').classList.remove('show'); $('#gameHud').style.display = 'flex';
     $('#pauseIcon').style.display = 'block'; $('#playIcon').style.display = 'none';
-    lastTime = 0; if (animFrame) cancelAnimationFrame(animFrame);
-    animFrame = requestAnimationFrame(gameLoop);
+    cancelLoop();
+    lastTime = 0;
+    scheduleLoop();
   }
   function pauseGame() {
     if (gameState !== 'running') return;
-    gameState = 'paused'; if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+    gameState = 'paused';
+    cancelLoop();
     $('#gameOverlayTitle').textContent = 'Пауза';
     $('#gameOverlayText').textContent = 'Игра приостановлена';
     $('#gameStartBtn').textContent = 'Продолжить';
@@ -1618,13 +1973,13 @@
     gameState = 'running';
     $('#gameOverlay').classList.remove('show');
     $('#pauseIcon').style.display = 'block'; $('#playIcon').style.display = 'none';
-    lastTime = performance.now();
-    if (animFrame) cancelAnimationFrame(animFrame);
-    animFrame = requestAnimationFrame(gameLoop);
+    cancelLoop();
+    lastTime = 0;
+    scheduleLoop();
   }
   function gameOver() {
     gameState = 'over';
-    if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+    cancelLoop();
     $('#gameHud').style.display = 'none';
     const finalScore = Math.floor(gameScore);
     if (finalScore > gameBest) { gameBest = finalScore; localStorage.setItem('hamzat.gameBest', gameBest); $('#gameBestHUD').textContent = gameBest; }
@@ -1643,10 +1998,13 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Space' || e.code === 'ArrowUp') {
-      if (document.querySelector('.nav-item.active[data-tab="game"]')) { e.preventDefault(); if (gameState === 'running') jump(); }
+      if (document.querySelector('.nav-item.active[data-tab="game"]') && !gamePipWindows['jump']) {
+        e.preventDefault();
+        if (gameState === 'running') jump();
+      }
     }
     if (e.code === 'Escape') {
-      if (document.querySelector('.nav-item.active[data-tab="game"]') && (gameState === 'running' || gameState === 'paused')) togglePause();
+      if (document.querySelector('.nav-item.active[data-tab="game"]') && !gamePipWindows['jump'] && (gameState === 'running' || gameState === 'paused')) togglePause();
     }
   });
 
@@ -1686,6 +2044,12 @@
   let currentRecipe = null;
   let collectedIngredients = [];
   let cookActive = false;
+  let cookPaused = false;
+  let cookPausedRemaining = 0;
+
+  const COOK_TIME_MS = 30000;
+  let cookTimerEnd = 0;
+  let cookTimerInterval = null;
 
   $('#cookBestHUD').textContent = cookBest;
 
@@ -1694,7 +2058,6 @@
   const cookPlate = $('#cookPlate');
   const assemblyHint = $('#assemblyHint');
 
-  // Рендер сетки ингредиентов
   ingGrid.innerHTML = INGREDIENTS.map(ing => `
     <div class="ing-btn" data-emoji="${ing.emoji}">
       <div class="ing-emoji">${ing.emoji}</div>
@@ -1702,22 +2065,93 @@
     </div>
   `).join('');
 
+  function stopCookTimer() {
+    if (cookTimerInterval) { clearInterval(cookTimerInterval); cookTimerInterval = null; }
+  }
+
+  function startCookTimer() {
+    stopCookTimer();
+    cookTimerEnd = Date.now() + COOK_TIME_MS;
+    updateCookTimerUI();
+    cookTimerInterval = setInterval(updateCookTimerUI, 100);
+  }
+
+  function updateCookTimerUI() {
+    if (cookPaused) return;
+    const left = Math.max(0, cookTimerEnd - Date.now());
+    const seconds = Math.ceil(left / 1000);
+    const textEl = $('#cookTimerText');
+    const barEl = $('#cookTimerBar');
+    const wrapEl = $('#cookTimerWrap');
+
+    if (textEl) textEl.textContent = seconds + 'с';
+    if (barEl) {
+      const pct = (left / COOK_TIME_MS) * 100;
+      barEl.style.width = pct + '%';
+      if (seconds <= 5) barEl.style.background = 'linear-gradient(90deg, #c89b9b, #e06c8a)';
+      else if (seconds <= 10) barEl.style.background = 'linear-gradient(90deg, #ff1744, #ff4567)';
+      else barEl.style.background = 'linear-gradient(90deg, #7ec97e, #a9c2a9)';
+    }
+    if (wrapEl) wrapEl.classList.toggle('urgent', seconds <= 5 && seconds > 0);
+
+    if (left <= 0) { stopCookTimer(); onCookTimeOut(); }
+  }
+
+  function onCookTimeOut() {
+    if (!cookActive) return;
+    cookActive = false;
+    assemblyHint.textContent = 'Время вышло! ⏰';
+    setTimeout(() => {
+      cookActive = true;
+      loadNextRecipe();
+    }, 1500);
+  }
+
+  function pauseCook() {
+    if (!cookActive || cookPaused) return;
+    cookPaused = true;
+    cookPausedRemaining = Math.max(0, cookTimerEnd - Date.now());
+    stopCookTimer();
+    $('#cookPauseOverlay').classList.add('show');
+    $('#cookPauseIcon').style.display = 'none';
+    $('#cookPlayIcon').style.display = 'block';
+  }
+
+  function resumeCook() {
+    if (!cookPaused) return;
+    cookPaused = false;
+    cookTimerEnd = Date.now() + cookPausedRemaining;
+    $('#cookPauseOverlay').classList.remove('show');
+    $('#cookPauseIcon').style.display = 'block';
+    $('#cookPlayIcon').style.display = 'none';
+    updateCookTimerUI();
+    cookTimerInterval = setInterval(updateCookTimerUI, 100);
+  }
+
+  function toggleCookPause() { cookPaused ? resumeCook() : pauseCook(); }
+
   function startCook() {
     cookScore = 0;
     $('#cookScoreHUD').textContent = '0';
     cookActive = true;
+    cookPaused = false;
     $('#cookOverlay').classList.remove('show');
+    $('#cookPauseOverlay').classList.remove('show');
+    $('#cookPauseBtn').style.display = 'grid';
+    $('#cookPauseIcon').style.display = 'block';
+    $('#cookPlayIcon').style.display = 'none';
     loadNextRecipe();
   }
 
   function loadNextRecipe() {
     collectedIngredients = [];
-    // сброс визуала тарелки
+    cookPaused = false;
+    $('#cookPauseOverlay').classList.remove('show');
+    $('#cookPauseIcon').style.display = 'block';
+    $('#cookPlayIcon').style.display = 'none';
     assemblyArea.innerHTML = '';
     cookPlate.classList.remove('done');
     assemblyHint.textContent = 'Кликай по продуктам слева — они появятся на тарелке';
-
-    // сброс затемнения использованных ингредиентов
     ingGrid.querySelectorAll('.ing-btn').forEach(b => b.classList.remove('used'));
 
     const randomIndex = Math.floor(Math.random() * RECIPES.length);
@@ -1727,29 +2161,24 @@
     $('#recipeName').textContent = currentRecipe.name;
 
     renderRecipeList();
+    startCookTimer();
   }
 
   function renderRecipeList() {
     const list = $('#recipeList');
+    if (!list) return;
     list.innerHTML = currentRecipe.ingredients.map((ing) => {
       const isDone = collectedIngredients.includes(ing);
       const ingData = INGREDIENTS.find(i => i.emoji === ing);
       return `<div class="recipe-item ${isDone ? 'done' : ''}">
         <span class="check">${isDone ? '✓' : '○'}</span>
-        <span>${ingData ? ingData.name : ing} ${ing}</span>
+        <span class="ing-label">${ing}</span>
+        <span>${ingData ? ingData.name : ''}</span>
       </div>`;
     }).join('');
   }
 
   function addIngredientToPlate(emoji) {
-    // Не даём дублировать уже положенный ингредиент на тарелку
-    const existing = assemblyArea.querySelectorAll('.assembly-item');
-    // Находим, что уже было добавлено
-    if (collectedIngredients.includes(emoji)) return;
-    // Проверяем, не в списке ли — для страховки
-    const count = collectedIngredients.filter(x => x === emoji).length;
-    if (count > 0) return;
-
     const span = document.createElement('span');
     span.className = 'assembly-item';
     span.textContent = emoji;
@@ -1757,21 +2186,38 @@
   }
 
   function showDishDone() {
-    // Очищаем тарелку и показываем готовое блюдо
-    assemblyArea.innerHTML = '';
-    const done = document.createElement('div');
-    done.className = 'assembly-done';
-    done.innerHTML = `
-      <div class="big-dish">${currentRecipe.emoji}</div>
-      <div class="dish-name">${currentRecipe.name}</div>
-    `;
-    assemblyArea.appendChild(done);
-    cookPlate.classList.add('done');
-    assemblyHint.textContent = 'Блюдо готово! 🎉';
+    const items = Array.from(assemblyArea.querySelectorAll('.assembly-item'));
+    items.forEach((item, i) => {
+      setTimeout(() => {
+        item.style.transform = 'scale(0) translateY(-30px) rotate(15deg)';
+        item.style.opacity = '0';
+      }, i * 60);
+    });
+
+    setTimeout(() => {
+      assemblyArea.innerHTML = '';
+      const done = document.createElement('div');
+      done.className = 'assembly-done';
+      done.innerHTML = `
+        <div class="big-dish">${currentRecipe.emoji}</div>
+        <div class="dish-name">${currentRecipe.name}</div>
+      `;
+      assemblyArea.appendChild(done);
+      cookPlate.classList.add('done');
+      assemblyHint.textContent = 'Блюдо готово! 🎉';
+    }, items.length * 60 + 350);
+  }
+
+  function pulseScore() {
+    const el = $('#cookScoreHUD');
+    if (!el) return;
+    el.classList.remove('pulse');
+    void el.offsetWidth;
+    el.classList.add('pulse');
   }
 
   function handleIngredientClick(emoji) {
-    if (!cookActive || !currentRecipe) return;
+    if (!cookActive || !currentRecipe || cookPaused) return;
 
     const isRequired = currentRecipe.ingredients.includes(emoji);
     const alreadyCollected = collectedIngredients.includes(emoji);
@@ -1781,54 +2227,34 @@
       addIngredientToPlate(emoji);
       renderRecipeList();
 
-      // помечаем нажатую кнопку как использованную (затемняем)
       const usedBtn = ingGrid.querySelector(`[data-emoji="${emoji}"]`);
       if (usedBtn) usedBtn.classList.add('used');
 
-      // звук добавления — короткий приятный "блип"
-      ensureCtx();
-      playNote(880, audioCtx ? audioCtx.currentTime : 0, 0.08, 0.25);
-
-      // проверка завершения
       if (collectedIngredients.length === currentRecipe.ingredients.length) {
         cookActive = false;
+        stopCookTimer();
 
-        // Звук успеха
-        const t = audioCtx ? audioCtx.currentTime : 0;
-        playNote(880, t, 0.15, 0.35);
-        playNote(1108.73, t + 0.15, 0.15, 0.35);
-        playNote(1318.51, t + 0.3, 0.35, 0.35);
+        const secondsLeft = Math.max(0, Math.ceil((cookTimerEnd - Date.now()) / 1000));
+        const points = 10 + secondsLeft;
+        cookScore += points;
+        $('#cookScoreHUD').textContent = cookScore;
+        pulseScore();
 
-        setTimeout(() => {
-          showDishDone();
-          cookScore++;
-          $('#cookScoreHUD').textContent = cookScore;
-          if (cookScore > cookBest) {
-            cookBest = cookScore;
-            localStorage.setItem('hamzat.cookBest', cookBest);
-            $('#cookBestHUD').textContent = cookBest;
-          }
-          // Показываем плашку "Отлично!"
-          const msg = $('#cookMsg');
-          msg.classList.add('show');
-        }, 250);
+        if (cookScore > cookBest) {
+          cookBest = cookScore;
+          localStorage.setItem('hamzat.cookBest', cookBest);
+          $('#cookBestHUD').textContent = cookBest;
+        }
 
-        setTimeout(() => {
-          const msg = $('#cookMsg');
-          msg.classList.remove('show');
-          cookActive = true;
-          loadNextRecipe();
-        }, 1900);
+        setTimeout(() => { showDishDone(); }, 250);
+        setTimeout(() => { cookActive = true; loadNextRecipe(); }, 2000);
       }
     } else {
-      // Ошибка — не тот продукт или уже собран
       const btn = ingGrid.querySelector(`[data-emoji="${emoji}"]`);
       if (btn) {
         btn.classList.add('shake');
         setTimeout(() => btn.classList.remove('shake'), 400);
       }
-      ensureCtx();
-      playNote(220, audioCtx ? audioCtx.currentTime : 0, 0.2, 0.25);
     }
   }
 
@@ -1838,112 +2264,143 @@
   });
 
   $('#cookStartBtn').addEventListener('click', startCook);
+  $('#cookPauseBtn').addEventListener('click', toggleCookPause);
+  $('#cookResumeBtn').addEventListener('click', resumeCook);
 
-  /* ========== ЧАТ С ИИ ========== */
-  const chatMessages = $('#chatMessages');
-  const chatInput = $('#chatInput');
-  const chatSendBtn = $('#chatSendBtn');
-  const chatModeBadge = $('#chatModeBadge');
-  const apiKeyInput = $('#apiKeyInput');
-  const modelSelect = $('#modelSelect');
-
-  let chatHistory = JSON.parse(localStorage.getItem('hamzat.chat')) || [];
-  let chatWaiting = false;
-
-  apiKeyInput.value = localStorage.getItem('hamzat.apiKey') || '';
-  modelSelect.value = localStorage.getItem('hamzat.model') || 'gpt-4o-mini';
-
-  function updateChatModeBadge() {
-    const key = localStorage.getItem('hamzat.apiKey');
-    if (key && key.startsWith('sk-')) { chatModeBadge.textContent = 'API подключен'; chatModeBadge.classList.add('live'); }
-    else { chatModeBadge.textContent = 'Демо-режим'; chatModeBadge.classList.remove('live'); }
-  }
-  updateChatModeBadge();
-
-  $('#saveApiKey').addEventListener('click', () => {
-    const key = apiKeyInput.value.trim();
-    if (key && !key.startsWith('sk-')) { showToast('Ошибка', 'Ключ обычно начинается с "sk-"'); return; }
-    localStorage.setItem('hamzat.apiKey', key);
-    localStorage.setItem('hamzat.model', modelSelect.value);
-    updateChatModeBadge();
-    showToast('Настройки сохранены', key ? 'Теперь чат работает через OpenAI' : 'Ключ удалён, включён демо-режим');
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.querySelector('.nav-item.active[data-tab="cook"]') && !gamePipWindows['cook']) {
+      const active = document.activeElement;
+      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+      e.preventDefault();
+      if (cookActive) toggleCookPause();
+    }
+    if (e.code === 'Escape') {
+      if (document.querySelector('.nav-item.active[data-tab="cook"]') && !gamePipWindows['cook'] && cookActive && !cookPaused) pauseCook();
+    }
   });
 
-  function saveChat() { localStorage.setItem('hamzat.chat', JSON.stringify(chatHistory)); }
-
-  function renderChat() {
-    if (!chatHistory.length) {
-      chatMessages.innerHTML = `<div class="chat-empty"><div class="big-icon">💬</div><p>Привет! Я твой ИИ-помощник. Задай любой вопрос.</p><p style="font-size:12px; color:var(--dim);">Для реальных ответов укажи ключ OpenAI выше.</p></div>`;
+  /* ========== PiP ДЛЯ ИГР ========== */
+  async function openGamePiP(gameType) {
+    if (!('documentPictureInPicture' in window)) {
+      alert('Ваш браузер не поддерживает Picture-in-Picture.');
       return;
     }
-    chatMessages.innerHTML = chatHistory.map(msg => `
-      <div class="chat-msg ${msg.role}">
-        <div class="avatar">${msg.role === 'user' ? 'Я' : 'И'}</div>
-        <div class="chat-bubble">${msg.content}</div>
-      </div>
-    `).join('');
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-  renderChat();
+    const existing = gamePipWindows[gameType];
+    if (existing && !existing.closed) { existing.close(); return; }
 
-  async function sendChatMessage() {
-    const text = chatInput.value.trim();
-    if (!text || chatWaiting) return;
-    chatInput.value = ''; chatInput.style.height = '48px';
-    chatWaiting = true; chatSendBtn.disabled = true;
+    try {
+      const isJump = gameType === 'jump';
+      const win = await documentPictureInPicture.requestWindow({
+        width: isJump ? 720 : 780,
+        height: isJump ? 340 : 640
+      });
+      gamePipWindows[gameType] = win;
 
-    chatHistory.push({ role: 'user', content: text });
-    saveChat(); renderChat();
+      document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+        const newLink = win.document.createElement('link');
+        newLink.rel = 'stylesheet';
+        newLink.href = link.href;
+        win.document.head.appendChild(newLink);
+      });
+      document.querySelectorAll('style').forEach(s => {
+        const newStyle = win.document.createElement('style');
+        newStyle.textContent = s.textContent;
+        win.document.head.appendChild(newStyle);
+      });
 
-    const typingEl = document.createElement('div');
-    typingEl.className = 'chat-typing'; typingEl.id = 'chatTypingIndicator';
-    typingEl.innerHTML = '<span></span><span></span><span></span>';
-    chatMessages.appendChild(typingEl);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+      win.document.documentElement.setAttribute('data-theme', settings.theme);
+      const computed = getComputedStyle(document.documentElement);
+      ['--bg','--card','--card-2','--text','--muted','--dim','--line','--line-strong',
+       '--accent','--accent-hover','--pos','--neg','--danger','--sidebar-bg','--pip-bg'].forEach(v => {
+        win.document.documentElement.style.setProperty(v, computed.getPropertyValue(v).trim());
+      });
 
-    const key = localStorage.getItem('hamzat.apiKey');
-    let reply = '';
+      const pipStyle = win.document.createElement('style');
+      pipStyle.textContent = isJump ? `
+        body { margin: 0; padding: 0; overflow: hidden; background: var(--bg); font-family: 'Manrope', sans-serif; }
+        .game-canvas-wrap { border-radius: 0; border: none; max-width: 100%; width: 100vw; height: 100vh; margin: 0; display: flex; align-items: center; background: var(--bg); }
+        .game-canvas-wrap canvas { width: 100%; height: auto; max-height: 100vh; object-fit: contain; }
+        .game-hud { top: 10px; right: 10px; }
+      ` : `
+        body { margin: 0; padding: 0; overflow: hidden; background: var(--bg); font-family: 'Manrope', sans-serif; }
+        .cook-wrap {
+          min-height: 100vh;
+          height: 100vh;
+          border-radius: 0;
+          border: none;
+          padding: 12px;
+          gap: 10px;
+          grid-template-columns: 200px 1fr 200px;
+          background: var(--bg);
+        }
+        .cook-ingredients { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .ing-btn { padding: 10px 4px; gap: 3px; }
+        .ing-emoji { font-size: 26px; }
+        .ing-name { font-size: 9.5px; }
+        .cook-assembly { min-height: unset; }
+        .cook-plate { max-width: 260px; }
+        .cook-timer-wrap { max-width: 260px; height: 32px; }
+        .cook-timer-text { font-size: 14px; }
+        .assembly-item { font-size: 38px; margin-top: -8px; }
+        .assembly-done .big-dish { font-size: 86px; }
+        .cook-recipe-panel { padding: 12px; }
+        .recipe-dish { font-size: 44px; }
+        .recipe-dish-name { font-size: 15px; margin-bottom: 10px; }
+        .recipe-item { font-size: 13px; padding: 7px 10px; }
+      `;
+      win.document.head.appendChild(pipStyle);
 
-    if (key && key.startsWith('sk-')) {
-      try {
-        const model = localStorage.getItem('hamzat.model') || 'gpt-4o-mini';
-        const messagesForApi = [
-          { role: 'system', content: 'Ты полезный ассистент. Отвечай кратко и по делу.' },
-          ...chatHistory.map(m => ({ role: m.role === 'ai' ? 'assistant' : m.role, content: m.content }))
-        ];
-        const res = await fetch('https://api.openai.com/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-          body: JSON.stringify({ model, messages: messagesForApi })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error.message || 'Ошибка API');
-        reply = data.choices[0].message.content;
-      } catch (err) {
-        reply = 'Ошибка запроса к OpenAI: ' + err.message + '\n\nЕсли ошибка соединения — браузер блокирует прямой запрос из-за CORS. Нужен прокси-сервер.';
+      const wrapperSelector = isJump ? '.game-canvas-wrap' : '.cook-wrap';
+      const el = document.querySelector(wrapperSelector);
+      if (!el) return;
+      const returnParent = el.parentNode;
+      const nextSibling = el.nextSibling;
+      win.document.body.appendChild(el);
+
+      if (isJump) {
+        ctx = canvas.getContext('2d');
+        if (gameState === 'running') {
+          cancelLoop();
+          lastTime = 0;
+          scheduleLoop();
+        } else {
+          drawJump();
+        }
       }
-    } else {
-      await new Promise(r => setTimeout(r, 900));
-      const lower = text.toLowerCase();
-      if (lower.includes('привет') || lower.includes('здравствуй')) reply = 'Привет! Я демо-ИИ. Чтобы я отвечал по-настоящему, вставь API-ключ OpenAI в поле выше.';
-      else if (lower.includes('игра') || lower.includes('hamz')) reply = 'У нас две игры: HamzJump (прыжки) и HamzCook (готовка блюд). Попробуй обе!';
-      else reply = 'Это демо-ответ. Подключи API-ключ OpenAI, чтобы получать реальные ответы.\n\nТвой запрос: «' + text + '»';
+
+      const pipBtn = isJump ? document.getElementById('jumpPipBtn') : document.getElementById('cookPipBtn');
+      if (pipBtn) pipBtn.classList.add('active');
+
+      win.addEventListener('pagehide', () => {
+        const backEl = win.document.querySelector(wrapperSelector);
+        if (backEl && returnParent) {
+          if (nextSibling && nextSibling.parentNode === returnParent) {
+            returnParent.insertBefore(backEl, nextSibling);
+          } else {
+            returnParent.appendChild(backEl);
+          }
+        }
+        if (isJump) {
+          ctx = canvas.getContext('2d');
+          if (gameState === 'running') {
+            animFrame = null;
+            lastTime = 0;
+            scheduleLoop();
+          } else {
+            drawJump();
+          }
+        }
+        if (pipBtn) pipBtn.classList.remove('active');
+        gamePipWindows[gameType] = null;
+      });
+    } catch (err) {
+      console.error('PiP error:', err);
+      gamePipWindows[gameType] = null;
     }
-
-    const typing = $('#chatTypingIndicator');
-    if (typing) typing.remove();
-
-    chatHistory.push({ role: 'ai', content: reply });
-    saveChat(); renderChat();
-    chatWaiting = false; chatSendBtn.disabled = false; chatInput.focus();
   }
 
-  chatSendBtn.addEventListener('click', sendChatMessage);
-  chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } });
-  chatInput.addEventListener('input', () => { chatInput.style.height = '48px'; chatInput.style.height = Math.min(140, chatInput.scrollHeight) + 'px'; });
-  $('#chatClearBtn').addEventListener('click', () => {
-    if (confirm('Очистить историю чата?')) { chatHistory = []; saveChat(); renderChat(); }
-  });
+  document.getElementById('jumpPipBtn').addEventListener('click', () => openGamePiP('jump'));
+  document.getElementById('cookPipBtn').addEventListener('click', () => openGamePiP('cook'));
 
   /* ========== ТОСТЫ ========== */
   function showToast(title, sub) {
@@ -1956,11 +2413,6 @@
   }
 
   setInterval(() => { checkNotes(); updateClocks(); }, 1000);
-
-  const now = new Date();
-  now.setMinutes(now.getMinutes() + 5);
-  $('#noteWhen').value = now.toISOString().slice(0, 16);
-
 })();
 </script>
 </body>
