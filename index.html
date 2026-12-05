@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HamzatHELPER — заметки, таймер, учёт</title>
+<title>HamzatHELPER — личный помощник</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e74c3c'/%3E%3Cpath d='M30 25 V75 M70 25 V75 M30 50 H70' stroke='white' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +18,8 @@
     --text: #dde1e6;
     --muted: #8a929e;
     --dim: #666e7b;
-    --accent: #ff1744;
-    --accent-hover: #ff4567;
+    --accent: #ff2d55;
+    --accent-hover: #ff5c7a;
     --pos: #a9c2a9;
     --neg: #c89b9b;
     --danger: #c89b9b;
@@ -86,11 +86,18 @@
     gap: 12px; width: 100%; padding: 14px 18px; border-radius: 10px;
     border: none; background: transparent; color: var(--muted);
     font-size: 15px; font-family: inherit; font-weight: 500; cursor: pointer;
-    text-align: left; transition: background 0.15s, color 0.15s;
+    text-align: left; transition: background 0.15s, color 0.15s, transform 0.2s ease, box-shadow 0.2s ease;
     box-sizing: border-box; white-space: nowrap;
+    transform-origin: center left;
+    position: relative;
   }
   .nav-item:hover { background: var(--card-2); color: var(--text); }
-  .nav-item.active { background: var(--card-2); color: var(--accent); font-weight: 700; }
+  .nav-item.active {
+    background: var(--card-2); color: var(--accent); font-weight: 700;
+    transform: scale(1.06);
+    z-index: 1;
+    box-shadow: 0 4px 18px rgba(255, 45, 85, 0.18);
+  }
   .nav-item .icon {
     font-size: 18px; width: 24px; min-width: 24px; height: 24px;
     display: inline-flex; align-items: center; justify-content: center;
@@ -210,7 +217,7 @@
     background: var(--card-2); color: var(--text); cursor: pointer;
     font-size: 13px; font-family: inherit; font-weight: 600; transition: all 0.2s ease;
   }
-  .chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(255, 23, 68, 0.05); transform: translateY(-1px); }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(255, 45, 85, 0.05); transform: translateY(-1px); }
   .chip:active { transform: translateY(0); }
 
   .sw-time { font-size: 56px; font-weight: 300; font-variant-numeric: tabular-nums; text-align: center; margin: 20px 0; }
@@ -230,35 +237,68 @@
   .money-total-value { font-weight: 800; font-size: 24px; }
 
   /* ================= ГЛАВНАЯ ================= */
-  .home-hero { text-align: center; padding: 30px 20px 10px; }
+  .home-hero { text-align: center; padding: 40px 20px 20px; }
   .home-logo {
-    width: 100px; height: 100px; border-radius: 24px;
-    background: #e74c3c;
+    width: 120px; height: 120px; border-radius: 28px;
+    background: linear-gradient(135deg, #ff4567 0%, #e74c3c 100%);
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 54px; font-weight: 900; color: #fff;
-    box-shadow: 0 0 40px rgba(231, 76, 60, 0.5);
-    margin-bottom: 22px;
+    font-size: 64px; font-weight: 900; color: #fff;
+    box-shadow: 0 0 60px rgba(231, 76, 60, 0.55), 0 10px 30px rgba(0,0,0,0.25);
+    margin-bottom: 28px;
     font-family: 'Sora', sans-serif;
     letter-spacing: -2px;
   }
-  .home-title { font-size: 36px; margin: 0 0 8px; font-weight: 800; color: var(--text); }
-  .home-tagline { font-size: 16px; color: var(--muted); margin: 0; font-weight: 500; }
-  .home-text { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
-  .home-text b { color: var(--text); }
+  .home-title {
+    font-size: 56px;
+    margin: 0 0 14px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--text) 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1.5px;
+  }
+  .home-tagline { font-size: 19px; color: var(--muted); margin: 0; font-weight: 500; letter-spacing: 0.2px; }
+  .home-text { font-size: 16px; line-height: 1.75; color: var(--muted); margin: 0; }
+  .home-text b { color: var(--text); font-weight: 700; }
+
+  .home-desc-card {
+    border-left: 4px solid var(--accent);
+    background: linear-gradient(135deg, var(--card) 0%, var(--card-2) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .home-desc-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,45,85,0.16) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .home-desc-card .home-text { position: relative; z-index: 1; }
+  .home-desc-card h2 { color: var(--accent); letter-spacing: 0.5px; }
+
   .home-features {
     list-style: none; padding: 0; margin: 0;
     display: grid; gap: 12px;
   }
   .home-features li {
     display: flex; align-items: center; gap: 14px;
-    padding: 12px 16px;
+    padding: 14px 18px;
     background: var(--card-2);
     border-radius: 12px;
     font-size: 15px;
     color: var(--muted);
-    transition: background 0.15s;
+    transition: background 0.15s, transform 0.15s;
+    border: 1px solid transparent;
   }
-  .home-features li:hover { background: var(--line); }
+  .home-features li:hover { background: var(--line); transform: translateX(3px); border-color: var(--line-strong); }
   .home-features .feat-icon {
     font-size: 22px;
     width: 34px;
@@ -269,16 +309,16 @@
   .home-features b { color: var(--text); }
 
   /* ================= КАЛЬКУЛЯТОР ================= */
-  .calc-card { max-width: 420px; margin: 0 auto; width: 100%; }
+  .calc-card { max-width: 580px; margin: 0 auto; width: 100%; }
   .calc-display {
     background: var(--card-2);
     border: 1px solid var(--line-strong);
     border-radius: 14px;
     padding: 22px 20px;
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 700;
     text-align: right;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     overflow-x: auto;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
@@ -293,7 +333,7 @@
   .calc-display::-webkit-scrollbar { height: 4px; }
   .calc-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 10px;
   }
   .calc-btn {
@@ -303,28 +343,42 @@
     background: var(--card-2);
     color: var(--text);
     font-family: 'Sora', 'Manrope', sans-serif;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     cursor: pointer;
     transition: background 0.15s, transform 0.08s;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0 2px;
   }
   .calc-btn:hover { background: var(--line); }
   .calc-btn:active { transform: scale(0.96); }
-  .calc-btn.calc-op { background: rgba(255, 23, 68, 0.12); color: var(--accent); border-color: rgba(255, 23, 68, 0.3); }
-  .calc-btn.calc-op:hover { background: rgba(255, 23, 68, 0.22); }
-  .calc-btn.calc-func { background: var(--card); color: var(--muted); font-size: 20px; }
-  .calc-btn.calc-equals { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .calc-btn.calc-op { background: rgba(255, 45, 85, 0.12); color: var(--accent); border-color: rgba(255, 45, 85, 0.3); }
+  .calc-btn.calc-op:hover { background: rgba(255, 45, 85, 0.22); }
+  .calc-btn.calc-func { background: var(--card); color: var(--muted); font-size: 19px; }
+  .calc-btn.calc-func:hover { color: var(--accent); }
+  .calc-btn.calc-equals {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    height: 60px;
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-size: 26px;
+  }
   .calc-btn.calc-equals:hover { background: var(--accent-hover); }
-  .calc-btn.calc-zero { grid-column: span 2; aspect-ratio: auto; }
 
   @media (max-width: 500px) {
-    .calc-display { font-size: 32px; min-height: 80px; }
-    .calc-btn { font-size: 20px; border-radius: 12px; }
-    .home-title { font-size: 28px; }
-    .home-logo { width: 84px; height: 84px; font-size: 44px; }
+    .calc-card { padding: 18px; }
+    .calc-display { font-size: 26px; min-height: 76px; padding: 16px 14px; }
+    .calc-grid { gap: 6px; }
+    .calc-btn { font-size: 17px; border-radius: 10px; }
+    .calc-btn.calc-func { font-size: 14px; }
+    .calc-btn.calc-equals { height: 52px; font-size: 22px; }
+    .home-title { font-size: 36px; }
+    .home-logo { width: 90px; height: 90px; font-size: 48px; border-radius: 22px; }
+    .home-tagline { font-size: 16px; }
   }
 
   /* ================= ИГРА HamzJump ================= */
@@ -414,14 +468,14 @@
     grid-template-columns: 280px 1fr 280px;
     gap: 20px;
     width: 100%;
-    max-width: 1000px;
+    max-width: 1040px;
     margin: 0 auto;
     position: relative;
     background: var(--card-2);
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 20px;
-    min-height: 480px;
+    min-height: 520px;
   }
 
   .cook-ingredients {
@@ -445,7 +499,7 @@
     user-select: none;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   }
-  .ing-btn:hover { border-color: var(--accent); background: #262c35; transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.18); }
+  .ing-btn:hover { border-color: var(--accent); background: var(--card-2); transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.18); }
   .ing-btn:active { transform: scale(0.95); }
   .ing-btn.shake { animation: shake 0.4s; border-color: var(--neg); }
   @keyframes shake {
@@ -464,18 +518,18 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 420px;
+    min-height: 460px;
   }
   .cook-timer-wrap {
     position: relative;
     width: 100%;
-    max-width: 360px;
+    max-width: 400px;
     height: 38px;
     background: var(--card);
     border: 1px solid var(--line-strong);
     border-radius: 19px;
     overflow: hidden;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     transition: transform 0.2s;
   }
@@ -504,18 +558,22 @@
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.04); }
   }
+
+  /* РАЗДЕЛОЧНАЯ ДОСКА */
   .cook-plate {
     position: relative;
     width: 100%;
-    max-width: 360px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 42%, #fbfcfe 0%, #eef1f6 55%, #d9dfe8 100%);
-    border: 10px solid #e8ecf2;
+    max-width: 420px;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.08) 100%),
+      linear-gradient(135deg, #dbb98f 0%, #c9a271 45%, #b88c5c 100%);
+    border: 9px solid #8b5e3c;
     box-shadow:
-      inset 0 6px 24px rgba(0,0,0,0.10),
-      inset 0 -4px 12px rgba(255,255,255,0.9),
-      0 12px 30px rgba(0,0,0,0.18);
+      inset 0 0 0 2px rgba(255,255,255,0.08),
+      inset 0 6px 20px rgba(0,0,0,0.15),
+      0 14px 32px rgba(0,0,0,0.28);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -525,34 +583,60 @@
   .cook-plate::before {
     content: '';
     position: absolute;
-    inset: 16px;
-    border-radius: 50%;
-    border: 1px solid rgba(0,0,0,0.05);
+    inset: 0;
+    border-radius: 10px;
+    background: repeating-linear-gradient(
+      92deg,
+      transparent 0,
+      transparent 5px,
+      rgba(139, 94, 60, 0.12) 5px,
+      rgba(139, 94, 60, 0.12) 7px,
+      transparent 7px,
+      transparent 14px,
+      rgba(90, 60, 35, 0.08) 14px,
+      rgba(90, 60, 35, 0.08) 15px
+    );
     pointer-events: none;
+  }
+  .cook-plate::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 30%, #4a3020 0%, #2a1a10 100%);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.15);
+    z-index: 2;
   }
   .cook-plate.done {
     box-shadow:
-      inset 0 6px 24px rgba(0,0,0,0.10),
-      0 0 0 4px rgba(126,201,126,0.5),
-      0 0 40px rgba(126,201,126,0.4),
-      0 12px 30px rgba(0,0,0,0.18);
+      inset 0 0 0 2px rgba(255,255,255,0.08),
+      inset 0 6px 20px rgba(0,0,0,0.15),
+      0 0 0 4px rgba(126,201,126,0.6),
+      0 0 40px rgba(126,201,126,0.55),
+      0 14px 32px rgba(0,0,0,0.28);
+    border-color: #6b9f4f;
   }
+
   .plate-inner {
     position: relative;
-    width: 92%;
-    height: 92%;
+    width: 88%;
+    height: 82%;
     display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 12px;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px 14px 14px;
+    z-index: 1;
   }
   .assembly-item {
-    font-size: 50px;
+    font-size: 60px;
     line-height: 1;
-    margin-top: -10px;
     animation: popIn 0.4s cubic-bezier(.2,1.4,.4,1);
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.2));
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
     display: inline-block;
     transition: transform 0.35s ease, opacity 0.35s ease;
     flex-shrink: 0;
@@ -572,19 +656,19 @@
     animation: dishPop 0.5s cubic-bezier(.2,1.4,.4,1);
   }
   .assembly-done .big-dish {
-    font-size: 112px;
+    font-size: 140px;
     line-height: 1;
-    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
     font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   }
   .assembly-done .dish-name {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 800;
     color: #2c3038;
     background: #fff;
-    padding: 6px 18px;
+    padding: 6px 20px;
     border-radius: 20px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
   }
   @keyframes dishPop {
     0%   { transform: scale(0.3); opacity: 0; }
@@ -661,14 +745,15 @@
     }
     .cook-ingredients { grid-template-columns: repeat(8, 1fr); }
     .cook-assembly { min-height: 340px; order: -1; }
-    .cook-plate { max-width: 300px; }
-    .cook-timer-wrap { max-width: 300px; height: 34px; }
+    .cook-plate { max-width: 340px; }
+    .cook-timer-wrap { max-width: 340px; height: 34px; }
     .cook-timer-text { font-size: 14px; }
     .ing-emoji { font-size: 28px; }
     .ing-name { display: none; }
     .ing-btn { padding: 10px 4px; gap: 0; }
-    .assembly-item { font-size: 44px; margin-top: -8px; }
-    .assembly-done .big-dish { font-size: 88px; }
+    .assembly-item { font-size: 46px; }
+    .assembly-done .big-dish { font-size: 100px; }
+    .assembly-done .dish-name { font-size: 17px; }
     .recipe-dish { font-size: 48px; }
     .cook-score-box { padding: 6px 14px; min-width: 80px; }
     .cook-score-value { font-size: 22px; }
@@ -694,36 +779,29 @@
   .toggle-row:last-child { border-bottom: none; }
   .toggle-row span { font-size: 15px; font-weight: 500; }
 
-  .color-picker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-  .color-picker-row input[type="color"] { width: 44px; height: 44px; padding: 0; border: 2px solid var(--line-strong); border-radius: 10px; cursor: pointer; background: transparent; }
-  .color-picker-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-  .color-picker-row input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
-
-  .theme-toggle { display: flex; gap: 10px; }
+  .theme-toggle { display: flex; gap: 12px; justify-content: center; }
   .theme-btn {
-    flex: 1;
-    padding: 14px;
-    border-radius: 12px;
-    border: 1px solid var(--line-strong);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
     background: var(--card-2);
-    color: var(--text);
+    color: var(--muted);
     cursor: pointer;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    display: grid;
+    place-items: center;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+    padding: 0;
   }
-  .theme-btn:hover { border-color: var(--accent); }
+  .theme-btn:hover { border-color: var(--accent); color: var(--text); transform: scale(1.08); }
   .theme-btn.active {
     background: var(--accent);
     color: #fff;
     border-color: var(--accent);
-    box-shadow: 0 4px 12px rgba(255, 23, 68, 0.25);
+    box-shadow: 0 0 22px rgba(255, 45, 85, 0.45);
   }
+  .theme-btn svg { width: 26px; height: 26px; }
 
   .edit-mode-active .panel {
     display: flex !important; cursor: grab;
@@ -757,6 +835,8 @@
     .game-hud { top: 8px; right: 8px; padding: 6px 10px; gap: 10px; }
     .hud-score { font-size: 14px; }
     .hud-best { font-size: 12px; }
+    .home-title { font-size: 40px; }
+    .home-logo { width: 100px; height: 100px; font-size: 56px; border-radius: 24px; }
   }
 
   .toast-wrap { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 1000; }
@@ -799,7 +879,6 @@
 
   <div class="content-area" id="contentArea">
 
-    <!-- ============ ГЛАВНАЯ ============ -->
     <section class="panel active" id="panel-home" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="home-hero">
@@ -807,7 +886,7 @@
         <h1 class="home-title">HamzatHELPER</h1>
         <p class="home-tagline">Твой личный помощник в одном окне</p>
       </div>
-      <div class="card">
+      <div class="card home-desc-card">
         <h2>О сервисе</h2>
         <p class="home-text">HamzatHELPER — это удобный веб-сервис, который объединяет в себе самые нужные инструменты для повседневной жизни. Заметки, таймеры, калькулятор, учёт финансов и даже мини-игры — всё в одном месте. Никаких лишних установок: всё работает прямо в браузере, данные сохраняются на вашем устройстве.</p>
       </div>
@@ -817,9 +896,9 @@
           <li><span class="feat-icon">✎</span><div><b>Заметки</b> — напоминания о важных делах с уведомлениями</div></li>
           <li><span class="feat-icon">⏳</span><div><b>Таймеры</b> — с выбором мелодии и PiP-окном для фоновой работы</div></li>
           <li><span class="feat-icon">⏱</span><div><b>Секундомер</b> — точный замер времени с фиксацией кругов</div></li>
-          <li><span class="feat-icon">🧮</span><div><b>Калькулятор</b> — быстрые расчёты с поддержкой клавиатуры</div></li>
+          <li><span class="feat-icon">🧮</span><div><b>Калькулятор</b> — с поддержкой научных операций (√, x², x^y, 1/x, π)</div></li>
           <li><span class="feat-icon">₽</span><div><b>Учёт</b> — доходы и расходы с автоматическим подсчётом итога</div></li>
-          <li><span class="feat-icon">🏃</span><div><b>HamzJump</b> — аркада на реакцию с рекордами</div></li>
+          <li><span class="feat-icon">🏃</span><div><b>HamzJump</b> — аркада на реакцию с ускорением и рекордами</div></li>
           <li><span class="feat-icon">🍳</span><div><b>HamzCook</b> — собери блюдо за 30 секунд, зарабатывай очки</div></li>
         </ul>
       </div>
@@ -829,7 +908,6 @@
       </div>
     </section>
 
-    <!-- ============ ЗАМЕТКИ ============ -->
     <section class="panel" id="panel-notes" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card">
@@ -843,7 +921,6 @@
       <div class="notes-list" id="notesList"></div>
     </section>
 
-    <!-- ============ ТАЙМЕРЫ ============ -->
     <section class="panel" id="panel-timer" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card" style="padding: 20px 28px;">
@@ -863,7 +940,6 @@
       <div id="timersList"></div>
     </section>
 
-    <!-- ============ СЕКУНДОМЕР ============ -->
     <section class="panel" id="panel-stopwatch" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card">
@@ -877,37 +953,51 @@
       </div>
     </section>
 
-    <!-- ============ КАЛЬКУЛЯТОР ============ -->
+    <!-- ============ КАЛЬКУЛЯТОР (6 колонок: 2 функции + 4 цифры) ============ -->
     <section class="panel" id="panel-calculator" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card calc-card">
         <h2>Калькулятор</h2>
         <div class="calc-display" id="calcDisplay">0</div>
         <div class="calc-grid">
-          <button class="calc-btn calc-func" data-calc="clear">C</button>
-          <button class="calc-btn calc-func" data-calc="back">⌫</button>
-          <button class="calc-btn calc-func" data-calc="%">%</button>
-          <button class="calc-btn calc-op" data-calc="/">÷</button>
+          <!-- Ряд 1: √ | π | 7 8 9 ÷ -->
+          <button class="calc-btn calc-func" data-calc="sqrt">√</button>
+          <button class="calc-btn calc-func" data-calc="π">π</button>
           <button class="calc-btn" data-calc="7">7</button>
           <button class="calc-btn" data-calc="8">8</button>
           <button class="calc-btn" data-calc="9">9</button>
-          <button class="calc-btn calc-op" data-calc="*">×</button>
+          <button class="calc-btn calc-op" data-calc="/">÷</button>
+
+          <!-- Ряд 2: x² | C | 4 5 6 × -->
+          <button class="calc-btn calc-func" data-calc="sq">x²</button>
+          <button class="calc-btn calc-func" data-calc="clear">C</button>
           <button class="calc-btn" data-calc="4">4</button>
           <button class="calc-btn" data-calc="5">5</button>
           <button class="calc-btn" data-calc="6">6</button>
-          <button class="calc-btn calc-op" data-calc="-">−</button>
+          <button class="calc-btn calc-op" data-calc="*">×</button>
+
+          <!-- Ряд 3: x^y | ⌫ | 1 2 3 − -->
+          <button class="calc-btn calc-func" data-calc="^">x^y</button>
+          <button class="calc-btn calc-func" data-calc="back">⌫</button>
           <button class="calc-btn" data-calc="1">1</button>
           <button class="calc-btn" data-calc="2">2</button>
           <button class="calc-btn" data-calc="3">3</button>
-          <button class="calc-btn calc-op" data-calc="+">+</button>
-          <button class="calc-btn calc-zero" data-calc="0">0</button>
+          <button class="calc-btn calc-op" data-calc="-">−</button>
+
+          <!-- Ряд 4: 1/x | % | ± 0 . + -->
+          <button class="calc-btn calc-func" data-calc="inv">1/x</button>
+          <button class="calc-btn calc-func" data-calc="%">%</button>
+          <button class="calc-btn calc-func" data-calc="neg">±</button>
+          <button class="calc-btn" data-calc="0">0</button>
           <button class="calc-btn" data-calc=".">.</button>
+          <button class="calc-btn calc-op" data-calc="+">+</button>
+
+          <!-- Ряд 5: = (на всю ширину) -->
           <button class="calc-btn calc-equals" data-calc="=">=</button>
         </div>
       </div>
     </section>
 
-    <!-- ============ УЧЁТ ============ -->
     <section class="panel" id="panel-money" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card">
@@ -925,7 +1015,6 @@
       </div>
     </section>
 
-    <!-- ============ HamzJump ============ -->
     <section class="panel" id="panel-game" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card game-card">
@@ -952,11 +1041,10 @@
             <button class="btn primary" id="gameStartBtn">Играть</button>
           </div>
         </div>
-        <p class="game-hint">Пробел / клик / тап — прыжок. Пауза — кнопка в углу или Escape.</p>
+        <p class="game-hint">Пробел / клик / тап — прыжок. Пауза — кнопка в углу или Escape. Скорость растёт со временем!</p>
       </div>
     </section>
 
-    <!-- ============ HamzCook ============ -->
     <section class="panel" id="panel-cook" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
       <div class="card game-card" style="padding: 24px;">
@@ -994,7 +1082,7 @@
             <div class="cook-plate" id="cookPlate">
               <div class="plate-inner" id="assemblyArea"></div>
             </div>
-            <div class="assembly-hint" id="assemblyHint">Кликай по продуктам слева — они появятся на тарелке</div>
+            <div class="assembly-hint" id="assemblyHint">Кликай по продуктам слева — они появятся на доске</div>
           </div>
 
           <div class="cook-recipe-panel">
@@ -1032,35 +1120,25 @@
     <div class="setting-group">
       <label>Тема оформления</label>
       <div class="theme-toggle">
-        <button class="theme-btn" data-theme="dark">🌙 Тёмная</button>
-        <button class="theme-btn" data-theme="light">☀️ Светлая</button>
+        <button class="theme-btn" data-theme="dark" title="Тёмная тема">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="theme-btn" data-theme="light" title="Светлая тема">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
       </div>
-    </div>
-
-    <div class="setting-group">
-      <label>Цвета интерфейса</label>
-
-      <p style="font-size: 12px; color: var(--muted); margin: 0 0 8px; font-weight: 600;">Тёмная тема</p>
-      <div class="color-picker-row">
-        <span style="font-size: 13px;">Фон</span>
-        <input type="color" id="colorBgDark" value="#15171b">
-      </div>
-      <div class="color-picker-row">
-        <span style="font-size: 13px;">Акцент</span>
-        <input type="color" id="colorAccentDark" value="#ff1744">
-      </div>
-
-      <p style="font-size: 12px; color: var(--muted); margin: 12px 0 8px; font-weight: 600;">Светлая тема</p>
-      <div class="color-picker-row">
-        <span style="font-size: 13px;">Фон</span>
-        <input type="color" id="colorBgLight" value="#f4f5f7">
-      </div>
-      <div class="color-picker-row">
-        <span style="font-size: 13px;">Акцент</span>
-        <input type="color" id="colorAccentLight" value="#d50000">
-      </div>
-
-      <button class="btn" style="margin-top: 12px; font-size: 13px; padding: 10px;" id="resetColors">Сбросить цвета</button>
     </div>
 
     <div class="setting-group">
@@ -1123,18 +1201,14 @@
     melody: 'soft',
     volume: 0.5,
     colors: {
-      dark: { bg: '#15171b', accent: '#ff1744' },
-      light: { bg: '#f4f5f7', accent: '#d50000' }
+      dark: { bg: '#15171b', accent: '#ff2d55' },
+      light: { bg: '#fdf6ec', accent: '#ff5c8a' }
     }
   };
 
   let settings = JSON.parse(localStorage.getItem('hamzat.settings')) || {};
   settings = { ...defaultSettings, ...settings };
-  settings.colors = { ...defaultSettings.colors, ...(settings.colors || {}) };
-
-  // Миграция со старых розовых цветов на неоновый красный
-  if (settings.colors.dark.accent === '#f78fa7') settings.colors.dark.accent = '#ff1744';
-  if (settings.colors.light.accent === '#e06c8a') settings.colors.light.accent = '#d50000';
+  settings.colors = JSON.parse(JSON.stringify(defaultSettings.colors));
 
   function saveSettings() {
     localStorage.setItem('hamzat.settings', JSON.stringify(settings));
@@ -1169,18 +1243,18 @@
     const accent = themeColors.accent;
 
     const isDark = isHexDark(bg);
-    const card = adjustColor(bg, isDark ? 5 : -5);
-    const card2 = adjustColor(bg, isDark ? 8 : -8);
-    const text = isDark ? '#dde1e6' : '#2c3038';
-    const line = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
-    const lineStrong = isDark ? 'rgba(255,255,255,0.11)' : 'rgba(0,0,0,0.12)';
-    const muted = isDark ? '#8a929e' : '#6c757d';
-    const dim = isDark ? '#666e7b' : '#9ba3af';
+    const card = adjustColor(bg, isDark ? 5 : -4);
+    const card2 = adjustColor(bg, isDark ? 8 : -7);
+    const text = isDark ? '#dde1e6' : '#1a1a1a';
+    const line = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+    const lineStrong = isDark ? 'rgba(255,255,255,0.11)' : 'rgba(0,0,0,0.14)';
+    const muted = isDark ? '#8a929e' : '#6b5f4d';
+    const dim = isDark ? '#666e7b' : '#9a8e7a';
 
     const root = document.documentElement.style;
     root.setProperty('--bg', bg);
     root.setProperty('--accent', accent);
-    root.setProperty('--accent-hover', adjustColor(accent, isDark ? 10 : -10));
+    root.setProperty('--accent-hover', adjustColor(accent, isDark ? 10 : -8));
     root.setProperty('--card', card);
     root.setProperty('--card-2', card2);
     root.setProperty('--text', text);
@@ -1190,7 +1264,7 @@
     root.setProperty('--line-strong', lineStrong);
     root.setProperty('--sidebar-bg', card);
     root.setProperty('--pip-bg', card);
-    root.setProperty('--pos', isDark ? '#a9c2a9' : '#5a8f5a');
+    root.setProperty('--pos', isDark ? '#a9c2a9' : '#4a8f4a');
     root.setProperty('--neg', isDark ? '#c89b9b' : '#b85c5c');
     root.setProperty('--danger', isDark ? '#c89b9b' : '#b85c5c');
 
@@ -1218,10 +1292,6 @@
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', settings.theme);
     applyColors();
-    $('#colorBgDark').value = settings.colors.dark.bg;
-    $('#colorAccentDark').value = settings.colors.dark.accent;
-    $('#colorBgLight').value = settings.colors.light.bg;
-    $('#colorAccentLight').value = settings.colors.light.accent;
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.theme === settings.theme);
     });
@@ -1229,11 +1299,6 @@
 
   applyTheme();
 
-  $('#colorBgDark').addEventListener('input', (e) => { settings.colors.dark.bg = e.target.value; if (settings.theme === 'dark') applyColors(); saveSettings(); });
-  $('#colorAccentDark').addEventListener('input', (e) => { settings.colors.dark.accent = e.target.value; if (settings.theme === 'dark') applyColors(); saveSettings(); });
-  $('#colorBgLight').addEventListener('input', (e) => { settings.colors.light.bg = e.target.value; if (settings.theme === 'light') applyColors(); saveSettings(); });
-  $('#colorAccentLight').addEventListener('input', (e) => { settings.colors.light.accent = e.target.value; if (settings.theme === 'light') applyColors(); saveSettings(); });
-  $('#resetColors').addEventListener('click', () => { settings.colors = JSON.parse(JSON.stringify(defaultSettings.colors)); applyTheme(); saveSettings(); });
   document.querySelectorAll('.theme-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       settings.theme = btn.dataset.theme;
@@ -1242,7 +1307,7 @@
     });
   });
 
-  /* ========== ЗВУК (только для заметок и таймеров) ========== */
+  /* ========== ЗВУК ========== */
   let audioCtx = null;
   function ensureCtx() {
     if (!audioCtx) {
@@ -1353,9 +1418,7 @@
     tab.addEventListener('click', () => activateTab(tab.dataset.tab));
   });
 
-  // Клик по названию сервиса — на главную
   $('#brandHome').addEventListener('click', () => activateTab('home'));
-
   mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
 
   /* ========== НАСТРОЙКИ (ПАНЕЛЬ) ========== */
@@ -1722,7 +1785,7 @@
   function calcInput(val) {
     if (calcExpr === 'Ошибка') calcExpr = '';
     if (calcJustEvaluated) {
-      if (/[0-9.]/.test(val)) calcExpr = '';
+      if (/[0-9.]/.test(val) || val === 'π') calcExpr = '';
       calcJustEvaluated = false;
     }
     calcExpr += val;
@@ -1736,22 +1799,57 @@
   }
 
   function calcBackspace() {
-    if (calcJustEvaluated) { calcJustEvaluated = false; }
+    if (calcJustEvaluated) {
+      calcJustEvaluated = false;
+      calcExpr = '';
+      calcUpdateDisplay();
+      return;
+    }
     calcExpr = calcExpr.slice(0, -1);
     calcUpdateDisplay();
+  }
+
+  function calcEval() {
+    const raw = calcExpr.replace(/π/g, '#').replace(/\^/g, '#');
+    if (!/^[0-9+\-*/(). #^]+$/.test(raw)) throw new Error('bad');
+    let expr = calcExpr.replace(/π/g, String(Math.PI)).replace(/\^/g, '**');
+    expr = expr.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+    return Function('"use strict";return (' + expr + ')')();
   }
 
   function calcEquals() {
     if (!calcExpr) return;
     try {
-      let expr = calcExpr;
-      // Проценты: 50% -> (50/100)
-      expr = expr.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
-      if (!/^[0-9+\-*/(). ]+$/.test(expr)) throw new Error('bad');
-      const result = Function('"use strict";return (' + expr + ')')();
+      const result = calcEval();
       if (!isFinite(result)) throw new Error('inf');
-      // Округление, чтобы убрать плавающие артефакты (0.1+0.2 = 0.30000000000000004)
       calcExpr = String(Math.round(result * 1e10) / 1e10);
+      calcJustEvaluated = true;
+      calcUpdateDisplay();
+    } catch (e) {
+      calcExpr = 'Ошибка';
+      calcJustEvaluated = true;
+      calcUpdateDisplay();
+    }
+  }
+
+  function calcUnary(op) {
+    if (!calcExpr) return;
+    try {
+      const val = calcEval();
+      if (!isFinite(val)) throw new Error('inf');
+      let res;
+      if (op === 'sqrt') {
+        if (val < 0) throw new Error('neg');
+        res = Math.sqrt(val);
+      } else if (op === 'sq') {
+        res = val * val;
+      } else if (op === 'inv') {
+        if (val === 0) throw new Error('div');
+        res = 1 / val;
+      } else if (op === 'neg') {
+        res = -val;
+      }
+      calcExpr = String(Math.round(res * 1e10) / 1e10);
       calcJustEvaluated = true;
       calcUpdateDisplay();
     } catch (e) {
@@ -1765,6 +1863,7 @@
     if (action === 'clear') return calcClear();
     if (action === 'back') return calcBackspace();
     if (action === '=') return calcEquals();
+    if (action === 'sqrt' || action === 'sq' || action === 'inv' || action === 'neg') return calcUnary(action);
     calcInput(action);
   }
 
@@ -1778,6 +1877,7 @@
     if (/^[0-9.]$/.test(k)) { e.preventDefault(); calcInput(k); }
     else if (k === '+' || k === '-' || k === '*' || k === '/') { e.preventDefault(); calcInput(k); }
     else if (k === '%') { e.preventDefault(); calcInput('%'); }
+    else if (k === '^') { e.preventDefault(); calcInput('^'); }
     else if (k === 'Enter' || k === '=') { e.preventDefault(); calcEquals(); }
     else if (k === 'Backspace') { e.preventDefault(); calcBackspace(); }
     else if (k === 'Escape' || k === 'c' || k === 'C') { e.preventDefault(); calcClear(); }
@@ -1886,7 +1986,7 @@
     if (Math.floor(gameScore) > Math.floor(gameScore - 0.15)) {
       const el = $('#gameScoreHUD'); if (el) el.textContent = Math.floor(gameScore);
     }
-    speed = 5 + Math.min(gameScore * 0.03, 8);
+    speed = 5 + Math.min(gameScore * 0.06, 10);
 
     spawnTimer -= dt;
     if (spawnTimer <= 0) { spawnObstacle(); spawnTimer = Math.max(40, 70 + Math.random() * 50 - Math.min(gameScore * 0.5, 30)); }
@@ -2058,12 +2158,26 @@
   const cookPlate = $('#cookPlate');
   const assemblyHint = $('#assemblyHint');
 
-  ingGrid.innerHTML = INGREDIENTS.map(ing => `
-    <div class="ing-btn" data-emoji="${ing.emoji}">
-      <div class="ing-emoji">${ing.emoji}</div>
-      <div class="ing-name">${ing.name}</div>
-    </div>
-  `).join('');
+  /* Перемешивание Фишера-Йетса */
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function renderIngredientsGrid() {
+    const shuffled = shuffleArray(INGREDIENTS);
+    ingGrid.innerHTML = shuffled.map(ing => `
+      <div class="ing-btn" data-emoji="${ing.emoji}">
+        <div class="ing-emoji">${ing.emoji}</div>
+        <div class="ing-name">${ing.name}</div>
+      </div>
+    `).join('');
+  }
+  renderIngredientsGrid();
 
   function stopCookTimer() {
     if (cookTimerInterval) { clearInterval(cookTimerInterval); cookTimerInterval = null; }
@@ -2089,7 +2203,7 @@
       const pct = (left / COOK_TIME_MS) * 100;
       barEl.style.width = pct + '%';
       if (seconds <= 5) barEl.style.background = 'linear-gradient(90deg, #c89b9b, #e06c8a)';
-      else if (seconds <= 10) barEl.style.background = 'linear-gradient(90deg, #ff1744, #ff4567)';
+      else if (seconds <= 10) barEl.style.background = 'linear-gradient(90deg, #ff2d55, #ff5c7a)';
       else barEl.style.background = 'linear-gradient(90deg, #7ec97e, #a9c2a9)';
     }
     if (wrapEl) wrapEl.classList.toggle('urgent', seconds <= 5 && seconds > 0);
@@ -2151,8 +2265,10 @@
     $('#cookPlayIcon').style.display = 'none';
     assemblyArea.innerHTML = '';
     cookPlate.classList.remove('done');
-    assemblyHint.textContent = 'Кликай по продуктам слева — они появятся на тарелке';
-    ingGrid.querySelectorAll('.ing-btn').forEach(b => b.classList.remove('used'));
+    assemblyHint.textContent = 'Кликай по продуктам слева — они появятся на доске';
+
+    /* Перемешиваем ингредиенты в новом раунде */
+    renderIngredientsGrid();
 
     const randomIndex = Math.floor(Math.random() * RECIPES.length);
     currentRecipe = JSON.parse(JSON.stringify(RECIPES[randomIndex]));
@@ -2291,7 +2407,7 @@
     try {
       const isJump = gameType === 'jump';
       const win = await documentPictureInPicture.requestWindow({
-        width: isJump ? 720 : 780,
+        width: isJump ? 720 : 800,
         height: isJump ? 340 : 640
       });
       gamePipWindows[gameType] = win;
@@ -2338,11 +2454,11 @@
         .ing-emoji { font-size: 26px; }
         .ing-name { font-size: 9.5px; }
         .cook-assembly { min-height: unset; }
-        .cook-plate { max-width: 260px; }
-        .cook-timer-wrap { max-width: 260px; height: 32px; }
+        .cook-plate { max-width: 280px; }
+        .cook-timer-wrap { max-width: 280px; height: 32px; }
         .cook-timer-text { font-size: 14px; }
-        .assembly-item { font-size: 38px; margin-top: -8px; }
-        .assembly-done .big-dish { font-size: 86px; }
+        .assembly-item { font-size: 44px; }
+        .assembly-done .big-dish { font-size: 100px; }
         .cook-recipe-panel { padding: 12px; }
         .recipe-dish { font-size: 44px; }
         .recipe-dish-name { font-size: 15px; margin-bottom: 10px; }
