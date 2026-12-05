@@ -155,10 +155,13 @@
     font-family: inherit; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 12px;
     border: 1px solid var(--line-strong); background: var(--card-2); color: var(--text);
     cursor: pointer; transition: background 0.15s; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center;
   }
   .btn:hover { background: var(--line); }
   .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
   .btn.primary:hover { background: var(--accent-hover); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn.icon-only { padding: 14px; }
 
   .note-form { display: grid; grid-template-columns: 1fr 260px auto; gap: 16px; }
   .notes-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
@@ -444,6 +447,50 @@
   .aim-invert-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .aim-invert-row label { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; }
   .aim-invert-row input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; }
+
+  /* ================= ЧАТ С ИИ ================= */
+  .chat-card {
+    display: flex; flex-direction: column; gap: 16px;
+    max-width: 900px; margin: 0 auto; width: 100%;
+    height: calc(100vh - 180px); min-height: 480px;
+  }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .chat-header h2 { margin: 0; }
+  .chat-messages {
+    flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+    padding: 16px; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px;
+    min-height: 200px;
+  }
+  .chat-msg { display: flex; gap: 10px; align-items: flex-start; max-width: 85%; }
+  .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+  .chat-msg.bot { align-self: flex-start; }
+  .chat-bubble {
+    padding: 12px 16px; border-radius: 14px; font-size: 15px; line-height: 1.5;
+    word-break: break-word; white-space: pre-wrap; font-weight: 500;
+  }
+  .chat-msg.user .chat-bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .chat-msg.bot .chat-bubble { background: var(--card); border: 1px solid var(--line-strong); color: var(--text); border-bottom-left-radius: 4px; }
+  .chat-avatar {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 18px; flex-shrink: 0; background: var(--card); border: 1px solid var(--line-strong);
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .chat-input-row { display: flex; gap: 12px; align-items: flex-end; }
+  .chat-input {
+    flex: 1; resize: none; min-height: 52px; max-height: 140px;
+    font-family: inherit; font-size: 15px; padding: 14px 18px; border-radius: 12px;
+    background: var(--card-2); color: var(--text); border: 1px solid var(--line-strong);
+    outline: none; transition: border-color 0.15s; font-weight: 500; line-height: 1.5;
+  }
+  .chat-input:focus { border-color: var(--accent); }
+  .chat-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+  .chat-typing span {
+    display: inline-block; width: 7px; height: 7px; background: var(--muted);
+    border-radius: 50%; animation: chatBlink 1.4s infinite;
+  }
+  .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes chatBlink { 0%,60%,100% { opacity: 0.3; } 30% { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -466,6 +513,7 @@
     <button class="nav-item" data-tab="money"><span class="icon">₽</span> Учёт</button>
     <button class="nav-item" data-tab="aim"><span class="icon">🍌</span> HamzAim 3D</button>
     <button class="nav-item" data-tab="track"><span class="icon">🎯</span> HamzTrack 3D</button>
+    <button class="nav-item" data-tab="chat"><span class="icon">💬</span> Чат с ИИ</button>
   </div>
 </aside>
 
@@ -502,6 +550,7 @@
           <li><span class="feat-icon">₽</span><div><b>Учёт</b> — доходы и расходы с автоматическим подсчётом итога</div></li>
           <li><span class="feat-icon">🍌</span><div><b>HamzAim</b> — 3D-тир от первого лица с бананом в руках</div></li>
           <li><span class="feat-icon">🎯</span><div><b>HamzTrack</b> — 3D-тренажёр наведения: зелёная мишень краснеет под прицелом</div></li>
+          <li><span class="feat-icon">💬</span><div><b>Чат с ИИ</b> — бесплатный помощник без API-ключа</div></li>
         </ul>
       </div>
       <div class="card">
@@ -550,7 +599,9 @@
           <button id="swStart" class="btn primary">Старт</button>
           <button id="swLap" class="btn">Круг</button>
           <button id="swReset" class="btn">Сброс</button>
-          <button id="swPip" class="btn">В отдельном окне</button>
+          <button id="swPip" class="btn icon-only" title="Открыть в отдельном окне">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+          </button>
         </div>
         <div class="laps" id="laps"></div>
       </div>
@@ -745,6 +796,21 @@
           </div>
         </div>
         <p class="game-hint">Захват мыши (Pointer Lock) для контроля камеры. Держи прицел на мишени — она краснеет, очки растут (+10/сек). Промах — очки не начисляются.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-chat" draggable="true">
+      <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+      <div class="card chat-card">
+        <div class="chat-header">
+          <h2>💬 Чат с ИИ</h2>
+          <button id="chatClearBtn" class="btn" title="Очистить историю">Очистить</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-row">
+          <textarea id="chatInput" class="chat-input" placeholder="Напиши сообщение... (Enter — отправить, Shift+Enter — новая строка)"></textarea>
+          <button id="chatSendBtn" class="btn primary" style="padding: 14px 22px;">Отправить</button>
+        </div>
       </div>
     </section>
 
@@ -1042,7 +1108,8 @@
 
   const tabNames = {
     home: 'Главная', notes: 'Заметки', timer: 'Таймеры', stopwatch: 'Секундомер',
-    calculator: 'Калькулятор', money: 'Учёт', aim: 'HamzAim 3D', track: 'HamzTrack 3D'
+    calculator: 'Калькулятор', money: 'Учёт', aim: 'HamzAim 3D', track: 'HamzTrack 3D',
+    chat: 'Чат с ИИ'
   };
 
   function activateTab(target) {
@@ -1112,7 +1179,6 @@
   const notesList = document.getElementById('notesList');
 
   function saveNotes() {
-    // pipWindow нельзя сериализовать — сохраняем только данные
     localStorage.setItem('hamzat.notes', JSON.stringify(notes.map(n => ({
       id: n.id, text: n.text, time: n.time, fired: n.fired
     }))));
@@ -1336,7 +1402,9 @@
         <div class="row">
           <button class="btn primary timer-toggle">${t.running ? 'Пауза' : (t.remaining > 0 ? 'Продолжить' : 'Старт')}</button>
           <button class="btn timer-reset">Сброс</button>
-          <button class="btn timer-pip">Открыть в отдельном окне</button>
+          <button class="btn icon-only timer-pip" title="Открыть в отдельном окне">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+          </button>
         </div>
       </div>
     `).join('');
@@ -1690,6 +1758,139 @@
   });
   renderMoney();
 
+  /* ========== ЧАТ С ИИ ========== */
+  const chatMessagesEl = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const chatSendBtn = document.getElementById('chatSendBtn');
+  const chatClearBtn = document.getElementById('chatClearBtn');
+
+  let chatHistory = [];
+  try { chatHistory = JSON.parse(localStorage.getItem('hamzat.chat')) || []; } catch(_) { chatHistory = []; }
+  let chatBusy = false;
+
+  const CHAT_SYSTEM = 'Ты — HamzatHELPER AI, дружелюбный и полезный ассистент на русском языке. Отвечай кратко, по делу, без лишних вступлений.';
+
+  function saveChat() {
+    if (chatHistory.length > 100) chatHistory = chatHistory.slice(-100);
+    try { localStorage.setItem('hamzat.chat', JSON.stringify(chatHistory)); } catch(_) {}
+  }
+
+  function chatRender() {
+    chatMessagesEl.innerHTML = chatHistory.map(m => {
+      const isUser = m.role === 'user';
+      const cls = isUser ? 'user' : 'bot';
+      const avatar = isUser ? '🧑' : '🤖';
+      return `<div class="chat-msg ${cls}">
+        <div class="chat-avatar">${avatar}</div>
+        <div class="chat-bubble">${escapeHtml(m.content)}</div>
+      </div>`;
+    }).join('');
+    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+  }
+
+  function chatAddMessage(role, content) {
+    chatHistory.push({ role, content });
+    saveChat();
+    chatRender();
+  }
+
+  function chatShowTyping() {
+    const el = document.createElement('div');
+    el.className = 'chat-msg bot';
+    el.id = 'chatTyping';
+    el.innerHTML = `<div class="chat-avatar">🤖</div>
+      <div class="chat-bubble"><span class="chat-typing"><span></span><span></span><span></span></span></div>`;
+    chatMessagesEl.appendChild(el);
+    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+  }
+  function chatHideTyping() {
+    const el = document.getElementById('chatTyping');
+    if (el) el.remove();
+  }
+
+  async function chatSend() {
+    if (chatBusy) return;
+    const text = chatInput.value.trim();
+    if (!text) return;
+    chatInput.value = '';
+    chatInput.style.height = 'auto';
+    chatAddMessage('user', text);
+    chatBusy = true;
+    chatSendBtn.disabled = true;
+    chatShowTyping();
+
+    try {
+      const messages = [{ role: 'system', content: CHAT_SYSTEM }, ...chatHistory.slice(-20)];
+      let reply = null;
+
+      try {
+        const resp = await fetch('https://text.pollinations.ai/openai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'openai',
+            messages,
+            referrer: 'hamzathelper'
+          })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          reply = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || null;
+        }
+      } catch(_) {}
+
+      if (!reply) {
+        try {
+          const url = 'https://text.pollinations.ai/' + encodeURIComponent(text) + '?model=openai&referrer=hamzathelper';
+          const resp = await fetch(url);
+          if (resp.ok) {
+            const txt = await resp.text();
+            if (txt && txt.trim()) reply = txt.trim();
+          }
+        } catch(_) {}
+      }
+
+      if (!reply) reply = 'Не удалось получить ответ от ИИ. Проверьте подключение к интернету и попробуйте ещё раз.';
+
+      chatHideTyping();
+      chatAddMessage('assistant', reply);
+    } catch (e) {
+      chatHideTyping();
+      chatAddMessage('assistant', 'Ошибка запроса: ' + (e.message || e));
+    } finally {
+      chatBusy = false;
+      chatSendBtn.disabled = false;
+    }
+  }
+
+  chatSendBtn.addEventListener('click', chatSend);
+  chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      chatSend();
+    }
+  });
+  chatInput.addEventListener('input', () => {
+    chatInput.style.height = 'auto';
+    chatInput.style.height = Math.min(140, chatInput.scrollHeight) + 'px';
+  });
+
+  chatClearBtn.addEventListener('click', () => {
+    if (!confirm('Очистить всю историю чата?')) return;
+    chatHistory = [];
+    saveChat();
+    chatRender();
+  });
+
+  if (chatHistory.length === 0) {
+    chatHistory.push({
+      role: 'assistant',
+      content: 'Привет! Я — бесплатный ИИ-помощник HamzatHELPER. Спроси о чём угодно — отвечу без регистрации и API-ключа. 🤖'
+    });
+    saveChat();
+  }
+  chatRender();
+
   /* ============================================================
      ОБЩИЙ 3D-МОДУЛЬ
   ============================================================ */
@@ -1733,7 +1934,7 @@
   function focalFromHeight(h) { return (h / 2) / Math.tan(AIM_FOV / 2); }
 
   /* ============================================================
-     ИГРА HamzAim 3D  (одна мишень, спавн в FOV, без вспышки)
+     ИГРА HamzAim 3D
   ============================================================ */
   const aimCanvas = document.getElementById('aimCanvas');
   const aimCtx = aimCanvas.getContext('2d');
@@ -1741,7 +1942,6 @@
   const aimCX = aimCW / 2, aimCY = aimCH / 2;
   const aimF = focalFromHeight(aimCH);
 
-  // Кэш фонового градиента (не создаём каждый кадр)
   const aimBgGrad = (() => {
     const g = aimCtx.createRadialGradient(aimCX, aimCY, 0, aimCX, aimCY, aimCW * 0.75);
     g.addColorStop(0, '#1a2232');
@@ -1765,11 +1965,8 @@
 
   document.getElementById('aimBestHUD').textContent = aimBest;
 
-  // Спавн мишени в поле зрения камеры (относительно текущего направления)
   function aimSpawnTarget() {
     const dist = 8 + Math.random() * 6;
-    // Половина горизонтального FOV ~37.5°, берём с запасом 28° (0.49 рад)
-    // Вертикальный FOV уже — берём 17° (0.30 рад)
     const halfH = 0.49;
     const halfV = 0.30;
     const dH = (Math.random() - 0.5) * 2 * halfH;
@@ -1861,7 +2058,6 @@
     for (const p of projected) {
       const r = Math.max(2, p.screenR);
       const onAim = isAimingAt(p.target, aimYaw, aimPitch);
-      // Без createRadialGradient — рисуем заливку + блик (меньше аллокаций)
       aimCtx.beginPath();
       aimCtx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
       aimCtx.fillStyle = onAim ? '#ff2d55' : '#b02040';
@@ -1877,7 +2073,6 @@
       aimCtx.stroke();
     }
 
-    // Банан в руке
     aimCtx.save();
     aimCtx.translate(aimCW - 130, aimCH + 20);
     aimCtx.rotate(-0.55);
@@ -1887,7 +2082,6 @@
     aimCtx.fillText('🍌', 0, 0);
     aimCtx.restore();
 
-    // Прицел
     aimCtx.strokeStyle = 'rgba(255,255,255,0.9)';
     aimCtx.lineWidth = 2;
     aimCtx.beginPath();
@@ -2183,7 +2377,6 @@
 
     trackPulse = Math.max(0, trackPulse - 0.08);
 
-    // Статичный белый прицел с тёмной обводкой
     const crossSize = 14, crossGap = 5;
     function drawCross(width, color) {
       trackCtx.strokeStyle = color;
